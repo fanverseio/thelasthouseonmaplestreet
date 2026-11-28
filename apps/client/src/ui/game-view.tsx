@@ -133,6 +133,7 @@ export function GameView() {
         onRespawn: () => feedback.noteRespawn(),
         onTick: (dt) => feedback.step(dt),
         loadScene: loadSceneHook,
+        onClipStart: () => voice.stop(), // a cinematic clip carries its own voice
         // Voice-over plays with every subtitle and locket line. A T press skips straight to its line.
         onLine: (line) => (locketSkip.current ? voice.interrupt(line) : voice.speak(line)),
         onEffect: (e) => {
@@ -397,6 +398,7 @@ export function GameView() {
   }, [runtime, voice]);
   const sayLine = useCallback((id: string) => runtime.say(id), [runtime]);
   const videoEnded = useCallback((clipId: string) => runtime.signal({ videoEnded: clipId }), [runtime]);
+  const videoFailed = useCallback((clipId: string) => runtime.signal({ videoFailed: clipId }), [runtime]);
   const videoPlaying = useCallback((clipId: string) => runtime.signal({ videoPlaying: clipId }), [runtime]);
   // Touch skip: the same rule as hold E (a skippable sequence skips whole; otherwise only the clip ends).
   const videoSkip = useCallback(() => {

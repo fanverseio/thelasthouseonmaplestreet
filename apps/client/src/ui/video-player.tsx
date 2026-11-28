@@ -19,6 +19,8 @@ export interface VideoPlayerProps {
   fallbackSeconds: number;
   /** The file loaded: the runner stops its own fallback timer and waits for `onEnded`. */
   onPlaying: (clipId: string) => void;
+  /** The file stopped working after it started (error or stall): game voice and subtitles come back. */
+  onFailed?: (clipId: string) => void;
   /** Called once when the clip is over (end event, or the fallback). */
   onEnded: (clipId: string) => void;
   /** Touch tap-and-hold skip (desktop uses hold E through the skip hold). */
@@ -34,7 +36,7 @@ const isPortrait = (): boolean => typeof window !== 'undefined' && window.matchM
  * Full-screen cinematic clip: `/assets/video/<clipId>.mp4`, letterboxed on black, with sound, no controls.
  * Rules for ending it live in video-playback.ts. The sim keeps ticking under it as before (control is locked).
  */
-export function VideoPlayer({ clipId, fallbackSeconds, onPlaying, onEnded, onSkip, paused }: VideoPlayerProps) {
+export function VideoPlayer({ clipId, fallbackSeconds, onPlaying, onFailed, onEnded, onSkip, paused }: VideoPlayerProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [mode, setMode] = useState<VideoMode>('loading');
   const [touch] = useState(isTouch);
@@ -74,6 +76,10 @@ export function VideoPlayer({ clipId, fallbackSeconds, onPlaying, onEnded, onSki
     }, LOAD_TIMEOUT_SECONDS * 1000);
     return () => window.clearTimeout(t);
   }, []);
+
+  useEffect(() => {
+    if (mode === 'fallback') onFailed?.(clipId);
+  }, [mode, clipId, onFailed]);
 
   // Fallback after a late failure (the placeholder runs its own timer when nothing loaded).
   useEffect(() => {

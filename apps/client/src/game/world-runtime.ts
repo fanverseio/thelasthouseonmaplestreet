@@ -78,6 +78,8 @@ export interface WorldRuntimeOptions {
   onLine?: (line: SpokenLine) => void;
   /** Called for every sequence effect (audio cues, fx) the runtime itself does not render. */
   onEffect?: (effect: SequenceEffect) => void;
+  /** A clip file started playing: cut any voice line now (new lines are held back until it ends). */
+  onClipStart?: () => void;
   /** An `encounter` action fired. Returns a failure reason, or null on success (game/encounter-runtime.ts). */
   onEncounter?: (op: 'interact', id: string) => string | null;
   /**
@@ -110,7 +112,9 @@ export interface WorldRuntime {
   /** Actions in range for the side panel, nearest first. selected is the one E will use. */
   readonly actions: readonly ActionOption[];
   /** The sequence runner asked for / ended a clip: view reports clip state here. */
-  signal(signal: SequenceSignal): void;
+  signal(signal: SequenceSignal | { videoFailed: string }): void;
+  /** True while a clip file is on screen and playing: game voice, subtitles and voice cues are held back. */
+  readonly clipPlaying: boolean;
   /** Speak a dialogue line now, or after sim seconds from now. */
   say(lineId: string, after?: number): void;
   /** Present entities for the greybox view. */
@@ -253,6 +257,9 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
   const tPresses: Partial<Record<PuzzleId, number>> = {};
   let subtitle: (SpokenLine & { until: number }) | null = null;
   let video: { clipId: string; fallbackSeconds: number } | null = null;
+  /** Clip whose file is playing. Set by `videoPlaying`, cleared by end, error, stop or skip (video becomes null). */
+  let playingClip: string | null = null;
+  const clipPlaying = (): boolean => playingClip !== null && video?.clipId === playingClip;
   let prompt: string | null = null;
   let sceneLoading: SceneId | null = null;
   let version = 0;
@@ -293,7 +300,7 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
 
   function say(lineId: string): void {
     const line = getLine(lineId);
-    if (!line) return;
+    if (!line || clipPlaying()) return; // the clip carries its own voice and captions
     const s = { lineId: line.id, speaker: line.speaker, text: line.text };
     subtitle = { ...s, until: simTime + subtitleSeconds(line.text) };
     spoken.push(line.id);
@@ -310,7 +317,7 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
       );
     },
     onEffect: (e: SequenceEffect) => {
-      options.onEffect?.(e);
+      if (!(clipPlaying() && e.k === 'audio' && e.bus === 'vo')) options.onEffect?.(e);
       if (e.k === 'light') {
         setLight(e.target, e.effect, e.seconds ?? 2);
       } else if (e.k === 'spawn' || e.k === 'despawn') {
@@ -767,7 +774,23 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
     get actions() {
       return actionList;
     },
-    signal: (s) => runner.signal(s),
+    signal(s) {
+      if ('videoPlaying' in s) {
+        playingClip = s.videoPlaying;
+        if (clipPlaying()) {
+          subtitle = null;
+          options.onClipStart?.();
+          changed();
+        }
+      } else if ('videoEnded' in s || 'videoFailed' in s) {
+        playingClip = null;
+        changed();
+      }
+      if (!('videoFailed' in s)) runner.signal(s);
+    },
+    get clipPlaying() {
+      return clipPlaying();
+    },
     visibleEntities() {
       const hl = new Set(highlights());
       const live = new Map(interactables().map((i) => [i.id, i]));

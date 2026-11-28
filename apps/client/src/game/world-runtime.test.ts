@@ -278,6 +278,93 @@ describe('generic runtime: later beats are data only', () => {
     expect(rt.sequences.active).toBeNull();
   });
 });
+describe('game voice is held back while a clip plays', () => {
+  const LINE = 'vo_elena_b1_01';
+  function setup() {
+    const store = createGameStore();
+    store.getState().startNewGame('classic');
+    const lines: string[] = [];
+    let clipStarts = 0;
+    const rt = createWorldRuntime({
+      store,
+      onLine: (l) => lines.push(l.lineId),
+      onClipStart: () => clipStarts++,
+      content: {
+        placements: { ...PLACEMENTS, 'trg.street.seq1': { x: 0, z: 0, r: 2 } },
+        sequences: [
+          {
+            id: 'seq1_empty_street',
+            kind: 'horror',
+            trigger: { entity: 'trg.street.seq1' },
+            requires: [],
+            owns: [],
+            policy: { locket: 'allowed', angelActions: 'blocked', control: 'full' },
+            maxForcedSeconds: 5,
+            skippable: true,
+            setsOnComplete: [],
+            steps: [{ t: 'video', clipId: 'clip_seq1', fallbackSeconds: 2 }],
+          },
+        ],
+        interactions: {
+          interactions: [],
+          hints: [],
+          triggers: [{ id: 'trg.street.seq1', actions: [{ do: 'startSequence', sequence: 'seq1_empty_street' }] }],
+        },
+      },
+    });
+    rt.tick(SIM_DT, { x: 0, z: 0 });
+    return { rt, lines, starts: () => clipStarts };
+  }
+
+  it('says lines while the clip is only loading or missing (fallback keeps voice and subtitles)', () => {
+    const { rt, lines } = setup();
+    rt.say(LINE);
+    expect(lines).toEqual([LINE]);
+    expect(rt.subtitle?.lineId).toBe(LINE);
+  });
+
+  it('cuts the voice and drops subtitles and new lines once the clip plays', () => {
+    const { rt, lines, starts } = setup();
+    rt.say(LINE);
+    rt.signal({ videoPlaying: 'clip_seq1' });
+    expect(starts()).toBe(1);
+    expect(rt.clipPlaying).toBe(true);
+    expect(rt.subtitle).toBeNull();
+    rt.say(LINE);
+    expect(lines).toEqual([LINE]);
+    expect(rt.subtitle).toBeNull();
+  });
+
+  it('restores voice after the clip ends', () => {
+    const { rt, lines } = setup();
+    rt.signal({ videoPlaying: 'clip_seq1' });
+    rt.signal({ videoEnded: 'clip_seq1' });
+    rt.tick(SIM_DT, { x: 0, z: 0 });
+    expect(rt.clipPlaying).toBe(false);
+    rt.say(LINE);
+    expect(lines).toEqual([LINE]);
+  });
+
+  it('restores voice after a skip (the sequence ends without videoEnded)', () => {
+    const { rt, lines } = setup();
+    rt.signal({ videoPlaying: 'clip_seq1' });
+    rt.sequences.skip();
+    expect(rt.video).toBeNull();
+    expect(rt.clipPlaying).toBe(false);
+    rt.say(LINE);
+    expect(lines).toEqual([LINE]);
+  });
+
+  it('restores voice after a clip error', () => {
+    const { rt, lines } = setup();
+    rt.signal({ videoPlaying: 'clip_seq1' });
+    rt.signal({ videoFailed: 'clip_seq1' });
+    expect(rt.clipPlaying).toBe(false);
+    rt.say(LINE);
+    expect(lines).toEqual([LINE]);
+  });
+});
+
 describe('P1 hints through the runtime', () => {
   it('speaks at 45 s, highlights the jar at 90 s, and stops once the key is taken', () => {
     const { rt, tick, walkTo, press, flags } = setup();
