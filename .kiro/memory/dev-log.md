@@ -172,3 +172,6 @@ game/mobile-mode.ts detects phones/tablets (a fine pointer keeps touch laptops d
 
 ## 2026-11-28 20:20 | gotcha | Ghost click after a touch that changes the screen
 A touch that pauses at once (React re-renders inside pointerdown/up) ends with a click on the pause screen, which resumed the game. Cancelling touchstart did not help in emulation (no touchstart reached the page). Fix: the pause screen ignores a click whose pointerId equals the Pause tap's; the touch controls stay mounted (hidden) outside play.
+
+## 2026-11-28 23:30 | decision | Game voice never overlaps a cinematic clip
+Author rule. world-runtime holds back say()/subtitles and `vo` audio cues while a clip file plays (`videoPlaying` until end, skip, stop or `videoFailed`) and calls `onClipStart` so the voice player stops and clears its queue. A missing file (placeholder) keeps voice. Cut lines: vo_elena_b1_06 (drawer, before the Angel intro clip) and vo_gartner_b5_02 (shed, ran into the flashback); a 2 s pause now precedes the Gartner clip. content/video/no-voice-on-clips.test.ts checks every clip trigger and voice timing before each clip.

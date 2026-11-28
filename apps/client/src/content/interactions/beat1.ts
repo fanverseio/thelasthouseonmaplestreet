@@ -42,7 +42,7 @@ export const BEAT1: InteractionContent = {
       actions: [
         { do: 'useSocket', item: 'drawer_key' },
         { do: 'setFlag', flag: 'locket_taken' },
-        { do: 'say', line: 'vo_elena_b1_06' },
+        // No line here: the Angel intro clip starts at once and carries its own voice (author: never overlap a clip).
         { do: 'startSequence', sequence: 'angel_intro' },
       ],
     },

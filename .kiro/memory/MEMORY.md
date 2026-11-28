@@ -19,6 +19,7 @@ Short, durable notes that a future session needs and cannot easily re-derive. Ke
 - Spells: Bolt after Seq 2, Ward at Briggs' first telegraphed attack, Purify when he is stunned. Felix's 3rd appearance is at the first anchor.
 
 - Cinematics = generated video clips played by a 'video' sequence step; never build cinematics in code (author decision 2026-11-07). API details come later.
+- Game voice never overlaps a playing clip (author 2026-11-28): runtime holds back lines; content/video/no-voice-on-clips.test.ts guards clip triggers.
 
 - Add a beat = entities in registry + placements.ts + content/interactions/beatN.ts + content/sequences/beatN.ts + dialogue lines (world-runtime is generic).
 

@@ -29,7 +29,9 @@ export const SEQ4_GARTNER_CONFESSION: SequenceDef = {
     { t: 'light', target: BULB, effect: 'on' },
     ...say('vo_gartner_b5_01', 3.5),
     ...say('vo_elena_b5_02', 3),
-    ...say('vo_gartner_b5_02', 5.5),
+    // vo_gartner_b5_02 was cut (author 2026-11-28): the flashback clip covers it, and its voice ran into the clip.
+    // This pause lets the lines above finish before the clip (content/no-voice-on-clips.test.ts).
+    { t: 'wait', seconds: 2 },
     // The flashback clip carries vo_gartner_b5_03 and _04 (spoken in the video). Hold E ends the clip only.
     { t: 'video', clipId: 'cin_gartner_confession', fallbackSeconds: 22 },
     ...say('vo_gartner_b5_05', 4),
