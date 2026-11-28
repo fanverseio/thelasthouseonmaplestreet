@@ -1,6 +1,8 @@
 # The Last House on Maple Street
 
-> **Project status (2026-11-28).** Classic Mode plays the whole story to both endings (headless tests cover every checkpoint); art is partly greybox. **AI-Enhanced Mode works**: free-text Angel chat (`/api/angel/chat`), a two-passphrase login (`/api/access/redeem`), a top-left credit bar, three validated world actions (flicker lights, reveal a clue, restore magic), and a fall back to authored Classic lines on any AI failure. Not built yet: side quests, glitches, live TTS and the in-game provider form. Features marked **Planned, not yet available** do not exist yet. Coding agents: read [For AI Coding Agents](#for-ai-coding-agents) before running anything.
+> **Project status (2026-11-28).** Classic Mode plays the whole story to both endings (headless tests cover every checkpoint) with 16 video cinematics; art is partly greybox. **AI-Enhanced Mode works**: free-text Angel chat (`/api/angel/chat`), a two-passphrase login (`/api/access/redeem`), a top-left credit bar, three validated world actions (flicker lights, reveal a clue, restore magic), and a fall back to authored Classic lines on any AI failure. A **mobile mode** (Chrome on Android, landscape) exists. Not built yet: side quests, glitches, live TTS and the in-game provider form. Features marked **Planned, not yet available** do not exist yet. Coding agents: read [For AI Coding Agents](#for-ai-coding-agents) before running anything.
+>
+> **Live demo:** https://thelasthouseonmaplestreet.vercel.app (Classic Mode needs no login; AI mode needs the two passphrases from the private Devpost form).
 
 A first-person 3D psychological horror game for desktop browsers, built for the **Kiroween 2026** hackathon (category: Costume Contest).
 
@@ -8,9 +10,9 @@ It is Halloween night. Elena Hart's eight-year-old son Felix has vanished, and M
 
 ## Overview
 
-### Features (planned)
+### Features
 
-- First-person exploration of one compact neighbourhood laid out as a loop, with fog, moonlight and real-time in-engine cinematics.
+- First-person exploration of one compact neighbourhood laid out as a loop, with fog and moonlight. Cinematics are 16 pre-made video clips (see [Assets and credits](#assets-and-credits)).
 - About 25-30 minutes for a first playthrough. Everyone starts at Elena's home and follows the same story.
 - Six authored horror sequences. Felix's spirit appears three times.
 - Three spells: **Arcane Bolt**, **Purify** and **Ward**. Weakened enemies kneel and wait: save them with Purify, or destroy them with a charged bolt. Your choices quietly shape the Angel.
@@ -36,7 +38,7 @@ The Angel's LLM can only _propose_ structured actions. The game engine checks ev
 
 ### Technology
 
-React, Vite, TypeScript, Three.js with React Three Fiber, Zustand, zod, Node.js, Vitest, Playwright. Hosted on Vercel (static client plus Vercel Functions) with Upstash Redis for AI quotas. LLM access through generic OpenAI-compatible and Anthropic-compatible adapters. Voice by ElevenLabs (pre-generated). Models made in Blender.
+React, Vite, TypeScript, Three.js with React Three Fiber, Zustand, zod, Node.js, Vitest, Playwright. Hosted on Vercel (static client plus Vercel Functions) with Upstash Redis for AI quotas. LLM access through generic OpenAI-compatible and Anthropic-compatible adapters. Voice by ElevenLabs (pre-generated). Models made in Blender. Full list: [CREDITS.md](CREDITS.md).
 
 ## Prerequisites
 
@@ -198,12 +200,13 @@ apps/client/                Game client (Vite + React + R3F)
   public/assets/            Final game assets (committed): models, textures, audio, video (cinematic clips)
   e2e/                      Playwright browser tests                                
 apps/server/src/            Local API server and shared request handlers
-  handlers/                 health, config/status (access, chat, tts later)
+  handlers/                 health, config/status, access/redeem, angel/chat (tts later)
+  llm/  limits/  store/     Provider adapters (openai, anthropic, mock); quotas and spend ceiling; usage store (Upstash or memory)
   local.ts                  Local server entry point (port 3000)
 packages/shared/src/        zod schemas and types shared by client, server and saves
 scripts/                    dev.mjs (runs both services), check-secrets.mjs, check-readme-sync.mjs
-api/                        Vercel Function entry points (hosted): health, config/status. `vercel.json` sets build, output and headers. GitHub Actions (`.github/workflows/ci.yml`) checks every push; Vercel deploys from Git.
-tools/                      Asset tools: gen-voice.mjs (ElevenLabs: `all` makes every voice line), gen-sound.mjs (ElevenLabs: `all` makes every sound effect and ambience loop from sound-cues.mjs; `dry-run` shows the credit estimate) [others planned]
+api/                        Vercel Function entry points (hosted): health, config/status, access/redeem, angel/chat. `vercel.json` sets build, output and headers. GitHub Actions (`.github/workflows/ci.yml`) checks every push; Vercel deploys from Git.
+tools/                      Asset tools: gen-voice.mjs (ElevenLabs: `all` makes every voice line), gen-sound.mjs (ElevenLabs: `all` makes every sound effect and ambience loop from sound-cues.mjs; `dry-run` shows the credit estimate), hash-access-code.mjs (makes the hashed AI login line)
 assets/src/  assets/raw/    Blender sources; raw generator output (ignored)
 .github/workflows/ci.yml    CI: typecheck, lint, test, check, build
 .kiro/steering/             Always-on project rules (product, tech, structure, canon, story flow, memory)
@@ -233,9 +236,16 @@ These match `package.json` exactly (`npm run check` fails if they drift).
 
 To scan only staged files before a commit: `node scripts/check-secrets.mjs --staged`.
 
-### Deploying to Vercel (Classic mode)
+### Deploying to Vercel
 
-For the repository owner only; setup and local runs never deploy. In Vercel, import the repo (preset Other; `vercel.json` sets build and output). Set the Production Branch to `feat/phase1-foundations` (Settings, Environments, Production, Branch Tracking), Node.js to 24.x, and add the variable `APP_MODE=hosted`. No key and no Redis are needed: with `APP_MODE=hosted` and no `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`, `/api/config/status` reports `aiAvailable: false` and the game plays Classic. To lock the site to your own IP, add a Vercel Firewall rule that denies all other IPs, and delete it before judging. Full steps: `.kiro/specs/the-last-house/docs/hosting-ops.md` section 9.
+For the repository owner only; setup and local runs never deploy. Live site: https://thelasthouseonmaplestreet.vercel.app. In Vercel, import the repo (preset Other; `vercel.json` sets build, output, headers and the SPA rewrite). Set the Production Branch to `feat/phase1-foundations` (Settings, Environments, Production, Branch Tracking) and Node.js to 24.x.
+
+- **Classic only**: add `APP_MODE=hosted`. With no provider and no Redis, `/api/config/status` reports `aiAvailable: false` and the game plays Classic.
+- **Hosted AI** needs all of these (names only; values go in Vercel by hand, secrets as Sensitive): `APP_MODE`, `LLM_PROTOCOL`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `SESSION_SECRET` (16+ characters, 32+ advised), `ACCESS_CODE_HASHES` (or `PASSPHRASE_01` and `PASSPHRASE_02`), and the Upstash Redis pair (`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, or the `KV_REST_API_URL` and `KV_REST_API_TOKEN` that the Vercel Upstash integration adds). If any is missing, AI stays off on purpose (fail closed). `AI_SPEND_CEILING_USD` defaults to 25.
+- Make the login hash line with `node tools/hash-access-code.mjs` (reads the pair from `.env`, writes a git-ignored file).
+- To lock the site to your own IP, add a Vercel Firewall rule that denies all other IPs, and delete it before judging.
+
+Full steps: `.kiro/specs/the-last-house/docs/hosting-ops.md` sections 9 and 10.
 
 ### Troubleshooting
 
@@ -268,10 +278,8 @@ Works now:
 - [ ] `npm run typecheck`, `npm run lint`, `npm test` and `npm run check` all pass.
 - [ ] Mobile (emulated): Chrome devtools device mode, a phone in landscape, reload. The pause screen says "Tap to resume" and the touch buttons show after a tap. `npm run test:e2e` runs the same in `apps/client/e2e/mobile.spec.ts`.
 
-Planned, not yet available:
-
 - [ ] The warning screen and main menu appear; audio starts after the first click.
-- [ ] New Game -> Classic starts in Felix's bedroom; WASD, mouse look and E work.
+- [ ] New Game -> Classic starts at Elena's home; WASD, mouse look and E work.
 - [ ] The locket can be found and opened with T.
 - [ ] Quitting to the menu shows Continue; Continue resumes at the last checkpoint.
 - [ ] AI mode with `LLM_PROTOCOL=mock` answers in the locket.
@@ -285,7 +293,7 @@ Planned, not yet available:
 
 ## Assets and credits
 
-Final game assets are committed under `apps/client/public/assets/` so a fresh clone runs. Raw generator output in `assets/raw/` is git-ignored. Third-party and generated assets will be listed in `CREDITS.md`.
+Final game assets are committed under `apps/client/public/assets/` so a fresh clone runs. Raw generator output in `assets/raw/` is git-ignored. Third-party and AI-generated assets are listed in [CREDITS.md](CREDITS.md).
 
 Cinematics are 16 MP4 clips (H.264 + AAC, 1280x720, about 84 MB) in `apps/client/public/assets/video/`, one per clip id in `apps/client/src/content/video/clips.ts`, named `<clipId>.mp4`. The voices are inside the clips. The game plays them full screen; if a file is missing or fails to load, a black placeholder runs for the clip's length so the story never stops. A test checks that every clip id has a file. To replace a clip, keep the name, then remux for fast start without re-encoding: `ffmpeg -i in.mp4 -c copy -movflags +faststart <clipId>.mp4`.
 
