@@ -163,7 +163,9 @@ describe('Beat 1 headless playthrough: New Game to home_done', () => {
     tick(30);
     expect(rt.sequences.active).toBeNull();
     expect(flags()).toContain('angel_awake');
-    expect(rt.spoken).toEqual(expect.arrayContaining(['vo_angel_b1_03', 'vo_angel_b1_04']));
+    // The intro clip carries the Angel's lines now (content/video/clip-lines.ts): the game speaks none of them.
+    expect(rt.spoken).not.toContain('vo_angel_b1_03');
+    expect(rt.spoken).not.toContain('vo_angel_b1_04');
     // Note 4: nothing of Felix's voice misfires right after the locket opens.
     expect(rt.spoken).not.toContain('vo_felix_b1_01');
     expect(rt.spoken).not.toContain('vo_elena_b1_08');
@@ -362,6 +364,79 @@ describe('game voice is held back while a clip plays', () => {
     expect(rt.clipPlaying).toBe(false);
     rt.say(LINE);
     expect(lines).toEqual([LINE]);
+  });
+});
+
+describe('lines a clip carries play only when its file is missing', () => {
+  it('skips an ifNoClip pause while the clip file exists, and keeps it when it is missing', () => {
+    const run = (missing: boolean) => {
+      const store = createGameStore();
+      store.getState().startNewGame('classic');
+      const rt = createWorldRuntime({
+        store,
+        clipMissing: () => missing,
+        content: {
+          placements: { ...PLACEMENTS, 'trg.street.seq1': { x: 0, z: 0, r: 2 } },
+          sequences: [
+            {
+              id: 'seq1_empty_street',
+              kind: 'horror',
+              trigger: { entity: 'trg.street.seq1' },
+              requires: [],
+              owns: [],
+              policy: { locket: 'allowed', angelActions: 'blocked', control: 'full' },
+              maxForcedSeconds: 5,
+              skippable: true,
+              setsOnComplete: [],
+              steps: [
+                { t: 'video', clipId: 'clip_seq1', fallbackSeconds: 2 },
+                { t: 'wait', seconds: 5, ifNoClip: 'clip_seq1' },
+              ],
+            },
+          ],
+          interactions: {
+            interactions: [],
+            hints: [],
+            triggers: [{ id: 'trg.street.seq1', actions: [{ do: 'startSequence', sequence: 'seq1_empty_street' }] }],
+          },
+        },
+      });
+      rt.tick(SIM_DT, { x: 0, z: 0 });
+      rt.signal({ videoEnded: 'clip_seq1' });
+      rt.tick(SIM_DT, { x: 0, z: 0 });
+      return rt.sequences.active;
+    };
+    expect(run(false)).toBeNull();
+    expect(run(true)).toBe('seq1_empty_street');
+  });
+
+  const CARRIED = 'vo_elena_b1_06'; // cin_angel_intro (content/video/clip-lines.ts)
+  const make = (clipMissing?: (id: string) => boolean) => {
+    const store = createGameStore();
+    store.getState().startNewGame('classic');
+    const lines: string[] = [];
+    const rt = createWorldRuntime({ store, onLine: (l) => lines.push(l.lineId), ...(clipMissing && { clipMissing }) });
+    return { rt, lines };
+  };
+
+  it('drops the line while the clip file exists', () => {
+    const { rt, lines } = make();
+    rt.say(CARRIED);
+    expect(lines).toEqual([]);
+    expect(rt.subtitle).toBeNull();
+  });
+
+  it('plays it when the view reports the file missing', () => {
+    const { rt, lines } = make((id) => id === 'cin_angel_intro');
+    rt.say(CARRIED);
+    expect(lines).toEqual([CARRIED]);
+  });
+
+  it('plays it after the clip failed to load (videoFailed)', () => {
+    const { rt, lines } = make();
+    rt.signal({ videoFailed: 'cin_angel_intro' });
+    rt.say(CARRIED);
+    expect(lines).toEqual([CARRIED]);
   });
 });
 

@@ -32,6 +32,7 @@ import { cuesForEnemyEvent, cuesForRitualEvent, cuesForSpellEvent, cueForAngelLi
 import { duckForEffect, sfx } from '../services/sfx.ts';
 import { duckAmbienceFor, startSoundDirector, type SoundDirector } from '../services/sound-director.ts';
 import { createVoicePlayer } from '../services/voice-player.ts';
+import { probeClips } from '../services/clip-probe.ts';
 import { zoneAt } from '../game/world-runtime.ts';
 import { GATES } from '../content/world/gates.ts';
 import { gameStore, saveStorage, settingsStore, useGame } from '../store/index.ts';
@@ -118,6 +119,7 @@ export function GameView() {
   );
   // Voice-over: one line at a time, started by the runtime's onLine with the subtitle.
   const voice = useMemo(() => createVoicePlayer(), []);
+  const clipProbe = useMemo(() => probeClips(), []);
   // Set while T asks for a locket line: that line cuts the one playing instead of waiting (author: T skips).
   const locketSkip = useRef(false);
   const lastTPress = useRef(-Infinity);
@@ -134,6 +136,7 @@ export function GameView() {
         onTick: (dt) => feedback.step(dt),
         loadScene: loadSceneHook,
         onClipStart: () => voice.stop(), // a cinematic clip carries its own voice
+        clipMissing: (clipId) => clipProbe.missing(clipId), // lines a clip carries play only without its file
         // Voice-over plays with every subtitle and locket line. A T press skips straight to its line.
         onLine: (line) => (locketSkip.current ? voice.interrupt(line) : voice.speak(line)),
         onEffect: (e) => {
@@ -142,7 +145,7 @@ export function GameView() {
           if (duck) duckAmbienceFor(duck.level, duck.seconds);
         },
       }),
-    [enemies, spells, feedback, voice],
+    [enemies, spells, feedback, voice, clipProbe],
   );
   useEffect(() => () => voice.stop(), [voice]); // leaving the game stops any line still playing
   // Sound: ambience by zone, footsteps, flag cues (the director), and the event streams below.

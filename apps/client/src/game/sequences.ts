@@ -43,7 +43,8 @@ export type SequenceStep =
   | { t: 'unlockSpell'; spell: SpellId }
   /** orFlags: with until 'flag', any of these also ends the prompt (a two-way choice). */
   | { t: 'prompt'; textId: string; until: 'input' | 'flag'; flag?: ProgressFlag; orFlags?: ProgressFlag[] }
-  | { t: 'wait'; seconds: number }
+  /** `ifNoClip`: a pause that only runs when that clip's file is missing (it went with a line the clip now carries). */
+  | { t: 'wait'; seconds: number; ifNoClip?: string }
   | { t: 'waitFor'; cond: { flag: ProgressFlag } | { trigger: EntityId } | { input: 'interact' } }
   | { t: 'parallel'; steps: SequenceStep[] };
 
@@ -107,6 +108,8 @@ export interface SequenceRunnerOptions {
   onEffect?: (effect: SequenceEffect) => void;
   /** Called at completion or skip for each spell the sequence unlocks (the store has no spell action yet). */
   onUnlockSpell?: (spell: SpellId, sequenceId: SequenceId) => void;
+  /** Is this clip's file missing? Drives `ifNoClip` waits. Default: never missing. */
+  clipMissing?: (clipId: string) => boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -245,6 +248,7 @@ export function worstCaseForcedSeconds(defs: readonly SequenceDef[]): number {
 interface ExecCtx {
   emit: (e: EffectBody) => void;
   hasFlag: (f: string) => boolean;
+  clipMissing: (clipId: string) => boolean;
   signals: Set<string>;
 }
 
@@ -302,6 +306,8 @@ class Exec {
           this.remaining = null;
           ctx.emit({ k: 'videoStop', clipId: step.clipId });
         }
+      } else if (step.t === 'wait' && step.ifNoClip && this.remaining === null && !ctx.clipMissing(step.ifNoClip)) {
+        // The clip plays and carries this moment: no pause.
       } else if (step.t === 'wait') {
         this.remaining ??= step.seconds;
         if (this.remaining > budget) {
@@ -387,6 +393,7 @@ export function createSequenceRunner(options: SequenceRunnerOptions): SequenceRu
   const results: SequenceResult[] = [];
 
   const hasFlag = (f: string) => store.getState().progress.flags.includes(f);
+  const clipMissing = options.clipMissing ?? (() => false);
 
   function makeEmitter(out: SequenceEffect[], id: SequenceId) {
     return (body: EffectBody) => {
@@ -415,7 +422,7 @@ export function createSequenceRunner(options: SequenceRunnerOptions): SequenceRu
     let budget = dt;
     while (activeDef && exec) {
       const def = activeDef;
-      exec.advance(budget, { emit: makeEmitter(out, def.id), hasFlag, signals });
+      exec.advance(budget, { emit: makeEmitter(out, def.id), hasFlag, clipMissing, signals });
       if (!exec.done) return;
       finish(def, 'completed', out);
       const next = queue.shift();

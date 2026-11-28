@@ -11,6 +11,7 @@ import { moralityBand, ZONE_IDS, type EntityId, type ProgressFlag, type PuzzleId
 import { ALL_INTERACTIONS } from '../content/interactions/index.ts';
 import type { Action, Cond, EntityCheck, InteractionContent, InteractionDef } from '../content/interactions/types.ts';
 import { getLine } from '../content/dialogue/index.ts';
+import { clipOfLine } from '../content/video/clip-lines.ts';
 import { JOURNAL_PAGES, type JournalPageId } from '../content/journal/pages.ts';
 import { ALL_SEQUENCES } from '../content/sequences/index.ts';
 import { PLACEMENTS, type Placement } from '../content/world/placements.ts';
@@ -80,6 +81,11 @@ export interface WorldRuntimeOptions {
   onEffect?: (effect: SequenceEffect) => void;
   /** A clip file started playing: cut any voice line now (new lines are held back until it ends). */
   onClipStart?: () => void;
+  /**
+   * Is this clip's file missing (checked by the view at start)? Lines a clip carries (content/video/clip-lines.ts)
+   * play only then. A clip that fails while playing (`videoFailed`) also counts as missing. Default: never missing.
+   */
+  clipMissing?: (clipId: string) => boolean;
   /** An `encounter` action fired. Returns a failure reason, or null on success (game/encounter-runtime.ts). */
   onEncounter?: (op: 'interact', id: string) => string | null;
   /**
@@ -260,6 +266,8 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
   /** Clip whose file is playing. Set by `videoPlaying`, cleared by end, error, stop or skip (video becomes null). */
   let playingClip: string | null = null;
   const clipPlaying = (): boolean => playingClip !== null && video?.clipId === playingClip;
+  const failedClips = new Set<string>();
+  const clipMissing = (clipId: string): boolean => failedClips.has(clipId) || (options.clipMissing?.(clipId) ?? false);
   let prompt: string | null = null;
   let sceneLoading: SceneId | null = null;
   let version = 0;
@@ -301,6 +309,8 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
   function say(lineId: string): void {
     const line = getLine(lineId);
     if (!line || clipPlaying()) return; // the clip carries its own voice and captions
+    const carriedBy = clipOfLine(line.id);
+    if (carriedBy && !clipMissing(carriedBy)) return; // this moment belongs to a clip (author rule)
     const s = { lineId: line.id, speaker: line.speaker, text: line.text };
     subtitle = { ...s, until: simTime + subtitleSeconds(line.text) };
     spoken.push(line.id);
@@ -311,6 +321,7 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
 
   const runner = createSequenceRunner({
     store,
+    clipMissing,
     onUnlockSpell: (spell) => {
       store.setState((s) =>
         s.player.spellsUnlocked.includes(spell) ? s : { player: { ...s.player, spellsUnlocked: [...s.player.spellsUnlocked, spell] } },
@@ -783,6 +794,7 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
           changed();
         }
       } else if ('videoEnded' in s || 'videoFailed' in s) {
+        if ('videoFailed' in s) failedClips.add(s.videoFailed);
         playingClip = null;
         changed();
       }
