@@ -1,15 +1,16 @@
 import type { SequenceDef, SequenceStep } from '../../game/sequences.ts';
 import type { EntityId } from '@tlh/shared';
 
-/** A spoken line, then a pause long enough to read it (the runner is the clock; lines are subtitles). */
-const say = (lineId: string, seconds: number): SequenceStep[] => [
+/** A line the clip now carries (content/video/clip-lines.ts): it and its pause run only when the clip file is missing. */
+const fallbackSay = (clipId: string, lineId: string, seconds: number): SequenceStep[] => [
   { t: 'line', lineId },
-  { t: 'wait', seconds },
+  { t: 'wait', seconds, ifNoClip: clipId },
 ];
 
 /**
  * Beat 1 step 5: the locket opens itself. The clip `cin_angel_intro` carries the first three lines
- * (vo_angel_b1_01, vo_elena_b1_07, vo_angel_b1_02, spoken in the video); the last two stay in the game.
+ * (vo_angel_b1_01, vo_elena_b1_07, vo_angel_b1_02, spoken in the video). The last two lines play only when the clip
+ * file is missing (author rule: the clip carries the moment alone).
  * Skippable: a skip sets angel_awake like a full run.
  */
 export const ANGEL_INTRO: SequenceDef = {
@@ -24,8 +25,8 @@ export const ANGEL_INTRO: SequenceDef = {
   setsOnComplete: ['angel_awake'],
   steps: [
     { t: 'video', clipId: 'cin_angel_intro', fallbackSeconds: 27 },
-    ...say('vo_angel_b1_03', 6),
-    ...say('vo_angel_b1_04', 5),
+    ...fallbackSay('cin_angel_intro', 'vo_angel_b1_03', 6),
+    ...fallbackSay('cin_angel_intro', 'vo_angel_b1_04', 5),
     { t: 'setFlag', flag: 'angel_awake' },
   ],
 };

@@ -9,6 +9,8 @@ import { getLine } from '../dialogue/index.ts';
 import { ENCOUNTER_BINDINGS } from '../encounters/index.ts';
 import { ALL_INTERACTIONS, type Action } from '../interactions/index.ts';
 import { ALL_SEQUENCES } from '../sequences/index.ts';
+import { CLIP_FALLBACK_LINES, clipOfLine } from './clip-lines.ts';
+import { VIDEO_CLIPS } from './clips.ts';
 
 /**
  * Author rule (2026-11-28): game voice never overlaps a cinematic clip. The runtime cuts any line still playing when
@@ -56,6 +58,63 @@ const opensOnClip = (def: SequenceDef): boolean => {
   return false;
 };
 
+/** Seconds a clip's place reaches past its end (author: the 10 s around a clip). */
+const AFTER_WINDOW_S = 10;
+const playerPaced = (s: SequenceStep): boolean => s.t === 'prompt' || s.t === 'waitFor';
+const isClip = (s: SequenceStep, clipId: string): boolean => s.t === 'video' && s.clipId === clipId;
+
+/**
+ * Every line the game can speak at a clip's place, with where it comes from:
+ * - in its sequence: lines since the last player-paced step before the clip, and lines up to the next
+ *   player-paced step within 10 s after it;
+ * - the action lists that start the sequence (a `say` there is spoken as the clip begins);
+ * - flag rules on the flags the clip's sequence sets right after the clip (within 10 s) and on its outcome flags;
+ * - the start lines of an encounter the clip introduces (its sequence owns the enemy and the encounter requires
+ *   the clip's trigger flag), spoken as Elena walks up right after the clip.
+ */
+function linesAtPlace(clipId: string): { line: string; where: string }[] {
+  const out: { line: string; where: string }[] = [];
+  for (const def of clipSequences) {
+    const i = def.steps.findIndex((s) => isClip(s, clipId));
+    if (i < 0) continue;
+    for (let j = i - 1; j >= 0 && !playerPaced(def.steps[j]!); j--) {
+      const s = def.steps[j]!;
+      if (s.t === 'line') out.push({ line: s.lineId, where: `${def.id} before the clip` });
+    }
+    let t = 0;
+    let reachesEnd = true;
+    for (let j = i + 1; j < def.steps.length; j++) {
+      const s = def.steps[j]!;
+      if (playerPaced(s) || s.t === 'video' || t > AFTER_WINDOW_S) {
+        reachesEnd = false;
+        break;
+      }
+      if (s.t === 'line') out.push({ line: s.lineId, where: `${def.id} after the clip` });
+      if (s.t === 'wait' && !s.ifNoClip) t += s.seconds;
+    }
+    for (const { where, actions } of triggersOf(def)) {
+      for (const a of actions) if (a.do === 'say') out.push({ line: a.line, where });
+    }
+    const flags = new Set<string>([
+      ...(reachesEnd ? def.setsOnComplete : []),
+      ...def.steps.flatMap((s) => (isClip(s, clipId) && s.t === 'video' && s.ifFlag ? [s.ifFlag] : [])),
+      ...('flag' in def.trigger && def.steps[0] && isClip(def.steps[0], clipId) ? [def.trigger.flag] : []),
+    ]);
+    for (const r of ALL_INTERACTIONS.onFlag ?? []) {
+      if (!flags.has(r.flag)) continue;
+      for (const a of r.actions) if (a.do === 'say' && (a.after ?? 0) <= AFTER_WINDOW_S) out.push({ line: a.line, where: `onFlag ${r.flag}` });
+    }
+    if ('flag' in def.trigger) {
+      const flag = def.trigger.flag;
+      for (const b of ENCOUNTER_BINDINGS) {
+        if (!def.owns.includes(b.entity as never) || !(b.requires ?? []).includes(flag as never)) continue;
+        for (const l of b.startLines ?? []) out.push({ line: l, where: `encounter ${b.id} start` });
+      }
+    }
+  }
+  return out;
+}
+
 /** Seconds of voice still to play when each video step starts (time is reset at player-paced steps). */
 function voiceLeftAtClips(steps: readonly SequenceStep[]): { clipId: string; left: number }[] {
   const out: { clipId: string; left: number }[] = [];
@@ -63,6 +122,8 @@ function voiceLeftAtClips(steps: readonly SequenceStep[]): { clipId: string; lef
   let voiceEnd = 0; // when the last queued line ends
   let free = 0; // when the next line may start (after the gap)
   for (const s of steps) {
+    if (s.t === 'line' && clipOfLine(s.lineId)) continue; // dropped while the clip file exists
+    if (s.t === 'wait' && s.ifNoClip) continue; // skipped while the clip file exists
     if (s.t === 'line') {
       const start = Math.max(now, free);
       voiceEnd = start + voiceSeconds(s.lineId);
@@ -89,9 +150,23 @@ describe('no game voice is queued on a cinematic clip', () => {
 
   it.each(clipSequences.filter(opensOnClip).map((d) => [d.id, d] as const))('%s: its trigger speaks no line', (_id, def) => {
     for (const { where, actions } of triggersOf(def)) {
-      const spoken = actions.filter((a) => a.do === 'say' || a.do === 'readPage');
+      const spoken = actions.filter((a) => (a.do === 'say' && !clipOfLine(a.line)) || a.do === 'readPage');
       expect(spoken, `${where} speaks on the ${def.id} clip`).toEqual([]);
     }
+  });
+
+  it('every clip in clips.ts is played by a sequence, and every fallback list names a real clip and real lines', () => {
+    const played = new Set(clipSequences.flatMap((d) => d.steps.flatMap((s) => (s.t === 'video' ? [s.clipId] : []))));
+    for (const c of VIDEO_CLIPS) expect(played.has(c.id), c.id).toBe(true);
+    for (const [clip, lines] of Object.entries(CLIP_FALLBACK_LINES)) {
+      expect(played.has(clip), clip).toBe(true);
+      for (const l of lines) expect(getLine(l), l).toBeDefined();
+    }
+  });
+
+  it.each(VIDEO_CLIPS.map((c) => [c.id] as const))('%s: no game voice at its place (only fallback lines)', (clipId) => {
+    const free = linesAtPlace(clipId).filter((p) => clipOfLine(p.line) !== clipId);
+    expect(free, `game lines at the ${clipId} place`).toEqual([]);
   });
 
   it.each(clipSequences.map((d) => [d.id, d] as const))('%s: every line before a clip has finished when it starts', (_id, def) => {

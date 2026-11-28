@@ -175,3 +175,6 @@ A touch that pauses at once (React re-renders inside pointerdown/up) ends with a
 
 ## 2026-11-28 23:30 | decision | Game voice never overlaps a cinematic clip
 Author rule. world-runtime holds back say()/subtitles and `vo` audio cues while a clip file plays (`videoPlaying` until end, skip, stop or `videoFailed`) and calls `onClipStart` so the voice player stops and clears its queue. A missing file (placeholder) keeps voice. Cut lines: vo_elena_b1_06 (drawer, before the Angel intro clip) and vo_gartner_b5_02 (shed, ran into the flashback); a 2 s pause now precedes the Gartner clip. content/video/no-voice-on-clips.test.ts checks every clip trigger and voice timing before each clip.
+
+## 2026-11-28 23:55 | decision | A clip's place has no in-game voice at all
+Author rule, stricter. content/video/clip-lines.ts lists the lines each clip now carries; world-runtime drops them unless that clip's file is missing (services/clip-probe.ts HEADs every clip at game start; `videoFailed` also counts). Their pauses use `wait.ifNoClip`. Carried: angel intro (b1_06, angel b1_03/04), streetlight (elena b3_02, angel b3_01/02), Gartner (elena b5_01/02, gartner b5_01/02/05), Watcher appear (watcher b6_02). no-voice-on-clips.test.ts checks every clip's place.

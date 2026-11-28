@@ -339,7 +339,9 @@ describe('the Watcher encounter in the world (real spells)', () => {
     expect(r.flags()).not.toContain('fence_key_taken'); // the key is a pickup
     // lines
     const spoken = r.world.spoken;
-    for (const l of ['vo_watcher_b6_02', 'vo_watcher_b6_03', 'vo_watcher_b6_04', 'vo_watcher_b6_05']) expect(spoken, l).toContain(l);
+    // vo_watcher_b6_02 is carried by cin_watcher_appear (content/video/clip-lines.ts): never spoken in the world.
+    expect(spoken).not.toContain('vo_watcher_b6_02');
+    for (const l of ['vo_watcher_b6_03', 'vo_watcher_b6_04', 'vo_watcher_b6_05']) expect(spoken, l).toContain(l);
     expect(spoken.filter((l) => l === 'vo_watcher_b6_05')).toHaveLength(1);
     expect(ofType(r.events, 'decoys').map((d) => d.threshold)).toEqual([0.6, 0.4]);
     // decoys are gone after the stun

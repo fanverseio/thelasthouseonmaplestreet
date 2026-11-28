@@ -6,6 +6,11 @@ const say = (lineId: string, seconds: number): SequenceStep[] => [
 ];
 
 const BULB = 'light.hideout.shed_bulb';
+const CLIP = 'cin_gartner_confession';
+const fallbackSay = (lineId: string, seconds: number): SequenceStep[] => [
+  { t: 'line', lineId },
+  { t: 'wait', seconds, ifNoClip: CLIP },
+];
 
 /**
  * Beat 5: Gartner's confession (beat-sheet.md, script/act1.md). Interactive dialogue: control `limited`
@@ -25,16 +30,16 @@ export const SEQ4_GARTNER_CONFESSION: SequenceDef = {
   skippable: false,
   setsOnComplete: ['seq4_done'],
   steps: [
-    ...say('vo_elena_b5_01', 3.5),
+    // Up to the flashback, and the line right after it, the clip carries the scene: these lines and their pauses
+    // run only when the clip file is missing (content/video/clip-lines.ts, author rule 2026-11-28).
+    ...fallbackSay('vo_elena_b5_01', 3.5),
     { t: 'light', target: BULB, effect: 'on' },
-    ...say('vo_gartner_b5_01', 3.5),
-    ...say('vo_elena_b5_02', 3),
-    // vo_gartner_b5_02 was cut (author 2026-11-28): the flashback clip covers it, and its voice ran into the clip.
-    // This pause lets the lines above finish before the clip (content/no-voice-on-clips.test.ts).
-    { t: 'wait', seconds: 2 },
+    ...fallbackSay('vo_gartner_b5_01', 3.5),
+    ...fallbackSay('vo_elena_b5_02', 3),
+    ...fallbackSay('vo_gartner_b5_02', 5.5),
     // The flashback clip carries vo_gartner_b5_03 and _04 (spoken in the video). Hold E ends the clip only.
-    { t: 'video', clipId: 'cin_gartner_confession', fallbackSeconds: 22 },
-    ...say('vo_gartner_b5_05', 4),
+    { t: 'video', clipId: CLIP, fallbackSeconds: 22 },
+    ...fallbackSay('vo_gartner_b5_05', 4),
     // The choice; its lines are spoken by the choice runtime.
     { t: 'prompt', textId: 'gartner_choice', until: 'flag', flag: 'gartner_comforted', orFlags: ['gartner_pressed'] },
     { t: 'wait', seconds: 8 },

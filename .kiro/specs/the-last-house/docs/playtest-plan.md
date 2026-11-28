@@ -1803,15 +1803,16 @@ The agent checked this only in Chrome's phone emulation (Pixel 7 and iPhone 14 s
 
 Author rule: in-game voice and subtitles never overlap a clip. Listen with sound on.
 
-1. New Game. Unlock the drawer. **Check**: the Angel intro clip starts with no Elena line under it ("Grandma's locket..." was cut). After the clip, the Angel's two in-game lines play.
+1. New Game. Unlock the drawer. **Check**: the Angel intro clip starts with no Elena line before it, and no Angel line plays after it (the clip carries the intro; `content/video/clip-lines.ts`). T works right after.
 2. Open the front door (Felix clip). **Check**: no game voice or subtitle during the clip.
 3. Walk from the smoke veil to the streetlight fast (sprint). **Check**: "That smoke's moving against the wind" is cut when the clip starts, not heard under it.
 4. Briggs: choose quickly at the stun. **Check**: the Angel's choice line is cut when the outcome clip starts.
-5. Knock on the shed. **Check**: Elena, Gartner ("Is it really you?"), Elena, a short pause, then the flashback clip. Gartner's "There was a voice on the walkies..." line is gone. No voice under the clip; "I banged on it..." plays after it.
+5. Knock on the shed. **Check**: the flashback clip starts at once, with no game line before it and no "I banged on it..." after it; the choice comes next. Story check: is anything missing now (the treasure-game set-up)?
 6. Place the fuse at House 66; win the Watcher fight both ways (two runs). **Check**: no game voice under the three Watcher clips.
 7. Hold E to skip any clip. **Check**: game voice and subtitles work again right after (say T, or the next line).
-8. Fallback: rename one file in `apps/client/public/assets/video/` (dev only), trigger its clip. **Check**: the placeholder shows and authored lines around it still play. Rename it back.
+8. Fallback: rename one file in `apps/client/public/assets/video/` (dev only), reload, trigger its clip. **Check**: the placeholder shows and the old lines for that place play again (e.g. the Angel intro lines). Rename it back.
+9. After the streetlight clip, and walking up to the Watcher after his clip. **Check**: no Elena or Angel line ("My hands...", "That light is yours...", "Point. Will it.") and no Watcher line as Elena walks up; the Bolt tutorial text still shows.
 
 | Step | Result | Note |
 |---|---|---|
-| 24.1-24.8 | | |
+| 24.1-24.9 | | |

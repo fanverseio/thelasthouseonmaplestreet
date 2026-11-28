@@ -140,7 +140,7 @@ describe.each([
     // Same information either way; only the two choice lines differ.
     const gartnerLines = g.world.spoken.filter((l) => l.startsWith('vo_gartner_b5_'));
     expect(gartnerLines).toEqual(
-      ['01', '05', choice === 'comfort' ? '06a' : '06b', '07', '08', '09', '10'].map((n) => `vo_gartner_b5_${n}`), // 02 cut; 03, 04: in the clip
+      [choice === 'comfort' ? '06a' : '06b', '07', '08', '09', '10'].map((n) => `vo_gartner_b5_${n}`), // 01, 02, 05: carried by the clip (clip-lines.ts); 03, 04: in the clip
     );
     expect(g.world.spoken).toEqual(expect.arrayContaining([choice === 'comfort' ? 'vo_elena_b5_c1' : 'vo_elena_b5_p1']));
     expect(objectiveFor(g.flags())).toBe('Find a fuse for House 66.');
