@@ -272,9 +272,9 @@ html[data-mobile='true'] .ai-locket button, html[data-mobile='true'] .ai-login b
 .touch-buttons { position: absolute; right: max(0.75rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 56px); grid-template-areas: 'spells spells spells' 'locket sprint .' 'interact . cast'; gap: 10px; align-items: end; pointer-events: none; }
 .touch-spells { grid-area: spells; display: flex; gap: 10px; justify-content: flex-end; pointer-events: none; }
 .touch-spell { width: 46px; height: 46px; font-size: 1.2rem; }
-.touch-locket { grid-area: locket; }
-.touch-sprint { grid-area: sprint; font-size: 0.85rem; }
-.touch-interact { grid-area: interact; width: 64px; height: 64px; font-size: 1.3rem; }
+.touch-locket { grid-area: locket; width: 47.6px; height: 47.6px; position: relative; left: -28px; }
+.touch-sprint { grid-area: sprint; font-size: 0.85rem; width: 47.6px; height: 47.6px; position: relative; left: -28px; }
+.touch-interact { grid-area: interact; width: 54.4px; height: 54.4px; font-size: 1.3rem; position: relative; left: -28px; }
 .touch-cast { grid-area: cast; width: 76px; height: 76px; font-size: 0.95rem; }
 .touch-pause { position: absolute; top: max(0.5rem, env(safe-area-inset-top)); right: max(0.75rem, env(safe-area-inset-right)); width: 44px; height: 44px; font-size: 0.8rem; }
 .touch-skip { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: auto; height: 48px; padding: 0 1.1rem; border-radius: 24px; font-size: 0.9rem; }
