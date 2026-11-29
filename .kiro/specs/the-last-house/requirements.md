@@ -56,7 +56,7 @@ Reference documents:
 3. WHILE a sequence runs THE Game SHALL apply its policy for the locket, Angel actions and control mode.
 4. WHEN the player holds E for 1 s during a skippable cinematic THE Game SHALL end it and set every flag and world state it would have set.
 5. IF the player dies or a save loads during a sequence THEN THE Game SHALL leave no flag from that sequence partially applied.
-6. THE Game SHALL keep the declared forced-control total for one playthrough at or below 180 s, and a content test SHALL fail above it.
+6. THE Game SHALL keep the declared non-skippable forced-control total for one playthrough at or below 180 s, and a content test SHALL fail above it. Skippable cinematics (hold E, flags still set) do not count toward this cap.
 7. WHEN any cinematic ends or is skipped THE Game SHALL restore the player camera and controls.
 8. THE Game SHALL play Felix's spirit exactly three times: in `seq2_felix_streetlight`, `seq5_felix_mirror` and `cin_felix_anchor`.
 9. THE Game SHALL run identical sequences in Classic and AI modes.

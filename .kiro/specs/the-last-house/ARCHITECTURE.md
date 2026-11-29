@@ -15,7 +15,7 @@ Version 2 (2026-11-06). Detailed contracts: `docs/contracts.md`. Angel detail: `
 | Validation | zod in `packages/shared` |
 | Tests | Vitest (`vitest --run`), Playwright |
 | Assets | Blender -> GLB (meshopt, KTX2); committed under `apps/client/public/assets/` |
-| Runtime versions | Node 24 LTS recommended, Node 22 minimum, npm 10+ (verify against Vercel's supported Node versions when Phase 0 lands) |
+| Runtime versions | Node 24 LTS recommended, Node 22.18 minimum (built-in TypeScript type stripping), npm 10+. Verify Vercel's supported Node versions before deploying |
 
 ## 2. Repository layout
 See `.kiro/steering/structure.md`. Summary:
@@ -143,7 +143,7 @@ Accepted proposals are queued. When the locket closes they are re-validated (ste
 - Speech passes a length cap and a canon filter; violations are replaced with a stock line.
 
 ## 7. Content pipeline
-Typed data in `apps/client/src/content/`: `world/` (entities), `flags.ts`, `beats.ts`, `sequences/`, `dialogue/` (authored lines keyed by `vo_` IDs), `puzzles/`, `sidequests/`, `journal/`. Content tests check: IDs resolve; gates open from critical-path flags; no `angelUnlock` on the critical path; both endings reachable from every checkpoint; forced-control budget <= 180 s; every line ID has text and, when available, audio.
+Typed data in `apps/client/src/content/`: `world/` (entities), `flags.ts`, `beats.ts`, `sequences/`, `dialogue/` (authored lines keyed by `vo_` IDs), `puzzles/`, `sidequests/`, `journal/`. Content tests check: IDs resolve; gates open from critical-path flags; no `angelUnlock` on the critical path; both endings reachable from every checkpoint; non-skippable forced-control budget <= 180 s (skippable cinematics do not count); every line ID has text and, when available, audio.
 
 ## 8. Saves
 - `SaveStorage` interface; `LocalStorageSaveStorage` is the only implementation before the hackathon. Key `tlh.save`. Settings use `tlh.settings`.

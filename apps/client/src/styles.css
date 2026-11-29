@@ -1,0 +1,280 @@
+﻿:root {
+  color-scheme: dark;
+  --bg: #07080c;
+  --fg: #e8e2d6;
+  --muted: #9a958c;
+  --ok: #8fd19e;
+  --bad: #f08a7a;
+  --accent: #c9a24a;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+.boot {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100%;
+}
+
+.boot__panel {
+  padding: 1.5rem 2rem;
+  max-width: 48rem;
+}
+
+.boot__panel h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
+}
+
+.boot__panel p {
+  margin: 0.25rem 0 1rem;
+  color: var(--muted);
+}
+
+.boot__status {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+.boot__status dt {
+  color: var(--muted);
+}
+
+.boot__status dd {
+  margin: 0;
+}
+
+.status--ok {
+  color: var(--ok);
+}
+
+.status--bad {
+  color: var(--bad);
+}
+
+.boot__scene {
+  min-height: 18rem;
+  border-top: 1px solid #1b1d26;
+}
+
+.game-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: none;
+}
+
+.resume-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  font-size: 1.6rem;
+}
+
+.resume-overlay p {
+  margin: 0;
+}
+
+.resume-overlay small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.greybox-start {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: #000;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: 1rem;
+  text-shadow: 0 1px 3px #000;
+}
+.hud-objective { position: absolute; top: 1rem; left: 1.25rem; max-width: 40ch; }
+.hud-prompt { position: absolute; top: 58%; left: 50%; transform: translateX(-50%); }
+.hud-bottom-left { position: absolute; left: 1.25rem; bottom: 1.25rem; display: grid; gap: 0.4rem; }
+.hud-row { display: grid; grid-template-columns: 1.6rem 14rem 2.4rem; align-items: center; column-gap: 0.5rem; }
+.hud-row-label { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); }
+.hud-row-value { font-size: 0.8rem; font-variant-numeric: tabular-nums; text-align: left; }
+.hud-bar { width: 14rem; height: 0.7rem; border: 1px solid var(--muted); background: rgba(0, 0, 0, 0.5); }
+.hud-bar-fill { height: 100%; }
+.hud-bar-health .hud-bar-fill { background: #b5483a; }
+.hud-bar-magic .hud-bar-fill { background: #5a86c9; }
+.hud-spell { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); }
+.hud-spellfx { position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 12rem; pointer-events: none; }
+.hud-cooldown, .hud-charge { position: relative; width: 12rem; height: 0.5rem; border: 1px solid var(--muted); background: rgba(0, 0, 0, 0.5); }
+.hud-charge { height: 1rem; }
+.hud-cooldown-fill { height: 100%; background: #8a8a96; }
+.hud-charge-fill { height: 100%; background: #c9dcff; }
+.hud-charge span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #fff; text-shadow: 0 0 3px #000; }
+.hud-ward { font-size: 0.8rem; }
+.hud-hint, .hud-spell-note { font-size: 0.85rem; padding: 0.15rem 0.5rem; background: rgba(0, 0, 0, 0.6); border-radius: 4px; }
+.hud-carried { position: absolute; right: 1.25rem; bottom: 1.25rem; display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; font-size: 1.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.screen { display: grid; gap: 0.9rem; max-width: 36rem; margin: 0 auto; padding: 4rem 1.5rem; align-content: start; min-height: 100%; }
+.screen h1 { margin: 0 0 0.5rem; font-weight: normal; letter-spacing: 0.04em; }
+.screen p { margin: 0; line-height: 1.5; }
+.screen .note { color: var(--muted); font-size: 0.9rem; margin-top: -0.5rem; }
+.screen button, .resume-overlay button { padding: 0.7rem 1rem; background: transparent; color: var(--fg); border: 1px solid var(--accent); font: inherit; cursor: pointer; }
+.screen button:hover, .resume-overlay button:hover { background: rgba(201, 162, 74, 0.15); }
+.screen button:disabled { opacity: 0.45; cursor: not-allowed; }
+.screen button.secondary { border-color: var(--muted); }
+.menu-list { display: grid; gap: 0.7rem; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.resume-overlay .screen { background: rgba(7, 8, 12, 0.95); overflow: auto; max-height: 100%; }
+
+.loading-screen { position: absolute; inset: 0; display: grid; place-content: center; background: #000; font-size: 1.4rem; z-index: 5; }
+
+.crosshair { position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: rgba(242, 238, 230, 0.8); pointer-events: none; }
+.video-placeholder { position: absolute; inset: 0; display: grid; place-content: center; gap: 0.25rem; text-align: center; background: #000; color: var(--muted); z-index: 6; }
+.video-placeholder p { margin: 0; font-size: 1.4rem; }
+/* Cinematic clip: above the loading screen (5), below the pause menu (7). */
+.video-player { position: absolute; inset: 0; background: #000; z-index: 6; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+.video-player video { width: 100%; height: 100%; object-fit: contain; background: #000; pointer-events: none; }
+.video-play { position: absolute; padding: 0.8rem 1.4rem; background: rgba(0, 0, 0, 0.6); color: var(--fg); border: 1px solid var(--accent); font: inherit; font-size: 1.2rem; cursor: pointer; }
+/* Touch skip: a visible hold button with a progress ring (ui/video-skip-button.tsx). Above the clip, below the rotate overlay. */
+.video-skip { position: absolute; z-index: 6; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1rem 0 0.4rem; border-radius: 24px; border: 1px solid rgba(232, 226, 214, 0.5); background: rgba(7, 8, 12, 0.55); color: rgba(242, 238, 230, 0.95); font: inherit; font-size: 0.9rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.video-skip.held { background: rgba(201, 162, 74, 0.35); border-color: var(--accent); }
+.video-skip svg { display: block; }
+.video-skip .ring { stroke-dasharray: 113.1; stroke-dashoffset: 113.1; }
+.video-skip.held .ring { animation: skip-fill var(--skip-s, 1s) linear forwards; }
+@keyframes skip-fill { to { stroke-dashoffset: 0; } }
+/* Phones: the game is landscape only. Rendered by app.tsx over everything while a mobile-mode screen is upright. */
+.rotate-overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; gap: 0.5rem; text-align: center; background: #000; color: var(--fg); font-size: 1.4rem; }
+.rotate-overlay p { margin: 0; }
+.rotate-overlay small { font-size: 0.9rem; color: var(--muted); }
+.hud-tutorial { position: absolute; top: 66%; left: 50%; transform: translateX(-50%); opacity: 0.85; }
+
+.hud-actions { position: absolute; right: 1.25rem; top: 35%; min-width: 15rem; max-width: 20rem; padding: 0.7rem 0.9rem; background: rgba(7, 8, 12, 0.72); border: 1px solid var(--muted); border-left: 3px solid var(--accent); }
+.hud-actions h2 { margin: 0 0 0.4rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: normal; }
+.hud-actions ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.hud-actions li { color: var(--muted); }
+.hud-actions li.selected { color: var(--fg); }
+.hud-actions kbd { display: inline-block; min-width: 1.5rem; text-align: center; padding: 0 0.3rem; border: 1px solid var(--muted); font-family: inherit; }
+.hud-actions li.selected kbd { border-color: var(--accent); color: var(--accent); }
+.hud-actions small { display: block; margin-top: 0.5rem; color: var(--muted); }
+
+.position-readout { position: absolute; top: 1rem; right: 1.25rem; padding: 0.3rem 0.6rem; background: rgba(7, 8, 12, 0.7); border: 1px solid var(--muted); font-family: Consolas, 'Courier New', monospace; font-size: 0.85rem; pointer-events: none; text-align: right; }
+.position-readout small { display: block; color: var(--muted); font-size: 0.7rem; }
+
+/* Angel panel: bottom-left, directly above the HUD bars (two rows, about 2.4rem). */
+.angel-panel { position: absolute; left: 1.25rem; bottom: 4rem; max-width: 22rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; pointer-events: none; }
+.angel-cluster { display: block; }
+.angel-key-hint { font-family: Georgia, 'Times New Roman', serif; font-size: 0.8rem; letter-spacing: 0.04em; color: rgba(242, 238, 230, 0.6); text-shadow: 0 1px 3px #000; }
+.angel-text { font-family: Georgia, 'Times New Roman', serif; color: #f2eee6; text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.85); line-height: 1.35; transition: opacity 0.4s ease-out; }
+.angel-name { font-size: 0.8em; letter-spacing: 0.12em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .angel-text { transition: none; } }
+
+/* AI-Enhanced Mode: locket text box, login, credit badge (top-left) */
+.ai-locket { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: rgba(5, 5, 10, 0.78); color: var(--fg); text-align: center; padding: 1.5rem; }
+.ai-locket-gem { font-size: 3rem; color: var(--accent); text-shadow: 0 0 18px rgba(201, 162, 74, 0.7); transition: opacity 0.6s, text-shadow 0.6s, color 0.6s; }
+.ai-locket[data-dim='true'] .ai-locket-gem { opacity: 0.35; color: #7d7a72; text-shadow: none; }
+.ai-locket-reply { max-width: 36em; margin: 0; line-height: 1.45; min-height: 3em; }
+.ai-locket .note { color: var(--muted); font-size: 0.9rem; margin: 0; max-width: 36em; }
+.ai-locket-form { display: flex; gap: 0.5rem; width: min(36rem, 90vw); }
+.ai-locket-form input, .ai-login input { flex: 1; padding: 0.6rem 0.8rem; background: rgba(15, 16, 22, 0.9); color: var(--fg); border: 1px solid var(--muted); font: inherit; }
+.ai-locket button, .ai-login button { padding: 0.6rem 1rem; background: transparent; color: var(--fg); border: 1px solid var(--accent); font: inherit; cursor: pointer; }
+.ai-locket button:disabled, .ai-login button:disabled { opacity: 0.45; cursor: not-allowed; }
+.ai-login { display: grid; gap: 0.7rem; width: min(26rem, 90vw); text-align: left; }
+.ai-login .row { display: grid; gap: 0.3rem; }
+.credit-badge { position: absolute; top: 0.6rem; left: 1.25rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.55rem; background: rgba(7, 8, 12, 0.7); border: 1px solid var(--muted); font-size: 0.8rem; pointer-events: none; z-index: 5; }
+.credit-bar { width: 4.5rem; height: 0.35rem; background: rgba(255, 255, 255, 0.12); }
+.credit-fill { height: 100%; background: var(--accent); transition: width 0.4s; }
+.credit-badge[data-status='budget_exhausted'] .credit-fill { background: #7d7a72; }
+.credit-badge small { color: var(--muted); }
+.game-view[data-ai='true'] .hud-objective { top: 2.6rem; }
+
+/* ---------------- Mobile mode (html[data-mobile], set by ui/use-mobile.ts). Desktop never matches these. ---------------- */
+html[data-mobile='true'], html[data-mobile='true'] body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+/* Whole visible area: fixed to the dynamic viewport, no page scroll or bounce. HUD and controls sit inside the safe-area insets. */
+html[data-mobile='true'], html[data-mobile='true'] body, html[data-mobile='true'] #root { height: 100dvh; overflow: hidden; }
+html[data-mobile='true'] body { background: #000; position: fixed; inset: 0; width: 100%; }
+html[data-mobile='true'] .game-view { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; }
+html[data-mobile='true'] .screen { padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 1rem max(1.25rem, env(safe-area-inset-left)); gap: 0.6rem; max-width: 40rem; height: 100%; overflow-y: auto; font-size: 0.95rem; }
+html[data-mobile='true'] .screen h1 { font-size: 1.4rem; margin: 0; }
+html[data-mobile='true'] .screen button, html[data-mobile='true'] .resume-overlay button { min-height: 44px; padding: 0.5rem 1rem; }
+html[data-mobile='true'] .resume-overlay { font-size: 1.3rem; }
+html[data-mobile='true'] .resume-overlay .menu-list { grid-auto-flow: column; }
+html[data-mobile='true'] .resume-overlay .screen { max-height: 100%; }
+
+/* HUD: bars move up under the objective, so the thumbs keep the bottom corners. */
+html[data-mobile='true'] .hud { font-size: 0.95rem; }
+html[data-mobile='true'] .hud-objective { top: max(0.5rem, env(safe-area-inset-top)); left: max(0.75rem, env(safe-area-inset-left)); max-width: 30vw; }
+html[data-mobile='true'] .hud-bottom-left { top: 3rem; bottom: auto; left: max(0.75rem, env(safe-area-inset-left)); gap: 0.25rem; }
+html[data-mobile='true'] .hud-row { grid-template-columns: 1.6rem 8rem 2.2rem; }
+html[data-mobile='true'] .hud-bar { width: 8rem; height: 0.6rem; }
+html[data-mobile='true'] .hud-actions { top: 3.2rem; right: max(4rem, env(safe-area-inset-right)); min-width: 0; max-width: 14rem; padding: 0.4rem 0.6rem; font-size: 0.9rem; }
+html[data-mobile='true'] .hud-spell { bottom: auto; top: max(0.5rem, env(safe-area-inset-top)); }
+html[data-mobile='true'] .hud-spellfx { bottom: auto; top: 2rem; }
+html[data-mobile='true'] .hud-prompt { top: 56%; }
+html[data-mobile='true'] .hud-carried { right: auto; left: max(0.75rem, env(safe-area-inset-left)); bottom: auto; top: 5rem; font-size: 1.1rem; }
+html[data-mobile='true'] .angel-panel { bottom: auto; top: 5.2rem; left: max(0.75rem, env(safe-area-inset-left)); max-width: 40vw; font-size: 0.85rem; }
+html[data-mobile='true'] .position-readout { top: auto; bottom: 0.4rem; right: 50%; transform: translateX(50%); font-size: 0.65rem; padding: 0.15rem 0.4rem; }
+html[data-mobile='true'] .position-readout small { display: none; }
+html[data-mobile='true'] .credit-badge { top: auto; bottom: 1.8rem; left: 50%; transform: translateX(-50%); }
+html[data-mobile='true'] .game-view[data-ai='true'] .hud-objective { top: max(0.5rem, env(safe-area-inset-top)); }
+
+/* AI locket: fits above the on-screen keyboard (--vvh is the visual viewport height). */
+html[data-mobile='true'] .ai-locket { inset: 0 0 auto 0; height: var(--vvh, 100%); gap: 0.5rem; padding: 0.75rem max(1rem, env(safe-area-inset-right)) 0.75rem max(1rem, env(safe-area-inset-left)); overflow-y: auto; justify-content: flex-end; }
+html[data-mobile='true'] .ai-locket-gem { font-size: 1.8rem; }
+html[data-mobile='true'] .ai-locket > * { flex-shrink: 0; }
+html[data-mobile='true'] .ai-locket-reply { min-height: 0; font-size: 1rem !important; max-height: 40vh; overflow-y: auto; }
+html[data-mobile='true'] .ai-locket-form input, html[data-mobile='true'] .ai-login input { font-size: 16px; min-height: 44px; }
+html[data-mobile='true'] .ai-locket button, html[data-mobile='true'] .ai-login button { min-height: 44px; }
+
+/* Touch controls: semi-transparent, big hit areas, inside the safe area. */
+.touch-controls { position: absolute; inset: 0; z-index: 4; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.touch-controls[data-hidden='true'] { visibility: hidden; }
+.touch-controls[data-hidden='true'] * { pointer-events: none !important; }
+.touch-move { position: absolute; left: 0; bottom: 0; width: 40%; height: 70%; pointer-events: auto; }
+.touch-look { position: absolute; right: 0; top: 0; width: 60%; height: 100%; pointer-events: auto; }
+.touch-stick { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 2px solid rgba(232, 226, 214, 0.35); background: rgba(0, 0, 0, 0.2); pointer-events: none; }
+/* The dial is always on screen: 20% at rest (fixed home, bottom-left), 75% while a finger is on it (follows the finger). */
+.touch-stick { opacity: 0.2; transition: opacity 0.12s; }
+.touch-stick.rest { left: calc(max(0.75rem, env(safe-area-inset-left)) + 78px); top: auto; bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 78px); margin: 0 0 -56px -56px; }
+.touch-stick.held { opacity: 0.75; }
+.touch-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(232, 226, 214, 0.4); }
+.touch-btn { pointer-events: auto; touch-action: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(232, 226, 214, 0.45); background: rgba(7, 8, 12, 0.35); color: rgba(242, 238, 230, 0.85); font: inherit; font-size: 1rem; padding: 0; }
+.touch-btn:active, .touch-btn.on, .touch-btn.selected { background: rgba(201, 162, 74, 0.35); border-color: var(--accent); }
+.touch-buttons { position: absolute; right: max(0.75rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 56px); grid-template-areas: 'spells spells spells' 'locket sprint .' 'interact . cast'; gap: 10px; align-items: end; pointer-events: none; }
+.touch-spells { grid-area: spells; display: flex; gap: 10px; justify-content: flex-end; pointer-events: none; }
+.touch-spell { width: 46px; height: 46px; font-size: 1.2rem; }
+.touch-locket { grid-area: locket; width: 47.6px; height: 47.6px; position: relative; left: -28px; }
+.touch-sprint { grid-area: sprint; font-size: 0.85rem; width: 47.6px; height: 47.6px; position: relative; left: -28px; }
+.touch-interact { grid-area: interact; width: 54.4px; height: 54.4px; font-size: 1.3rem; position: relative; left: -28px; }
+.touch-cast { grid-area: cast; width: 76px; height: 76px; font-size: 0.95rem; }
+.touch-pause { position: absolute; top: max(0.5rem, env(safe-area-inset-top)); right: max(0.75rem, env(safe-area-inset-right)); width: 44px; height: 44px; font-size: 0.8rem; }
+.touch-skip { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: auto; height: 48px; padding: 0 1.1rem; border-radius: 24px; font-size: 0.9rem; }

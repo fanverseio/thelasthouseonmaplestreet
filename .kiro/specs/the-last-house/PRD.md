@@ -107,7 +107,7 @@ Health, magic, current objective, selected spell. A carried-items row (max 4 ico
 
 - First-person hands are visible and animate spell casts.
 - Elena is fully voiced. All spoken lines have subtitles, always on.
-- In-engine real-time cinematics only (no pre-rendered video). Total forced loss of control <= 3 min, tracked by a test. Cinematics can be skipped by holding E; skipping still sets every flag.
+- In-engine real-time cinematics only (no pre-rendered video). Cinematics can be skipped by holding E (skipping still sets every flag) and do not count toward the forced-control cap. Only non-skippable forced loss of control counts: <= 3 min, tracked by a test. (Author decision 2026-11-29: all 16 clips stay, about 264 s.)
 - Photosensitivity warning at first launch; a "reduce flashing" setting.
 
 ### 5.4 Spells

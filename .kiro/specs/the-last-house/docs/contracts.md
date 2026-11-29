@@ -57,6 +57,7 @@ type CheckpointId =
   | "cp_house66"
   | "cp_watcher"
   | "cp_lane"
+  | "cp_grounds"
   | "cp_outbuilding"
   | "cp_interior"
   | "cp_ritual";
@@ -301,13 +302,13 @@ type ErrorCode =
 
 ### `GET /api/config/status`
 
-200 `{ mode: 'local' | 'hosted', aiAvailable: boolean, provider: { protocol: 'openai' | 'anthropic' | 'mock', model: string } | null, session: { active: boolean, expiresAt?: string, chatsRemaining?: number } }`
-In hosted mode `provider` is `null` (the provider is not disclosed). Never includes keys or base URLs.
+200 `{ mode: 'local' | 'hosted', aiAvailable: boolean, provider: { protocol: 'openai' | 'anthropic' | 'mock', model: string } | null, loginRequired: boolean, session: { active: boolean, expiresAt?: string, chatsRemaining?: number }, credits: { remainingPct: number /* 0-100 */, remainingUsd: number /* cents */, ceilingUsd: number } | null }`
+In hosted mode `provider` is `null` (the provider is not disclosed). Never includes keys, base URLs or passphrases. Hosted reports `aiAvailable: false` if the store cannot be read (fail closed).
 
-### `POST /api/access/redeem` (hosted only)
+### `POST /api/access/redeem` (when a login is configured; always hosted)
 
-Request `{ code: string }` (8-64 chars). 200 sets the cookie `tlh_session` and returns `{ expiresAt: string, chatsRemaining: number }`.
-Errors: 401 `access_invalid`, 429 `rate_limited`, 503 `not_configured` or `ceiling_reached`. In local mode: 404 `not_found`.
+Request `{ passphrase1: string, passphrase2: string }` (1-200 chars each; both must match one account). 200 sets the cookie `tlh_session` and returns `{ expiresAt: string, chatsRemaining: number }`.
+Errors: 400 `bad_request`, 401 `access_invalid`, 429 `rate_limited` (5 failures per IP per 10 min), 503 `not_configured` (also when the store is down). With no login configured (local without passphrases): 404 `not_found`. `DELETE` clears the cookie.
 
 ### `POST /api/config/llm` (local only)
 
@@ -334,10 +335,10 @@ Request:
 { speech: string /* <=400 */, tone: 'warm' | 'wry' | 'cold' | 'urgent' | 'playful',
   proposedActions?: Array<{ type: string; targetId?: string; params?: { amount?: number } }> /* <=2 */,
   sideQuestOffer?: { templateId: string; targetId: EntityId },
-  usage: { chatsRemaining?: number } }
+  usage: { chatsRemaining?: number, credits?: { remainingPct, remainingUsd, ceilingUsd } } }
 ```
 
-Errors: 400 `bad_request`; 401 `access_invalid` / `session_expired`; 429 `rate_limited` / `concurrency_limited` (with `retryAfterSec`); 503 `quota_exhausted` / `ceiling_reached` / `not_configured` / `provider_error`; 504 `timeout`. A provider refusal returns 200 with `{ error: 'refused', fallback: 'in_character' }` instead of the success body.
+Errors: 400 `bad_request`; 401 `access_invalid` / `session_expired`; 429 `rate_limited` / `concurrency_limited` (with `retryAfterSec`); 503 `quota_exhausted` / `ceiling_reached` / `not_configured` / `auth` / `quota` / `provider_error`; 502 `invalid` (unparseable after one repair); 504 `timeout`. A provider refusal returns 200 with `{ error: 'refused', fallback: 'in_character' }` instead of the success body. Speech is capped at 400 characters, entity IDs in speech are replaced, and a canon-filter hit replaces the speech with a stock line and drops the actions. This build enables only `flicker_lights`, `reveal_clue` and `restore_magic` in the client validator; the other types parse and are rejected. Side quests are not built (`sideQuestOffer` is never sent).
 
 ### `POST /api/angel/tts` (optional, `FEATURE_LIVE_TTS=true`)
 
@@ -377,6 +378,7 @@ interface SaveFileV1 {
     yaw: number;
   };
   world: Record<EntityId, Record<string, unknown>>; // doors, gates, lights, clues, enemies, anchors, sockets
+  runtime?: RuntimeState; // optional, see below; saved as a plain record (z.record(z.string(), z.unknown()))
   angel: {
     summary: string;
     recent: Array<{ role: "player" | "angel"; text: string }>;
@@ -396,6 +398,33 @@ interface SaveFileV1 {
 
 Never included: API keys, base URLs, access codes, session cookies, provider settings.
 
+### The `runtime` field
+
+`runtime` is optional and holds the client world runtime's snapshot (`game/world-runtime.ts` `getState()`), written with every autosave and handed back to `restore()` on Continue. A save without it (older files) still loads: the runtime then starts fresh. Sequence progress is not saved; a loaded game restarts the active sequence from the last checkpoint. It is plain JSON, scrubbed like the rest of the save.
+
+```ts
+interface RuntimeState {
+  simTime: number; // sim seconds since the game view started (drives every timer below)
+  firedTriggers: string[]; // trigger volumes that already fired, plus `flag:<flag>` / `cond:<id>` rule keys
+  scheduled: Array<{
+    // delayed lines and tutorial prompts not yet due
+    at: number; // sim time when due
+    line?: string; // voice line id
+    tut?: { textId: string; seconds: number };
+  }>;
+  hints: Record<string, { elapsed: number; fired: number; cancelled: boolean }>; // idle puzzle hint clocks, by hint id
+  played: Record<string, number>; // Classic locket lines already played, by line id (count)
+  subtitle: {
+    // the subtitle on screen, if any
+    lineId: string;
+    speaker: string;
+    text: string;
+    until: number; // sim time when it hides
+  } | null;
+}
+```n
+Not in `runtime` (rebuilt after a load): the P6 anchor hint clock (45 s without anchor progress), encounter wind-up and stun timers, and the sequence runner. Encounter state lives in `world` (`enemy.*` entries: `state`, `engaged`, `outcome`).
+
 ## 9. Correctness properties (tested)
 
 1. Morality stays in [-100, 100] for any event sequence.
@@ -408,5 +437,5 @@ Never included: API keys, base URLs, access codes, session cookies, provider set
 8. The ending is a pure function of the final choice.
 9. Every gate opens only from flags set on the critical path; no `angelUnlock` entity is critical.
 10. Purify and destroy of each mini-boss lead to the same next critical-path flag.
-11. The forced-control total for one playthrough is <= 180 s.
+11. The non-skippable forced-control total for one playthrough is <= 180 s (skippable cinematics do not count).
 12. Hosted handlers reject any client-supplied base URL or key.

@@ -20,9 +20,9 @@ Hint sources: Classic = the Angel's authored hint lines (locket glows when a hin
 
 ## P2. The fuse (fetch and place between houses, beat 6)
 - **Goal**: restore power at House 66 so the Watcher shows himself.
-- **Clue**: Gartner: Mr Corwin took the fuses out of his lights; Mr Briggs had spare fuses for his Halloween lights. House 66's fuse box hangs open and empty on the side wall.
+- **Clue**: Gartner: Mr. Corwin took the fuses out of his lights; Mr. Briggs had spare fuses for his Halloween lights. House 66's fuse box hangs open and empty on the side wall.
 - **Solution**: `pickup.garden.fuse` from No. 31's garage, carried to `socket.house66.fusebox`.
-- **Hints**: objective text "Find a fuse for House 66". After 60 s near House 66 without the fuse: Angel hint "Your neighbour with the garish lights, perhaps?". After 120 s: the garage light in No. 31 flickers (authored, not an Angel action).
+- **Hints**: objective text "Find a fuse for House 66". After 60 s near House 66 without the fuse: Angel hint "Your neighbor with the garish lights, perhaps?". After 120 s: the garage light in No. 31 flickers (authored, not an Angel action).
 - **No softlock**: one fuse; it cannot be dropped; the socket accepts only it.
 - **Target**: 45-60 s including the walk back (about 25 s).
 
@@ -35,12 +35,12 @@ Hint sources: Classic = the Angel's authored hint lines (locket glows when a hin
 - **No softlock**: unlimited tries, no penalty beyond a rattle sound.
 - **Target**: 30-60 s.
 
-## P4. The mirror runes (outbuilding, beat 8)
+## P4. The hidden runes (outbuilding, beat 8)
 - **Goal**: break the ward on the Last House front door.
-- **Mechanic**: after `seq5_felix_mirror`, three runes appear in the mirror's reflection on the walls behind Elena. They are invisible when looking at the walls directly. Elena locates each by looking into the mirror, then casts Purify on the spot (`rune.grounds.r1`..`r3`). A purified rune flares and stays visible.
-- **Hints**: 30 s with none found: Felix's whisper "Look where I was." 60 s: the mirror brightens around the first rune's reflection. 90 s: the next unfound rune pulses faintly in the real room.
+- **Mechanic** (changed 2026-11-21, the mirror was removed): after `seq5_felix_mirror`, three runes are hidden paint on the outbuilding walls (`rune.grounds.r1`..`r3`). With Purify selected, a hidden rune shimmers faintly within about 3.5 m. A Purify cast on the spot wakes it (the paint flows in along its strokes); finishing the channel purifies it, and a woken rune can also be finished with E. A purified rune turns gold and stays visible.
+- **Hints**: 30 s with none found: Felix's whisper "Look where I was." and the painting pulses. 60 s: the Angel says to cast Purify near the walls. 90 s: the unfound runes shimmer. T twice gives the exact places.
 - **Magic**: Purify on a rune costs no magic, so magic can never block it.
-- **No softlock**: rune progress is saved; the mirror cannot break further.
+- **No softlock**: rune progress (`revealed`, `purified`) is saved per rune.
 - **Target**: 45-75 s.
 
 ## P5. The talking board (interior, beat 9)
@@ -57,7 +57,7 @@ Hint sources: Classic = the Angel's authored hint lines (locket glows when a hin
 Any order. Each uses one spell. Restoring an anchor saves immediately. Magic regenerates fast in the ritual (`combat-tuning.md`), so magic can never block an anchor.
 | Anchor | Spell | Mechanic | Fail state |
 |---|---|---|---|
-| `anchor.ritual.north` | Arcane Bolt | A smoke shell (100 HP, 5 bolts) covers the anchor. Break it, then hold E for 2 s to restore. | The shell regrows after 20 s if not restored. |
+| `anchor.ritual.north` | Arcane Bolt | A smoke shell (100 HP, 5 bolts) covers the anchor. Break it, then hold E for 3 s to restore. | The shell regrows after 20 s if not restored. |
 | `anchor.ritual.east` | Ward | Hold E for 6 s to channel. The smoke strikes every 1.5 s. A strike without Ward pauses the channel and deals 10 damage. Progress is kept. | None; progress is never lost. |
 | `anchor.ritual.west` | Purify | Channel Purify on the anchor for 4 s. Two smoke wraiths harass; damage interrupts the channel but keeps progress. | None. |
 - **Hints**: entering an anchor room shows a rune icon of the needed spell on the anchor. After 45 s without progress, the Angel names the spell.

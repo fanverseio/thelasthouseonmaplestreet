@@ -71,11 +71,13 @@ type SequenceStep =
 | `atm_home_window` | atmosphere | full | allowed | blocked | 0 | n/a |
 | `angel_intro` | cinematic | full | blocked | blocked | 0 | lines only |
 
-Only one ending plays per run, so the counted total is 25 + 30 + 45 + 20 + 30 = **150 s** (limit 180 s).
+Only one ending plays per run, so the original total was 25 + 30 + 45 + 20 + 30 = **150 s** (limit 180 s).
+
+**Rule (author decision 2026-11-29):** cinematics are skippable (hold E, flags still set) and do not count toward the cap. Only non-skippable forced control counts, still <= 180 s. All 16 clips stay (about 264 s, one playthrough 239-255 s).
 
 ## 5. Tests required
 - Content test: every `SequenceDef` validates; every `owns`, `trigger` and step target exists in the level manifest; every flag in `setsOnComplete` exists.
-- Budget test: the sum of `maxForcedSeconds` over one playthrough (one ending) is <= 180.
+- Budget test: the sum of `maxForcedSeconds` over the non-skippable sequences of one playthrough (one ending) is <= 180.
 - Skip test: for each skippable sequence, skip-at-every-step gives the same flags and entity states as a full run.
 - Interrupt test: death or load mid-sequence leaves no partial flags.
 - Policy test: Angel actions on owned entities are rejected while the sequence runs.

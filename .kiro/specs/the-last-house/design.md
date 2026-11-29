@@ -105,7 +105,7 @@ Each property is checked by an automated test (unit, property via seeded loops, 
 | P8 | The ending is a pure function of the confirmed choice | unit | 8.7 |
 | P9 | Gates open only from critical-path flags; no `angelUnlock` entity is critical | content test | 1.4, 12.4 |
 | P10 | Both outcomes of each mini-boss lead to the same next critical-path flag | unit | 6.6 |
-| P11 | Forced-control total per playthrough <= 180 s | content test | 3.6 |
+| P11 | Non-skippable forced-control total per playthrough <= 180 s (skippable cinematics excluded) | content test | 3.6 |
 | P12 | Hosted handlers reject client-supplied base URLs and keys | server unit | 16.8, 17.7 |
 | P13 | Both endings are reachable from every checkpoint in Classic Mode with no network | headless integration | 1, 10.4 |
 | P14 | Skipping a cinematic at any step yields the same flags and world state as finishing it | unit | 3.4 |
