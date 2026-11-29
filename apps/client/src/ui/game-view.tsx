@@ -469,6 +469,7 @@ export function GameView() {
           clipId={runtime.video.clipId}
           fallbackSeconds={runtime.video.fallbackSeconds}
           onPlaying={videoPlaying}
+          onFailed={videoFailed}
           onEnded={videoEnded}
           onSkip={videoSkip}
           paused={phase !== 'playing'}

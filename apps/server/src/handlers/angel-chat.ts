@@ -49,7 +49,7 @@ export const angelChatHandler: Handler = async (request, ctx) => {
     return done(errorResponse('not_configured', 503, 'classic'), 'not_configured');
   }
   const who = resolveCaller(request, ctx);
-  if (!who.ok) return done(errorResponse(who.error, 401, 'classic'), who.error);
+  if ('error' in who) return done(errorResponse(who.error, 401, 'classic'), who.error);
   meta.label = who.caller.label;
 
   let raw: unknown;

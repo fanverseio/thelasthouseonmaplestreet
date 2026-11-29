@@ -12,7 +12,7 @@ export function resolveCaller(request: Request, ctx: HandlerContext): CallerResu
   if (!loginRequired(ctx.config, services)) return { ok: true, caller: { label: 'local', sessionId: 'local', ip }, session: null };
   if (!services.sessionSecret) return { ok: false, error: 'access_invalid' };
   const check = decodeSession(readCookie(request.headers.get('cookie'), SESSION_COOKIE), services.sessionSecret, ctx.now());
-  if (!check.ok) return check;
+  if ('error' in check) return check;
   // A label removed from the env since login no longer works.
   if (!services.accounts.some((a) => a.label === check.session.label)) return { ok: false, error: 'access_invalid' };
   return { ok: true, caller: { label: check.session.label, sessionId: check.session.sid, ip }, session: check.session };
