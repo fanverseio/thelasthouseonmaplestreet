@@ -1,4 +1,4 @@
-# The Last House on Maple Street
+﻿# The Last House on Maple Street
 
 > **Project status (2026-11-28).** Classic Mode plays the whole story to both endings (headless tests cover every checkpoint) with 16 video cinematics; art is partly greybox. **AI-Enhanced Mode works**: free-text Angel chat (`/api/angel/chat`), a two-passphrase login (`/api/access/redeem`), a top-left credit bar, three validated world actions (flicker lights, reveal a clue, restore magic), and a fall back to authored Classic lines on any AI failure. A **mobile mode** (Chrome on Android, landscape) exists. Not built yet: side quests, glitches, live TTS and the in-game provider form. Features marked **Planned, not yet available** do not exist yet. Coding agents: read [For AI Coding Agents](#for-ai-coding-agents) before running anything.
 >
@@ -182,7 +182,7 @@ Supported: Chrome on Android phones and tablets, **landscape only**. The game sw
 
 - The first tap asks for full screen and a landscape lock. The browser may refuse either; the game still works.
 - Holding the phone upright shows "Rotate your phone" and pauses the game. Cinematics: hold the **E / Hold to skip** button (bottom right) for about 1 s; a ring fills while you hold. A short tap does not skip.
-- The game view on a phone is at most 13:9 wide, centred, with black bars at the sides, so the scene is taller. The HUD and touch buttons stay inside it. Clips show whole (16:9 inside that frame). Desktop is unchanged.
+- The game fills the whole visible screen (no side bars, no page scroll or bounce, safe-area insets respected). On a phone the camera caps the horizontal view at about 96 degrees (vertical view lowers on 19.5:9 and 20:9 screens, never below 52 degrees), so wide screens do not squash the scene. The HUD text and touch buttons are larger (44 px or more). Clips show whole (16:9, centred). Desktop is unchanged.
 - Settings: **Touch controls** (Auto / On / Off) and **Touch look speed**. These live in `tlh.settings`, never in the save. On a developer machine, `?mobile=1` forces mobile mode and `?mobile=0` forces desktop for one page load.
 - Mobile mode picks the Low graphics preset once (you can change it), caps the pixel ratio at 1.5, turns off anti-aliasing and uses a smaller moonlight shadow map. Desktop settings are unchanged.
 - In AI-Enhanced Mode the locket's text box stays above the on-screen keyboard; a **Close the locket** button replaces Esc.

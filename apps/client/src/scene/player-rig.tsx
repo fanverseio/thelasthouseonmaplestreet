@@ -1,6 +1,7 @@
-import { useFrame, useThree } from '@react-three/fiber';
+﻿import { useFrame, useThree } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { PerspectiveCamera } from 'three';
+import { mobileVerticalFov } from '../game/mobile-mode.ts';
 import { exteriorColliders, HOME_SPAWN } from '../content/world/exterior-layout.ts';
 import { getCheckpoint } from '../game/checkpoints.ts';
 import { INTERIOR_SPAWN, interiorColliders } from '../content/world/interior-layout.ts';
@@ -51,8 +52,10 @@ export function PlayerRig({ input, runtime, onOpenLocket, skipHold, spells, spel
     if (scene === 'exterior' && body.current.x < -50) void preloadLastHouse(); // beat 7: preload in the lane
     const settings = settingsStore.getState();
     const cam = camera as PerspectiveCamera;
-    if (cam.fov !== settings.fieldOfView) {
-      cam.fov = settings.fieldOfView;
+    // Phones: cap the horizontal view so a 20:9 screen is not stretched thin (desktop keeps the setting).
+    const fov = document.documentElement.dataset.mobile === 'true' ? mobileVerticalFov(settings.fieldOfView, cam.aspect) : settings.fieldOfView;
+    if (Math.abs(cam.fov - fov) > 0.01) {
+      cam.fov = fov;
       cam.updateProjectionMatrix();
     }
     if (phase === 'playing') {

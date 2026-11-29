@@ -1,4 +1,4 @@
-# Playtest plan: The Last House on Maple Street (Classic mode, greybox)
+﻿# Playtest plan: The Last House on Maple Street (Classic mode, greybox)
 
 Status: written 2026-11-07 for the author's single test session. Checked against the code on branch `feat/phase1-foundations`.
 
@@ -1786,7 +1786,7 @@ The agent checked this only in Chrome's phone emulation (Pixel 7 and iPhone 14 s
 6. Walk to the front door, check the Actions panel shows, tap **E**. **Check**: the door works as with the keyboard.
 7. Tap **T**. **Check**: the Angel speaks a line at the left (Classic), the game keeps running.
 8. Start a cinematic (front door after the locket). **Check**: the touch buttons vanish, the clip plays whole (not cropped), and an **E / Hold to skip** button shows at the bottom right. A short tap does nothing; holding about 1 s fills the ring and skips it.
-8a. (Added 2026-11-29.) **Check**: the game view is no wider than 13:9, with black bars left and right; the HUD and buttons sit inside it. The move dial always shows faintly at the bottom left, gets brighter under your thumb, and never blocks other buttons. Open question: is 13:9 the right shape on your phone?
+8a. (Updated 2026-11-29.) **Check**: the game fills the whole screen with no black side bars and no page scroll. Things look close enough and not stretched thin on a long phone screen. The HUD text is easy to read, the buttons are big, nothing sits in the middle of the screen, and the move dial always shows faintly at the bottom left (brighter under your thumb). Open question: is the view size right on your phone?
 9. Tap ❚❚. **Check**: the game pauses and stays paused (it must not resume from the same tap). Tap the dark area to resume.
 10. Turn the phone upright mid-game. **Check**: "Rotate your phone", the game is paused; turn back, tap to resume.
 11. Pinch, double-tap and pull down on the game. **Check**: nothing zooms, scrolls or reloads; a long press shows no menu.

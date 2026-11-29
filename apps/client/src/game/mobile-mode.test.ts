@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { InputController } from './input.ts';
 import {
   MAX_TOUCH_JUMP,
@@ -6,6 +6,7 @@ import {
   TOUCH_LOOK_SCALE,
   detectMobile,
   mobileOverride,
+  mobileVerticalFov,
   resolveMobile,
   stickAxes,
   stickKnob,
@@ -220,5 +221,16 @@ describe('look drag', () => {
     const input = new InputController();
     input.touchLook(500, 0);
     expect(input.state.lookDX).toBe(500);
+  });
+});
+
+describe('mobileVerticalFov', () => {
+  it('lowers the vertical fov on wide phones, never below the floor, never above the setting', () => {
+    expect(mobileVerticalFov(80, 20 / 9)).toBeLessThan(55);
+    expect(mobileVerticalFov(80, 16 / 9)).toBeGreaterThan(60);
+    expect(mobileVerticalFov(80, 16 / 9)).toBeLessThan(66);
+    expect(mobileVerticalFov(80, 4 / 3)).toBeGreaterThan(78);
+    expect(mobileVerticalFov(80, 5)).toBe(52);
+    expect(mobileVerticalFov(70, 1)).toBe(70);
   });
 });

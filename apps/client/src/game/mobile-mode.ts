@@ -89,3 +89,21 @@ export function touchLookDelta(dx: number, dy: number, sensitivity: number): { d
   const k = TOUCH_LOOK_SCALE * sensitivity;
   return { dx: dx * k, dy: dy * k };
 }
+
+/* ---------------- Camera on wide phones ---------------- */
+
+/** Widest horizontal view a phone shows. Past this, a 20:9 screen stretches the scene thin and everything looks tiny. */
+export const MOBILE_MAX_HFOV_DEG = 96;
+/** The vertical view never drops below this on a phone, however wide the screen is. */
+export const MOBILE_MIN_VFOV_DEG = 52;
+
+/**
+ * Vertical field of view for a phone: the Settings value, lowered so the horizontal view stays at most
+ * MOBILE_MAX_HFOV_DEG (but not below MOBILE_MIN_VFOV_DEG). Desktop keeps the Settings value as is.
+ */
+export function mobileVerticalFov(settingFov: number, aspect: number): number {
+  if (!(aspect > 0)) return settingFov;
+  const rad = Math.PI / 180;
+  const capV = 2 * Math.atan(Math.tan((MOBILE_MAX_HFOV_DEG * rad) / 2) / aspect) / rad;
+  return Math.min(settingFov, Math.max(MOBILE_MIN_VFOV_DEG, capV));
+}

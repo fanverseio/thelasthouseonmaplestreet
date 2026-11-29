@@ -1,4 +1,4 @@
-import { devices, expect, test, type CDPSession, type Page } from '@playwright/test';
+﻿import { devices, expect, test, type CDPSession, type Page } from '@playwright/test';
 import { handleApiRequest } from '../../server/src/handlers/router.ts';
 import { makeCtx } from '../../server/src/test-fixtures.ts';
 
@@ -75,7 +75,7 @@ test.describe('Pixel 7 landscape', () => {
     await expect(page.getByTestId('touch-controls')).toBeVisible();
     const cdp = await page.context().newCDPSession(page);
     const vp = page.viewportSize()!;
-    const f = (await page.getByTestId('game-view').boundingBox())!; // the 13:9 frame (side bars take no touches)
+    const f = (await page.getByTestId('game-view').boundingBox())!; // the whole screen now
     await page.screenshot({ path: `${SHOTS}/pixel7-playing.png` });
 
     const before = parse(await readout(page))!;
@@ -114,7 +114,7 @@ test.describe('Pixel 7 landscape', () => {
     await startClassic(page, 'grounds');
     const cdp = await page.context().newCDPSession(page);
     const vp = page.viewportSize()!;
-    const f = (await page.getByTestId('game-view').boundingBox())!; // the 13:9 frame (side bars take no touches)
+    const f = (await page.getByTestId('game-view').boundingBox())!; // the whole screen now
     for (let i = 0; i < 12 && (await page.locator('.hud-actions').count()) === 0; i++) {
       await drag(page, cdp, f.x + f.width * 0.18, vp.height * 0.7, 0, -40, 250, 4);
     }
@@ -140,7 +140,7 @@ test.describe('Pixel 7 landscape', () => {
     await startClassic(page, 'ritual-door');
     const cdp = await page.context().newCDPSession(page);
     const vp = page.viewportSize()!;
-    const f = (await page.getByTestId('game-view').boundingBox())!; // the 13:9 frame (side bars take no touches)
+    const f = (await page.getByTestId('game-view').boundingBox())!; // the whole screen now
     await drag(page, cdp, f.x + f.width * 0.18, vp.height * 0.6, 0, 60, 1200); // back towards the cellar door (the trigger)
     const video = page.getByTestId('video-player').or(page.locator('.video-placeholder'));
     await expect(video).toBeVisible({ timeout: 10_000 });
@@ -150,41 +150,63 @@ test.describe('Pixel 7 landscape', () => {
     await expect(video).toHaveCount(0, { timeout: 10_000 });
   });
 
-  test('game view is capped at 13:9 and the dial is always visible (844x390, 915x412, 667x375)', async ({ page }) => {
-    test.setTimeout(120_000);
+  test('game view fills the whole screen, controls stay clear of the centre and of each other; shots per size', async ({ page }) => {
+    test.setTimeout(180_000);
     await startClassic(page, 'street');
     await page.evaluate(() => (document.fullscreenElement ? document.exitFullscreen() : undefined)); // the first tap went full screen
     const cdp = await page.context().newCDPSession(page);
-    for (const [w, h] of [
+    const sizes = [
+      [667, 375],
       [844, 390],
       [915, 412],
-      [667, 375],
-    ] as const) {
+      [960, 540],
+      [1024, 768],
+    ] as const;
+    for (const [w, h] of sizes) {
       await page.setViewportSize({ width: w, height: h });
       await expect(page.getByTestId('rotate-overlay')).toHaveCount(0);
+      await page.waitForTimeout(400);
       const view = (await page.getByTestId('game-view').boundingBox())!;
-      expect(view.width / view.height).toBeLessThanOrEqual(13 / 9 + 0.01);
-      expect(Math.abs(view.x - (w - view.width) / 2)).toBeLessThan(1.5); // centred
-      expect(view.height).toBeGreaterThan(h - 2); // full height: the scene is taller than 16:9 would give
-      // The canvas fills the frame.
+      expect(Math.abs(view.width - w)).toBeLessThan(1.5); // no side bars
+      expect(Math.abs(view.height - h)).toBeLessThan(1.5);
+      expect(Math.abs(view.x)).toBeLessThan(1.5);
       const canvas = (await page.locator('canvas').first().boundingBox())!;
-      expect(canvas.width).toBeLessThanOrEqual(view.width + 1);
-      // Touch controls stay inside the frame.
+      expect(Math.abs(canvas.width - w)).toBeLessThan(1.5);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)).toBe(true);
+      // Touch controls stay on screen, at least 44 px, clear of the centre and of each other.
+      const centre = { x: w * 0.35, y: h * 0.25, r: w * 0.65, b: h * 0.75 };
+      const boxes: { id: string; x: number; y: number; r: number; b: number }[] = [];
       for (const id of ['touch-pause', 'touch-t', 'touch-e', 'touch-sprint']) {
         const b = (await page.getByTestId(id).boundingBox())!;
-        expect(b.x).toBeGreaterThanOrEqual(view.x - 1);
-        expect(b.x + b.width).toBeLessThanOrEqual(view.x + view.width + 1);
+        expect(b.x).toBeGreaterThanOrEqual(-1);
+        expect(b.x + b.width).toBeLessThanOrEqual(w + 1);
         expect(b.y + b.height).toBeLessThanOrEqual(h + 1);
+        expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(43.5);
+        expect(b.x + b.width <= centre.x || b.x >= centre.r || b.y + b.height <= centre.y || b.y >= centre.b).toBe(true);
+        boxes.push({ id, x: b.x, y: b.y, r: b.x + b.width, b: b.y + b.height });
       }
-
+      for (let i = 0; i < boxes.length; i++)
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i]!;
+          const c = boxes[j]!;
+          expect(a.x >= c.r || c.x >= a.r || a.y >= c.b || c.y >= a.b, `${a.id} overlaps ${c.id} at ${w}x${h}`).toBe(true);
+        }
+      for (const sel of ['.hud-objective', '.hud-bottom-left']) {
+        const b = await page.locator(sel).first().boundingBox();
+        if (!b) continue;
+        expect(b.x + b.width <= centre.x + 1 || b.x >= centre.r || b.y + b.height <= centre.y || b.y >= centre.b, `${sel} in the centre at ${w}x${h}`).toBe(true);
+      }
+      await page.screenshot({ path: `test-image/mobile-sizing/street-${w}x${h}.png` });
+      if (w === 1024) continue; // tablet: shots only
+      if (w !== 844 && w !== 915 && w !== 667) continue;
       // Dial: on screen at rest at 20%, bottom-left, and it never takes taps.
       const stick = page.getByTestId('touch-stick');
       await expect(stick).toHaveAttribute('data-held', 'false');
       await expect.poll(async () => Number(await stick.evaluate((el) => getComputedStyle(el).opacity))).toBeCloseTo(0.2, 1);
       const rest = (await stick.boundingBox())!;
-      expect(rest.x + rest.width / 2).toBeLessThan(view.x + view.width * 0.3);
+      expect(rest.x + rest.width / 2).toBeLessThan(w * 0.3);
       expect(rest.y + rest.height / 2).toBeGreaterThan(h * 0.5);
-      expect(rest.x).toBeGreaterThanOrEqual(view.x);
+      expect(rest.x).toBeGreaterThanOrEqual(0);
       expect(rest.y + rest.height).toBeLessThanOrEqual(h);
       expect(await stick.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
       if (w === 844) await page.screenshot({ path: `${SHOTS}/dial-rest-${w}x${h}.png` });
@@ -208,7 +230,7 @@ test.describe('Pixel 7 landscape', () => {
     await startClassic(page, 'ritual-door');
     const cdp = await page.context().newCDPSession(page);
     const vp = page.viewportSize()!;
-    const f = (await page.getByTestId('game-view').boundingBox())!; // the 13:9 frame (side bars take no touches)
+    const f = (await page.getByTestId('game-view').boundingBox())!; // the whole screen now
     await drag(page, cdp, f.x + f.width * 0.18, vp.height * 0.6, 0, 60, 1200);
     const video = page.getByTestId('video-player').or(page.locator('.video-placeholder'));
     await expect(video).toBeVisible({ timeout: 10_000 });

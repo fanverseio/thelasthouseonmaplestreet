@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   color-scheme: dark;
   --bg: #07080c;
   --fg: #e8e2d6;
@@ -219,9 +219,9 @@ body,
 
 /* ---------------- Mobile mode (html[data-mobile], set by ui/use-mobile.ts). Desktop never matches these. ---------------- */
 html[data-mobile='true'], html[data-mobile='true'] body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-/* View frame: never wider than 13:9, centred, black bars at the sides (HUD, touch controls and clips live inside it). */
-html[data-mobile='true'] body { background: #000; }
-html[data-mobile='true'] .game-view { max-width: calc(100dvh * 13 / 9); margin: 0 auto; }
+/* Whole visible area: fixed to the dynamic viewport, no page scroll or bounce. HUD and controls sit inside the safe-area insets. */
+html[data-mobile='true'], html[data-mobile='true'] body, html[data-mobile='true'] #root { height: 100dvh; overflow: hidden; }
+html[data-mobile='true'] body { background: #000; position: fixed; inset: 0; width: 100%; }
 html[data-mobile='true'] .game-view { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; }
 html[data-mobile='true'] .screen { padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 1rem max(1.25rem, env(safe-area-inset-left)); gap: 0.6rem; max-width: 40rem; height: 100%; overflow-y: auto; font-size: 0.95rem; }
 html[data-mobile='true'] .screen h1 { font-size: 1.4rem; margin: 0; }
@@ -231,12 +231,12 @@ html[data-mobile='true'] .resume-overlay .menu-list { grid-auto-flow: column; }
 html[data-mobile='true'] .resume-overlay .screen { max-height: 100%; }
 
 /* HUD: bars move up under the objective, so the thumbs keep the bottom corners. */
-html[data-mobile='true'] .hud { font-size: 0.8rem; }
-html[data-mobile='true'] .hud-objective { top: max(0.5rem, env(safe-area-inset-top)); left: max(0.75rem, env(safe-area-inset-left)); max-width: 34ch; }
-html[data-mobile='true'] .hud-bottom-left { top: 2.4rem; bottom: auto; left: max(0.75rem, env(safe-area-inset-left)); gap: 0.25rem; }
-html[data-mobile='true'] .hud-row { grid-template-columns: 1.4rem 7rem 2rem; }
-html[data-mobile='true'] .hud-bar { width: 7rem; height: 0.5rem; }
-html[data-mobile='true'] .hud-actions { top: 3.2rem; right: max(4rem, env(safe-area-inset-right)); min-width: 0; max-width: 14rem; padding: 0.4rem 0.6rem; font-size: 0.75rem; }
+html[data-mobile='true'] .hud { font-size: 0.95rem; }
+html[data-mobile='true'] .hud-objective { top: max(0.5rem, env(safe-area-inset-top)); left: max(0.75rem, env(safe-area-inset-left)); max-width: 30vw; }
+html[data-mobile='true'] .hud-bottom-left { top: 3rem; bottom: auto; left: max(0.75rem, env(safe-area-inset-left)); gap: 0.25rem; }
+html[data-mobile='true'] .hud-row { grid-template-columns: 1.6rem 8rem 2.2rem; }
+html[data-mobile='true'] .hud-bar { width: 8rem; height: 0.6rem; }
+html[data-mobile='true'] .hud-actions { top: 3.2rem; right: max(4rem, env(safe-area-inset-right)); min-width: 0; max-width: 14rem; padding: 0.4rem 0.6rem; font-size: 0.9rem; }
 html[data-mobile='true'] .hud-spell { bottom: auto; top: max(0.5rem, env(safe-area-inset-top)); }
 html[data-mobile='true'] .hud-spellfx { bottom: auto; top: 2rem; }
 html[data-mobile='true'] .hud-prompt { top: 56%; }
