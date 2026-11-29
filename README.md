@@ -1,4 +1,4 @@
-﻿# The Last House on Maple Street
+# The Last House on Maple Street
 
 *A first-person horror game about a mother, a locket and a seal under the house at the end of the street. Plays in your browser.*
 
@@ -51,7 +51,7 @@ The gameplay shots come from the dev build. Some art is still greybox (the ritua
 | Hosted limits | Upstash Redis for quotas and a spend ceiling |
 | Checks | Vitest, Playwright, ESLint, GitHub Actions |
 
-Credits and third-party assets: [CREDITS.md](CREDITS.md).
+Licensed under the [MIT License](LICENSE). Credits and third-party assets: [CREDITS.md](CREDITS.md).
 
 
 > **Project status (2026-11-28).** Classic Mode plays the whole story to both endings (headless tests cover every checkpoint) with 16 video cinematics; art is partly greybox. **AI-Enhanced Mode works**: free-text Angel chat (`/api/angel/chat`), a two-passphrase login (`/api/access/redeem`), a top-left credit bar, three validated world actions (flicker lights, reveal a clue, restore magic), and a fall back to authored Classic lines on any AI failure. A **mobile mode** (Chrome on Android, landscape) exists. Not built yet: side quests, glitches, live TTS and the in-game provider form. Features marked **Planned, not yet available** do not exist yet. Coding agents: read [For AI Coding Agents](#for-ai-coding-agents) before running anything.
