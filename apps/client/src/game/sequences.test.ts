@@ -299,7 +299,7 @@ describe('queue', () => {
 });
 
 describe('forced-control budget', () => {
-  const row = (id: SequenceId, kind: SequenceDef['kind'], maxForcedSeconds: number): SequenceDef => ({
+  const row = (id: SequenceId, kind: SequenceDef['kind'], maxForcedSeconds: number, skippable = false): SequenceDef => ({
     id,
     kind,
     trigger: { flag: 'home_done' },
@@ -307,7 +307,7 @@ describe('forced-control budget', () => {
     owns: [],
     policy: { locket: 'blocked', angelActions: 'blocked', control: 'locked' },
     maxForcedSeconds,
-    skippable: true,
+    skippable,
     setsOnComplete: [],
     steps: [] as SequenceStep[],
   });
@@ -331,6 +331,12 @@ describe('forced-control budget', () => {
     expect(forcedControlSeconds(REGISTRY, 'cin_ending_broken')).toBe(150);
     expect(worstCaseForcedSeconds(REGISTRY)).toBe(150);
     expect(worstCaseForcedSeconds(REGISTRY)).toBeLessThanOrEqual(180);
+  });
+
+  it('skippable sequences do not count toward the cap', () => {
+    const extra = [...REGISTRY, row('angel_intro', 'cinematic', 100, true)];
+    expect(worstCaseForcedSeconds(extra)).toBe(150);
+    expect(worstCaseForcedSeconds([...REGISTRY, row('angel_intro', 'cinematic', 100, false)])).toBe(250);
   });
 
   it('counts only one ending (both together would be 180 s)', () => {

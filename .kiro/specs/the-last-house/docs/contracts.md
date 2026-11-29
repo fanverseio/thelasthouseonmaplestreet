@@ -437,5 +437,5 @@ Not in `runtime` (rebuilt after a load): the P6 anchor hint clock (45 s without 
 8. The ending is a pure function of the final choice.
 9. Every gate opens only from flags set on the critical path; no `angelUnlock` entity is critical.
 10. Purify and destroy of each mini-boss lead to the same next critical-path flag.
-11. The forced-control total for one playthrough is <= 180 s.
+11. The non-skippable forced-control total for one playthrough is <= 180 s (skippable cinematics do not count).
 12. Hosted handlers reject any client-supplied base URL or key.

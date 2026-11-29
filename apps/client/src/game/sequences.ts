@@ -232,13 +232,13 @@ export function finalEffects(def: SequenceDef): EffectBody[] {
  * (docs section 4: 25 + 30 + 45 + 20 + 30 = 150, limit 180).
  */
 export function forcedControlSeconds(defs: readonly SequenceDef[], ending: SequenceId): number {
-  return defs.reduce((sum, d) => sum + (d.kind !== 'ending' || d.id === ending ? d.maxForcedSeconds : 0), 0);
+  return defs.reduce((sum, d) => sum + (!d.skippable && (d.kind !== 'ending' || d.id === ending) ? d.maxForcedSeconds : 0), 0);
 }
 
 /** The worst case over every ending present in `defs`. */
 export function worstCaseForcedSeconds(defs: readonly SequenceDef[]): number {
   const endings = defs.filter((d) => d.kind === 'ending');
-  if (endings.length === 0) return defs.reduce((s, d) => s + d.maxForcedSeconds, 0);
+  if (endings.length === 0) return defs.reduce((s, d) => s + (d.skippable ? 0 : d.maxForcedSeconds), 0);
   return Math.max(...endings.map((e) => forcedControlSeconds(defs, e.id)));
 }
 

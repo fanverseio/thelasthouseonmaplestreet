@@ -210,7 +210,7 @@ Each milestone includes a README sync check (task 9.7 rules).
 - [ ] 6.9 Atmosphere library and `atm_home_window` (whispers, shadows, doors, footsteps, flicker, smoke)
   - _Requirements: 3.1_
 - [ ] 6.10 Forced-control budget test (P11) and interrupt tests on real sequences
-  - Verify: `npm test` fails if the sum exceeds 180 s.
+  - Verify: `npm test` fails if the non-skippable sum exceeds 180 s.
   - _Requirements: 3.5, 3.6_
 - [ ] 6.11 Locket visuals per morality and reduce-flashing
   - Verify: visual review per band; flicker rate capped with the setting on.

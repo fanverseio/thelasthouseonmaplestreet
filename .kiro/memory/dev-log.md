@@ -178,3 +178,6 @@ Author rule. world-runtime holds back say()/subtitles and `vo` audio cues while 
 
 ## 2026-11-28 23:55 | decision | A clip's place has no in-game voice at all
 Author rule, stricter. content/video/clip-lines.ts lists the lines each clip now carries; world-runtime drops them unless that clip's file is missing (services/clip-probe.ts HEADs every clip at game start; `videoFailed` also counts). Their pauses use `wait.ifNoClip`. Carried: angel intro (b1_06, angel b1_03/04), streetlight (elena b3_02, angel b3_01/02), Gartner (elena b5_01/02, gartner b5_01/02/05), Watcher appear (watcher b6_02). no-voice-on-clips.test.ts checks every clip's place.
+
+## 2026-11-29 | decision | Skippable cinematics do not count toward the 180 s forced-control cap
+Author keeps all 16 clips (about 264 s; one playthrough 239-255 s). Rule now: cinematics are skippable (hold E, flags still set) and excluded; only non-skippable forced control counts, still <= 180 s. forcedControlSeconds/worstCaseForcedSeconds in game/sequences.ts skip skippable sequences; clip-files.test.ts asserts <= 180. Specs updated (PRD, requirements, design, ARCHITECTURE, contracts, tasks, cinematic-controller, beat-sheet). Supersedes the open item in the 2026-11-28 18:45 entry.

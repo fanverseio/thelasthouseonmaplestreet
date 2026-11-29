@@ -37,13 +37,9 @@ describe('cinematic clip files', () => {
     for (const f of readdirSync(VIDEO_DIR)) expect(ids.has(f.replace(/\.mp4$/, '')), f).toBe(true);
   });
 
-  it('forced-control total: the final clips run past the 180 s design cap (open author decision)', () => {
-    // PRD 5.3 caps forced loss of control at 180 s. The 16 final clips need more. Until the author decides
-    // (raise the cap or cut clips), this pins the current worst case so it cannot grow unnoticed.
-    // It counts both Briggs and both Watcher outcome clips, so a real run is a little shorter.
-    expect(worstCaseForcedSeconds(ALL_SEQUENCES)).toBeLessThanOrEqual(FORCED_SECONDS_NOW);
+  it('non-skippable forced control stays within 180 s (skippable cinematics do not count)', () => {
+    // Author decision 2026-11-29: all 16 clips stay (about 264 s). They are skippable (hold E, flags still set),
+    // so only non-skippable forced control counts toward the 180 s cap.
+    expect(worstCaseForcedSeconds(ALL_SEQUENCES)).toBeLessThanOrEqual(180);
   });
 });
-
-/** Worst case today (see the test above). */
-const FORCED_SECONDS_NOW = 264;
