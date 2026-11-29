@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { VideoPlaceholder } from './video-placeholder.tsx';
+import { VideoSkipButton } from './video-skip-button.tsx';
 import { enterMobileLandscape } from './use-mobile.ts';
 import {
   LOAD_TIMEOUT_SECONDS,
@@ -149,7 +150,12 @@ export function VideoPlayer({ clipId, fallbackSeconds, onPlaying, onFailed, onEn
   useEffect(() => cancelHold, []);
 
   if (mode === 'fallback' && !loaded.current) {
-    return <VideoPlaceholder clipId={clipId} fallbackSeconds={fallbackSeconds} onEnded={finish} />;
+    return (
+      <>
+        <VideoPlaceholder clipId={clipId} fallbackSeconds={fallbackSeconds} onEnded={finish} />
+        {touch && !rotateHold && <VideoSkipButton onSkip={onSkip} />}
+      </>
+    );
   }
 
   return (
@@ -183,7 +189,7 @@ export function VideoPlayer({ clipId, fallbackSeconds, onPlaying, onFailed, onEn
           {touch ? 'Tap to play' : 'Click or press a key to play'}
         </button>
       )}
-      {touch && mode === 'playing' && !rotateHold && <small className="video-skip-hint">Tap and hold to skip</small>}
+      {touch && !rotateHold && mode !== 'needsTap' && <VideoSkipButton onSkip={onSkip} />}
     </div>
   );
 }

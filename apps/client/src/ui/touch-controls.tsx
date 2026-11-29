@@ -29,6 +29,7 @@ export function TouchControls({ input, hidden, cinematic, onPause }: TouchContro
   const [sprint, setSprint] = useState(false);
   const [stick, setStick] = useState<{ ox: number; oy: number; kx: number; ky: number } | null>(null);
   const moveId = useRef<number | null>(null);
+  const zoneAt = useRef({ x: 0, y: 0 });
   const look = useRef<{ id: number; x: number; y: number } | null>(null);
 
   // No scroll, zoom, pull-to-refresh, long-press menu or synthetic mouse clicks from these touches.
@@ -71,6 +72,9 @@ export function TouchControls({ input, hidden, cinematic, onPause }: TouchContro
     if (moveId.current !== null) return;
     moveId.current = e.pointerId;
     capture(e);
+    // The stick is drawn inside the move zone, which no longer starts at the page edge (the 13:9 frame).
+    const zone = e.currentTarget.getBoundingClientRect();
+    zoneAt.current = { x: zone.left, y: zone.top };
     setStick({ ox: e.clientX, oy: e.clientY, kx: 0, ky: 0 });
   };
   const moveMove = (e: ReactPointerEvent) => {
@@ -141,11 +145,15 @@ export function TouchControls({ input, hidden, cinematic, onPause }: TouchContro
   return (
     <div ref={root} className="touch-controls" data-testid="touch-controls" data-hidden={hidden ? 'true' : 'false'}>
       <div className="touch-move" data-testid="touch-move" onPointerDown={moveDown} onPointerMove={moveMove} onPointerUp={moveUp} onPointerCancel={moveUp}>
-        {stick && (
-          <div className="touch-stick" style={{ left: stick.ox, top: stick.oy }} aria-hidden="true">
-            <div className="touch-knob" style={{ transform: `translate(${stick.kx}px, ${stick.ky}px)` }} />
-          </div>
-        )}
+        <div
+          className={`touch-stick ${stick ? 'held' : 'rest'}`}
+          data-testid="touch-stick"
+          data-held={stick ? 'true' : 'false'}
+          style={stick ? { left: stick.ox - zoneAt.current.x, top: stick.oy - zoneAt.current.y } : undefined}
+          aria-hidden="true"
+        >
+          <div className="touch-knob" style={{ transform: `translate(${stick?.kx ?? 0}px, ${stick?.ky ?? 0}px)` }} />
+        </div>
       </div>
       <div className="touch-look" data-testid="touch-look" onPointerDown={lookDown} onPointerMove={lookMove} onPointerUp={lookUp} onPointerCancel={lookUp} />
       <button type="button" className="touch-btn touch-pause" data-testid="touch-pause" aria-label="Pause" onPointerUp={(e) => onPause(e.pointerId)}>

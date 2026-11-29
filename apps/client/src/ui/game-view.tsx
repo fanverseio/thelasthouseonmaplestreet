@@ -457,7 +457,8 @@ export function GameView() {
       {phase === 'playing' && <SmokeStrike ritual={ritual} />}
       {phase === 'playing' && <AnchorHud ritual={ritual} />}
       {phase === 'overlay' && <EndingChoicePanel ending={ending} />}
-      {phase === 'playing' && <SkipRing skip={skipHold} />}
+      {/* Phones use their own touch skip buttons (video-skip, touch-skip), so this keyboard hint stays off. */}
+      {phase === 'playing' && !mobile && <SkipRing skip={skipHold} />}
       {mobile && (
         // Stays mounted while hidden: a touch that pauses or opens an overlay still ends on these controls,
         // so its touchstart is cancelled and no stray click lands on the screen that replaced them.

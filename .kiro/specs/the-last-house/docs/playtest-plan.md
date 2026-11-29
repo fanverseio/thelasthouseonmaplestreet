@@ -1780,12 +1780,13 @@ The agent checked this only in Chrome's phone emulation (Pixel 7 and iPhone 14 s
 
 1. Hold the phone upright and open the game. **Check**: "Rotate your phone" covers the screen. Turn it sideways. **Check**: the warning screen fits with no sideways scroll.
 2. Tap Continue, New Game, Classic. Tap the pause screen. **Check**: the game asks for full screen (allow it), stays landscape, and round buttons show at the bottom right; no buttons at all until you tap.
-3. Put your left thumb anywhere on the left side and push. **Check**: a ring shows under the thumb; a small push walks slowly, a full push walks at normal speed. Lifting stops Elena at once.
+3. Put your left thumb anywhere on the left side and push. **Check**: the faint dial jumps under the thumb and gets brighter; a small push walks slowly, a full push walks at normal speed. Lifting stops Elena at once and the dial goes back to the bottom left.
 4. Drag your right thumb on the right side. **Check**: the view turns smoothly with no jumps; looking straight up or down stops at the limit. Open question: is the look speed right? (Settings: Touch look speed.)
 5. Tap **Run**. **Check**: it lights up and Elena runs; tap again to walk.
 6. Walk to the front door, check the Actions panel shows, tap **E**. **Check**: the door works as with the keyboard.
 7. Tap **T**. **Check**: the Angel speaks a line at the left (Classic), the game keeps running.
-8. Start a cinematic (front door after the locket). **Check**: the touch buttons vanish, the clip plays; tap and hold about 1 s skips it.
+8. Start a cinematic (front door after the locket). **Check**: the touch buttons vanish, the clip plays whole (not cropped), and an **E / Hold to skip** button shows at the bottom right. A short tap does nothing; holding about 1 s fills the ring and skips it.
+8a. (Added 2026-11-29.) **Check**: the game view is no wider than 13:9, with black bars left and right; the HUD and buttons sit inside it. The move dial always shows faintly at the bottom left, gets brighter under your thumb, and never blocks other buttons. Open question: is 13:9 the right shape on your phone?
 9. Tap ❚❚. **Check**: the game pauses and stays paused (it must not resume from the same tap). Tap the dark area to resume.
 10. Turn the phone upright mid-game. **Check**: "Rotate your phone", the game is paused; turn back, tap to resume.
 11. Pinch, double-tap and pull down on the game. **Check**: nothing zooms, scrolls or reloads; a long press shows no menu.

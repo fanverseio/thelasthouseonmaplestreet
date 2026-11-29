@@ -171,7 +171,7 @@ Supported: Chrome on Android phones and tablets, **landscape only**. The game sw
 
 | Touch control             | Does                                                     |
 | ------------------------- | -------------------------------------------------------- |
-| Left thumb (left side)    | Move stick; push further to walk faster                  |
+| Left thumb (left side)    | Move stick; push further to walk faster. Always shown bottom-left (faint at rest, brighter while held) |
 | Right thumb (right side)  | Drag to look                                             |
 | **E**                     | Interact; hold to skip a cinematic                       |
 | **T**                     | The Whispering Locket                                    |
@@ -181,7 +181,8 @@ Supported: Chrome on Android phones and tablets, **landscape only**. The game sw
 | ❚❚                        | Pause (tap the pause screen to resume)                   |
 
 - The first tap asks for full screen and a landscape lock. The browser may refuse either; the game still works.
-- Holding the phone upright shows "Rotate your phone" and pauses the game. Cinematics: tap and hold to skip.
+- Holding the phone upright shows "Rotate your phone" and pauses the game. Cinematics: hold the **E / Hold to skip** button (bottom right) for about 1 s; a ring fills while you hold. A short tap does not skip.
+- The game view on a phone is at most 13:9 wide, centred, with black bars at the sides, so the scene is taller. The HUD and touch buttons stay inside it. Clips show whole (16:9 inside that frame). Desktop is unchanged.
 - Settings: **Touch controls** (Auto / On / Off) and **Touch look speed**. These live in `tlh.settings`, never in the save. On a developer machine, `?mobile=1` forces mobile mode and `?mobile=0` forces desktop for one page load.
 - Mobile mode picks the Low graphics preset once (you can change it), caps the pixel ratio at 1.5, turns off anti-aliasing and uses a smaller moonlight shadow map. Desktop settings are unchanged.
 - In AI-Enhanced Mode the locket's text box stays above the on-screen keyboard; a **Close the locket** button replaces Esc.

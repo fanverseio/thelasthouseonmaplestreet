@@ -75,14 +75,15 @@ test.describe('Pixel 7 landscape', () => {
     await expect(page.getByTestId('touch-controls')).toBeVisible();
     const cdp = await page.context().newCDPSession(page);
     const vp = page.viewportSize()!;
+    const f = (await page.getByTestId('game-view').boundingBox())!; // the 13:9 frame (side bars take no touches)
     await page.screenshot({ path: `${SHOTS}/pixel7-playing.png` });
 
     const before = parse(await readout(page))!;
-    await drag(page, cdp, vp.width * 0.18, vp.height * 0.7, 0, -60, 1200);
+    await drag(page, cdp, f.x + f.width * 0.18, vp.height * 0.7, 0, -60, 1200);
     const moved = parse(await readout(page))!;
     expect(Math.hypot(moved.x - before.x, moved.z - before.z)).toBeGreaterThan(1);
 
-    await drag(page, cdp, vp.width * 0.6, vp.height * 0.4, -120, 0);
+    await drag(page, cdp, f.x + f.width * 0.6, vp.height * 0.4, -120, 0);
     const turned = parse(await readout(page))!;
     expect(turned.heading).not.toBe(moved.heading);
 
@@ -113,8 +114,9 @@ test.describe('Pixel 7 landscape', () => {
     await startClassic(page, 'grounds');
     const cdp = await page.context().newCDPSession(page);
     const vp = page.viewportSize()!;
+    const f = (await page.getByTestId('game-view').boundingBox())!; // the 13:9 frame (side bars take no touches)
     for (let i = 0; i < 12 && (await page.locator('.hud-actions').count()) === 0; i++) {
-      await drag(page, cdp, vp.width * 0.18, vp.height * 0.7, 0, -40, 250, 4);
+      await drag(page, cdp, f.x + f.width * 0.18, vp.height * 0.7, 0, -40, 250, 4);
     }
     await expect(page.locator('.hud-actions')).toBeVisible();
     const prompt = await page.locator('.hud-actions').innerText();
@@ -138,12 +140,100 @@ test.describe('Pixel 7 landscape', () => {
     await startClassic(page, 'ritual-door');
     const cdp = await page.context().newCDPSession(page);
     const vp = page.viewportSize()!;
-    await drag(page, cdp, vp.width * 0.18, vp.height * 0.6, 0, 60, 1200); // back towards the cellar door (the trigger)
+    const f = (await page.getByTestId('game-view').boundingBox())!; // the 13:9 frame (side bars take no touches)
+    await drag(page, cdp, f.x + f.width * 0.18, vp.height * 0.6, 0, 60, 1200); // back towards the cellar door (the trigger)
     const video = page.getByTestId('video-player').or(page.locator('.video-placeholder'));
     await expect(video).toBeVisible({ timeout: 10_000 });
     await expect(page.getByTestId('touch-controls')).toHaveAttribute('data-hidden', 'true'); // hidden in cinematics
     await page.screenshot({ path: `${SHOTS}/pixel7-cinematic.png` });
-    await drag(page, cdp, vp.width / 2, vp.height / 2, 0, 0, 1600, 1);
+    await drag(page, cdp, f.x + f.width / 2, vp.height / 2, 0, 0, 1600, 1);
+    await expect(video).toHaveCount(0, { timeout: 10_000 });
+  });
+
+  test('game view is capped at 13:9 and the dial is always visible (844x390, 915x412, 667x375)', async ({ page }) => {
+    test.setTimeout(120_000);
+    await startClassic(page, 'street');
+    await page.evaluate(() => (document.fullscreenElement ? document.exitFullscreen() : undefined)); // the first tap went full screen
+    const cdp = await page.context().newCDPSession(page);
+    for (const [w, h] of [
+      [844, 390],
+      [915, 412],
+      [667, 375],
+    ] as const) {
+      await page.setViewportSize({ width: w, height: h });
+      await expect(page.getByTestId('rotate-overlay')).toHaveCount(0);
+      const view = (await page.getByTestId('game-view').boundingBox())!;
+      expect(view.width / view.height).toBeLessThanOrEqual(13 / 9 + 0.01);
+      expect(Math.abs(view.x - (w - view.width) / 2)).toBeLessThan(1.5); // centred
+      expect(view.height).toBeGreaterThan(h - 2); // full height: the scene is taller than 16:9 would give
+      // The canvas fills the frame.
+      const canvas = (await page.locator('canvas').first().boundingBox())!;
+      expect(canvas.width).toBeLessThanOrEqual(view.width + 1);
+      // Touch controls stay inside the frame.
+      for (const id of ['touch-pause', 'touch-t', 'touch-e', 'touch-sprint']) {
+        const b = (await page.getByTestId(id).boundingBox())!;
+        expect(b.x).toBeGreaterThanOrEqual(view.x - 1);
+        expect(b.x + b.width).toBeLessThanOrEqual(view.x + view.width + 1);
+        expect(b.y + b.height).toBeLessThanOrEqual(h + 1);
+      }
+
+      // Dial: on screen at rest at 20%, bottom-left, and it never takes taps.
+      const stick = page.getByTestId('touch-stick');
+      await expect(stick).toHaveAttribute('data-held', 'false');
+      await expect.poll(async () => Number(await stick.evaluate((el) => getComputedStyle(el).opacity))).toBeCloseTo(0.2, 1);
+      const rest = (await stick.boundingBox())!;
+      expect(rest.x + rest.width / 2).toBeLessThan(view.x + view.width * 0.3);
+      expect(rest.y + rest.height / 2).toBeGreaterThan(h * 0.5);
+      expect(rest.x).toBeGreaterThanOrEqual(view.x);
+      expect(rest.y + rest.height).toBeLessThanOrEqual(h);
+      expect(await stick.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+      if (w === 844) await page.screenshot({ path: `${SHOTS}/dial-rest-${w}x${h}.png` });
+
+      // Pressed: 75%, then back to 20% when the finger lifts.
+      await touch(cdp, 'touchStart', [{ x: rest.x + rest.width / 2, y: rest.y + rest.height / 2, id: 1 }]);
+      await expect(stick).toHaveAttribute('data-held', 'true');
+      await expect.poll(async () => Number(await stick.evaluate((el) => getComputedStyle(el).opacity))).toBeCloseTo(0.75, 1);
+      const held = (await stick.boundingBox())!; // drawn under the finger, inside the frame
+      expect(Math.abs(held.x + held.width / 2 - (rest.x + rest.width / 2))).toBeLessThan(3);
+      expect(Math.abs(held.y + held.height / 2 - (rest.y + rest.height / 2))).toBeLessThan(3);
+      await page.screenshot({ path: `${SHOTS}/dial-held-${w}x${h}.png` });
+      await touch(cdp, 'touchEnd', []);
+      await expect(stick).toHaveAttribute('data-held', 'false');
+      await expect.poll(async () => Number(await stick.evaluate((el) => getComputedStyle(el).opacity))).toBeCloseTo(0.2, 1);
+    }
+  });
+
+  test('a cinematic shows a Hold to skip button; a tap does not skip, a hold does', async ({ page }) => {
+    test.setTimeout(120_000);
+    await startClassic(page, 'ritual-door');
+    const cdp = await page.context().newCDPSession(page);
+    const vp = page.viewportSize()!;
+    const f = (await page.getByTestId('game-view').boundingBox())!; // the 13:9 frame (side bars take no touches)
+    await drag(page, cdp, f.x + f.width * 0.18, vp.height * 0.6, 0, 60, 1200);
+    const video = page.getByTestId('video-player').or(page.locator('.video-placeholder'));
+    await expect(video).toBeVisible({ timeout: 10_000 });
+    const btn = page.getByTestId('video-skip');
+    await expect(btn).toBeVisible();
+    await expect(btn).toContainText('Hold to skip');
+    await expect(page.getByTestId('skip-ring')).toHaveCount(0); // the desktop 'Hold E' hint does not overlap it
+    // Not covered: the button is the top element at its own centre, and inside the frame.
+    const b = (await btn.boundingBox())!;
+    const view = (await page.getByTestId('game-view').boundingBox())!;
+    expect(b.x + b.width).toBeLessThanOrEqual(view.x + view.width + 1);
+    expect(b.y + b.height).toBeLessThanOrEqual(vp.height + 1);
+    expect(await btn.evaluate((el) => { const r = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })).toBe(true);
+    await page.screenshot({ path: `${SHOTS}/pixel7-skip-button.png` });
+    // A short tap must not skip.
+    await pressHold(page, cdp, 'video-skip', 150);
+    await page.waitForTimeout(200);
+    await expect(video).toBeVisible();
+    // A hold skips, and the ring is filling meanwhile.
+    const box = (await btn.boundingBox())!;
+    await touch(cdp, 'touchStart', [{ x: box.x + box.width / 2, y: box.y + box.height / 2, id: 2 }]);
+    await expect(btn).toHaveAttribute('data-held', 'true');
+    await page.screenshot({ path: `${SHOTS}/pixel7-skip-held.png` });
+    await page.waitForTimeout(1300);
+    await touch(cdp, 'touchEnd', []);
     await expect(video).toHaveCount(0, { timeout: 10_000 });
   });
 
