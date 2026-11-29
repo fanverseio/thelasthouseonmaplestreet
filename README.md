@@ -1,8 +1,61 @@
 ﻿# The Last House on Maple Street
 
+*A first-person horror game about a mother, a locket and a seal under the house at the end of the street. Plays in your browser.*
+
+[![CI](https://github.com/fanverseio/thelasthouseonmaplestreet/actions/workflows/ci.yml/badge.svg)](https://github.com/fanverseio/thelasthouseonmaplestreet/actions/workflows/ci.yml)
+
+![The locket wakes](docs/screenshots/cin-angel-intro.jpg)
+
+**Play it: https://thelasthouseonmaplestreet.vercel.app**
+
+Made for **Kiroween 2026**, category **Costume Contest**. Classic Mode needs no login. AI-Enhanced Mode needs two passphrases. Judges get them through the private Devpost form. They are not in this repository.
+
+## Screenshots
+
+| | | |
+| --- | --- | --- |
+| ![Elena's home](docs/screenshots/home.jpg) Elena's home | ![Maple Street at night](docs/screenshots/street.jpg) Maple Street at night | ![Mr Briggs by the lamp outside No. 31](docs/screenshots/briggs-garden.jpg) Mr Briggs outside No. 31 |
+| ![House 66 yard](docs/screenshots/house66-yard.jpg) House 66, from the yard | ![House 66 front door](docs/screenshots/house66-door.jpg) House 66, front door | ![Rosalind's painting in the outbuilding](docs/screenshots/outbuilding-painting.jpg) Rosalind's painting, outbuilding |
+| ![The Last House entrance hall](docs/screenshots/last-house-interior.jpg) The Last House, entrance hall | ![The seal in the ritual chamber](docs/screenshots/ritual-seal.jpg) The seal, ritual chamber | ![The Angel answering in AI-Enhanced Mode](docs/screenshots/ai-locket.jpg) The Angel in AI-Enhanced Mode |
+
+Cinematics (frames from the 16 video clips):
+
+| | | |
+| --- | --- | --- |
+| ![The locket wakes](docs/screenshots/cin-angel-intro.jpg) The locket wakes | ![Felix under the streetlight](docs/screenshots/cin-felix-streetlight.jpg) Felix under the streetlight | ![Gartner's confession](docs/screenshots/cin-gartner-confession.jpg) Gartner's confession |
+| ![The Watcher appears](docs/screenshots/cin-watcher-appear.jpg) The Watcher appears | ![Entering the Last House](docs/screenshots/cin-last-house-enter.jpg) Entering the Last House | ![Elena at the seal](docs/screenshots/cin-ending-keeper.jpg) The Bloodline Keeper ending |
+
+Mobile, landscape (Chrome phone emulation, 667x375):
+
+![Mobile landscape view with touch controls](docs/screenshots/mobile-landscape.png)
+
+The gameplay shots come from the dev build. Some art is still greybox (the ritual chamber, for example).
+
+## Features at a glance
+
+- **Classic Mode**: the full story, authored and deterministic, no AI and no network.
+- **AI-Enhanced Mode**: free-text chat with the Angel, which can propose small world changes. The game checks every one before it happens. The story and endings never change.
+- Six horror sequences, six puzzles, two mini-bosses and a final ritual.
+- 16 video cinematics, full voice acting and subtitles.
+- Exactly two endings, decided only by your last choice.
+- Mobile browser mode (Chrome on Android, landscape).
+
+## Tech stack
+
+| Part | What |
+| --- | --- |
+| Client | React, Vite, TypeScript (strict), Three.js with React Three Fiber, Zustand, plain WebAudio |
+| Game logic | Plain TypeScript in `apps/client/src/game/`, no React or Three imports, run headless in tests |
+| Server | TypeScript handlers shared by Vercel Functions (hosted) and a Node server (local) |
+| AI | Generic OpenAI-format and Anthropic-format adapters, plus a `mock` provider |
+| Hosted limits | Upstash Redis for quotas and a spend ceiling |
+| Checks | Vitest, Playwright, ESLint, GitHub Actions |
+
+Credits and third-party assets: [CREDITS.md](CREDITS.md).
+
+
 > **Project status (2026-11-28).** Classic Mode plays the whole story to both endings (headless tests cover every checkpoint) with 16 video cinematics; art is partly greybox. **AI-Enhanced Mode works**: free-text Angel chat (`/api/angel/chat`), a two-passphrase login (`/api/access/redeem`), a top-left credit bar, three validated world actions (flicker lights, reveal a clue, restore magic), and a fall back to authored Classic lines on any AI failure. A **mobile mode** (Chrome on Android, landscape) exists. Not built yet: side quests, glitches, live TTS and the in-game provider form. Features marked **Planned, not yet available** do not exist yet. Coding agents: read [For AI Coding Agents](#for-ai-coding-agents) before running anything.
 >
-> **Live demo:** https://thelasthouseonmaplestreet.vercel.app (Classic Mode needs no login; AI mode needs the two passphrases from the private Devpost form).
 
 A first-person 3D psychological horror game for desktop browsers, built for the **Kiroween 2026** hackathon (category: Costume Contest).
 
@@ -285,7 +338,11 @@ Works now:
 - [ ] Quitting to the menu shows Continue; Continue resumes at the last checkpoint.
 - [ ] AI mode with `LLM_PROTOCOL=mock` answers in the locket.
 
-## How Kiro is used
+## Built with Kiro
+
+- **Specs**: `.kiro/specs/the-last-house/` holds the PRD, architecture, requirements, design and tasks that the game was built from.
+- **Steering**: `.kiro/steering/` holds the always-on rules (product, tech, structure, story canon).
+- **Memory**: `.kiro/memory/` is a plain-markdown log of decisions and gotchas that carries context between sessions.
 
 - **Steering** (`.kiro/steering/`): product rules, tech conventions, structure and story canon (always loaded), and a story-flow summary (loaded for content files).
 - **Specs** (`.kiro/specs/the-last-house/`): `requirements.md`, `design.md` and `tasks.md` (Kiro-native, with traceability), plus the PRD, architecture and detailed docs (beat sheet, level manifest, contracts, puzzles, tuning, cinematics, Angel, hosting, assets, scripts).
