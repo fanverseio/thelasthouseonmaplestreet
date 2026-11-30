@@ -13,6 +13,14 @@ import type { Collider } from '../game/collision.ts';
 import { exteriorColliders } from '../content/world/exterior-layout.ts';
 import { interiorColliders } from '../content/world/interior-layout.ts';
 import { createSkipHold, isHoldSkippable } from '../game/skip-hold.ts';
+import { createRemarkDirector, type RemarkTickInput } from '../game/angel-remarks.ts';
+import { angelMood } from '../game/angel-mood.ts';
+import { activeTPuzzle } from '../game/t-hints.ts';
+import { knowledgeLevel } from '../game/progression.ts';
+import { MAX_HP } from '../game/health.ts';
+import { getLine } from '../content/dialogue/index.ts';
+import { sceneOfEntity } from '../content/world/scene-of.ts';
+import { ANGEL_REMARKS } from '../content/angel-remarks/index.ts';
 import { SpellSystem, type SpellContext } from '../game/spells.ts';
 import { CombatFeedback, FEEDBACK_TUNING } from '../game/combat-feedback.ts';
 import { CombatFx } from '../scene/combat-fx.tsx';
@@ -123,6 +131,8 @@ export function GameView() {
   // Set while T asks for a locket line: that line cuts the one playing instead of waiting (author: T skips).
   const locketSkip = useRef(false);
   const lastTPress = useRef(-Infinity);
+  // Set after the remark director exists; the world runtime's tick calls it (fixed 60 Hz, Angel Director slot).
+  const remarkStep = useRef<((dt: number, pose: { x: number; z: number }) => void) | null>(null);
   // One world runtime per game view: New Game mounts a fresh view, so timers and fired triggers start clean.
   const { world: runtime, encounters, choices, ritual, ending } = useMemo(
     () =>
@@ -133,7 +143,10 @@ export function GameView() {
         spells,
         deathFadeS: FEEDBACK_TUNING.deathFadeS, // 1.5 s fade to black, then the respawn
         onRespawn: () => feedback.noteRespawn(),
-        onTick: (dt) => feedback.step(dt),
+        onTick: (dt, pose) => {
+          feedback.step(dt);
+          remarkStep.current?.(dt, pose); // Angel Director slot: unprompted remarks (game/angel-remarks.ts)
+        },
         loadScene: loadSceneHook,
         onClipStart: () => voice.stop(), // a cinematic clip carries its own voice
         clipMissing: (clipId) => clipProbe.missing(clipId), // lines a clip carries play only without its file
@@ -148,6 +161,66 @@ export function GameView() {
     [enemies, spells, feedback, voice, clipProbe],
   );
   useEffect(() => () => voice.stop(), [voice]); // leaving the game stops any line still playing
+  // Talkative Angel: authored unprompted remarks (Classic and AI mode alike). Saved with the runtime state.
+  const remarks = useMemo(
+    () =>
+      createRemarkDirector(ANGEL_REMARKS, {
+        speak: (lineId) => {
+          if (!getLine(lineId)) return false;
+          runtime.say(lineId);
+          return runtime.subtitle?.lineId === lineId; // false when a clip or the line table refused it
+        },
+        cut: (lineId) => {
+          voice.stop();
+          runtime.dismissSubtitle(lineId);
+        },
+        voiceBusy: () => voice.busy || runtime.subtitle !== null,
+        placeOf: (id) => (sceneOfEntity(id) === gameStore.getState().game.scene ? PLACEMENTS[id] : undefined),
+      }),
+    [runtime, voice],
+  );
+  useEffect(() => {
+    remarkStep.current = (dt, pose) => {
+      const s = gameStore.getState();
+      const input: RemarkTickInput = {
+        dt,
+        simTime: runtime.simTime,
+        phase: s.game.phase,
+        flags: s.progress.flags,
+        knowledge: knowledgeLevel(s.progress.flags),
+        sequenceActive: runtime.sequences.active !== null || runtime.video !== null,
+        hostileActive: encounters.hostileActive(),
+        quiet: settingsStore.getState().quietAngel,
+        pose,
+        zone: zoneAt(pose.x, pose.z, s.game.scene, s.progress.flags),
+        puzzle: activeTPuzzle(s.progress.flags)?.id ?? null,
+        carriedCount: s.progress.carried.length,
+        hp: s.player.hp,
+        maxHp: MAX_HP,
+      };
+      remarks.tick(input);
+    };
+    return () => {
+      remarkStep.current = null;
+    };
+  }, [remarks, runtime, encounters]);
+  useEffect(
+    () =>
+      enemies.on((e) => {
+        if (e.type === 'resolved') remarks.notify(e.outcome === 'purify' ? 'enemy_purified' : 'enemy_destroyed');
+      }),
+    [enemies, remarks],
+  );
+  useEffect(() => spells.on((e) => e.type === 'cast' && remarks.notify('first_spell_cast')), [spells, remarks]);
+  const pageId = runtime.page?.id;
+  useEffect(() => {
+    if (pageId) remarks.notify('journal_read');
+  }, [pageId, remarks]);
+  // M: cut the remark playing now, otherwise toggle quiet mode (the setting is saved in settings, never in the save).
+  const quietPress = useCallback(() => {
+    if (remarks.cutCurrent()) return;
+    settingsStore.getState().updateSettings({ quietAngel: !settingsStore.getState().quietAngel });
+  }, [remarks]);
   // Sound: ambience by zone, footsteps, flag cues (the director), and the event streams below.
   const director = useRef<SoundDirector | null>(null);
   const playAll = useCallback((requests: Parameters<SoundDirector['playAll']>[0]) => director.current?.playAll(requests), []);
@@ -221,7 +294,18 @@ export function GameView() {
   useEffect(() => {
     if (shouldSpawnTraining(import.meta.env.DEV, window.location.search)) spawnTrainingEnemy(enemies, trainingSpawnFor(window.location.search));
   }, [enemies]);
-  useEffect(() => attachRuntime(runtime), [runtime]); // autosave reads / Continue restores the runtime state
+  // Autosave reads / Continue restores the runtime state, plus the talkative Angel's saved state (optional `remarks`).
+  useEffect(
+    () =>
+      attachRuntime({
+        getState: () => ({ ...runtime.getState(), remarks: remarks.getState() }),
+        restore: (s) => {
+          runtime.restore(s);
+          remarks.restore(s.remarks);
+        },
+      }),
+    [runtime, remarks],
+  );
   // AI-Enhanced Mode: the Angel director (chat, fallback, validated world actions). Unused in Classic.
   const registry = useMemo(() => createWorldRegistry(), []);
   const angel = useMemo(() => {
@@ -244,8 +328,9 @@ export function GameView() {
         return buildSnapshot({ state: gameStore.getState(), zone, registry, nearby, inEncounter: encounters.hostileActive() });
       },
       classicLine: () => runtime.locketLine()?.line.text ?? null,
+      mood: () => angelMood(remarks.seed, runtime.simTime), // same mood as the unprompted remarks
     });
-  }, [registry, runtime, encounters]);
+  }, [registry, runtime, encounters, remarks]);
   const activeMode = useGame((s) => s.game.activeMode);
   const [aiLocketOpen, setAiLocketOpen] = useState(false);
   const refreshAiStatus = useCallback(async () => {
@@ -429,7 +514,7 @@ export function GameView() {
         <CombatFx feedback={feedback} />
         <RitualFx ritual={ritual} />
         <PointGlow runtime={runtime} />
-        <PlayerRig input={input} runtime={runtime} onOpenLocket={openLocket} skipHold={skipHold} spells={spells} spellContext={spellContext} />
+        <PlayerRig input={input} runtime={runtime} onOpenLocket={openLocket} onQuietPress={quietPress} skipHold={skipHold} spells={spells} spellContext={spellContext} />
         <SpellFx spells={spells} input={input} />
         <Hands spells={spells} input={input} />
         {notes && NotePins && (

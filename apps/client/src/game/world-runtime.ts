@@ -64,6 +64,8 @@ export interface RuntimeState {
   hints: Record<string, HintState>;
   played: PlayedLines;
   subtitle: (SpokenLine & { until: number }) | null;
+  /** Talkative Angel state (game/angel-remarks.ts). Added by the game view when saving; absent in older saves. */
+  remarks?: unknown;
 }
 
 export interface RuntimeContent {
@@ -133,6 +135,8 @@ export interface WorldRuntime {
   /** HUD prompt such as "E  Open the front door", or null. */
   readonly prompt: string | null;
   readonly subtitle: SpokenLine | null;
+  /** Remove the subtitle now when it shows this line (the Quiet Angel key cuts a remark). */
+  dismissSubtitle(lineId: string): void;
   /** Active sequence video clip (placeholder overlay), or null. */
   readonly video: { clipId: string; fallbackSeconds: number } | null;
   /** The scene an enterScene action is waiting to load (the view shows a loading screen), or null. */
@@ -825,6 +829,11 @@ export function createWorldRuntime(options: WorldRuntimeOptions): WorldRuntime {
     },
     get subtitle() {
       return subtitle ? { lineId: subtitle.lineId, speaker: subtitle.speaker, text: subtitle.text } : null;
+    },
+    dismissSubtitle(lineId) {
+      if (subtitle?.lineId !== lineId) return;
+      subtitle = null;
+      changed();
     },
     get video() {
       return video;

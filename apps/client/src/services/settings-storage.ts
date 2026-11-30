@@ -45,6 +45,7 @@ const SettingsSchema = z.object({
   mobileMode: z.enum(MOBILE_PREFS).catch(d.mobileMode),
   touchSensitivity: z.number().min(0.2).max(3).catch(d.touchSensitivity),
   mobileDefaultsApplied: flag(d.mobileDefaultsApplied),
+  quietAngel: flag(d.quietAngel),
 });
 
 function browserStorage(): KeyValueBackend | null {
@@ -69,8 +70,8 @@ export function parseSettings(raw: string | null): SettingsData {
 
 /** The data fields only (no store actions), ready to write. */
 export function pickSettings(state: SettingsData): SettingsData {
-  const { volume, mouseSensitivity, invertY, fieldOfView, graphicsPreset, reduceFlashing, headBob, interactGlow, testBrightness, showPosition, subtitleSize, warningAcknowledged, mobileMode, touchSensitivity, mobileDefaultsApplied } = state;
-  return { volume: { ...volume }, mouseSensitivity, invertY, fieldOfView, graphicsPreset, reduceFlashing, headBob, interactGlow, testBrightness, showPosition, subtitleSize, warningAcknowledged, mobileMode, touchSensitivity, mobileDefaultsApplied };
+  const { volume, mouseSensitivity, invertY, fieldOfView, graphicsPreset, reduceFlashing, headBob, interactGlow, testBrightness, showPosition, subtitleSize, warningAcknowledged, mobileMode, touchSensitivity, mobileDefaultsApplied, quietAngel } = state;
+  return { volume: { ...volume }, mouseSensitivity, invertY, fieldOfView, graphicsPreset, reduceFlashing, headBob, interactGlow, testBrightness, showPosition, subtitleSize, warningAcknowledged, mobileMode, touchSensitivity, mobileDefaultsApplied, quietAngel };
 }
 
 /** Reads and writes the settings file. Implementations never throw. */

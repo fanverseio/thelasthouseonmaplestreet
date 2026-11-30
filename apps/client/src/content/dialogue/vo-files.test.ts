@@ -3,6 +3,7 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { VO_BASE_PATH, voiceUrl } from '../../services/voice.ts';
+import { ANGEL_REMARK_LINES } from '../angel-remarks/index.ts';
 import { ALL_LINES } from './index.ts';
 
 const VO_DIR = fileURLToPath(new URL('../../../public/assets/audio/vo/', import.meta.url));
@@ -23,7 +24,7 @@ describe('voice-over files', () => {
   });
 
   it('has no orphan files', () => {
-    const ids = new Set(ALL_LINES.map((l) => `${l.id}.mp3`));
+    const ids = new Set([...ALL_LINES, ...ANGEL_REMARK_LINES].map((l) => `${l.id}.mp3`)); // remark audio may exist before it is required
     const orphans = readdirSync(VO_DIR).filter((f) => !ids.has(f));
     expect(orphans).toEqual([]);
   });

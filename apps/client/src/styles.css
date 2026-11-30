@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: dark;
   --bg: #07080c;
   --fg: #e8e2d6;
@@ -193,6 +193,7 @@ body,
 /* Angel panel: bottom-left, directly above the HUD bars (two rows, about 2.4rem). */
 .angel-panel { position: absolute; left: 1.25rem; bottom: 4rem; max-width: 22rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; pointer-events: none; }
 .angel-cluster { display: block; }
+.angel-key-hint .quiet-state { display: inline-flex; vertical-align: middle; margin-left: 0.4em; opacity: 0.85; }
 .angel-key-hint { font-family: Georgia, 'Times New Roman', serif; font-size: 0.8rem; letter-spacing: 0.04em; color: rgba(242, 238, 230, 0.6); text-shadow: 0 1px 3px #000; }
 .angel-text { font-family: Georgia, 'Times New Roman', serif; color: #f2eee6; text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.85); line-height: 1.35; transition: opacity 0.4s ease-out; }
 .angel-name { font-size: 0.8em; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -269,11 +270,13 @@ html[data-mobile='true'] .ai-locket button, html[data-mobile='true'] .ai-login b
 .touch-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(232, 226, 214, 0.4); }
 .touch-btn { pointer-events: auto; touch-action: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(232, 226, 214, 0.45); background: rgba(7, 8, 12, 0.35); color: rgba(242, 238, 230, 0.85); font: inherit; font-size: 1rem; padding: 0; }
 .touch-btn:active, .touch-btn.on, .touch-btn.selected { background: rgba(201, 162, 74, 0.35); border-color: var(--accent); }
-.touch-buttons { position: absolute; right: max(0.75rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 56px); grid-template-areas: 'spells spells spells' 'locket sprint .' 'interact . cast'; gap: 10px; align-items: end; pointer-events: none; }
+.touch-buttons { position: absolute; right: max(0.75rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 56px); grid-template-areas: 'spells spells spells' 'locket sprint quiet' 'interact . cast'; gap: 10px; align-items: end; pointer-events: none; }
 .touch-spells { grid-area: spells; display: flex; gap: 10px; justify-content: flex-end; pointer-events: none; }
 .touch-spell { width: 46px; height: 46px; font-size: 1.2rem; }
 .touch-locket { grid-area: locket; width: 47.6px; height: 47.6px; position: relative; left: -28px; }
 .touch-sprint { grid-area: sprint; font-size: 0.85rem; width: 47.6px; height: 47.6px; position: relative; left: -28px; }
+.touch-quiet { grid-area: quiet; width: 47.6px; height: 47.6px; position: relative; left: -28px; }
+.touch-quiet svg { display: block; }
 .touch-interact { grid-area: interact; width: 54.4px; height: 54.4px; font-size: 1.3rem; position: relative; left: -28px; }
 .touch-cast { grid-area: cast; width: 76px; height: 76px; font-size: 0.95rem; }
 .touch-pause { position: absolute; top: max(0.5rem, env(safe-area-inset-top)); right: max(0.75rem, env(safe-area-inset-right)); width: 44px; height: 44px; font-size: 0.8rem; }

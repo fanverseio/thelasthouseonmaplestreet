@@ -182,6 +182,10 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
         Reduce flashing
       </label>
       <label className="row">
+        <input type="checkbox" checked={s.quietAngel} onChange={(e) => update({ quietAngel: e.target.checked })} />
+        Quiet Angel (no unprompted remarks; M)
+      </label>
+      <label className="row">
         <input type="checkbox" checked={s.headBob} onChange={(e) => update({ headBob: e.target.checked })} />
         Head bob
       </label>

@@ -1,3 +1,4 @@
+import { ANGEL_REMARK_LINES } from '../angel-remarks/index.ts';
 import { BEAT1_LINES } from './beat1.ts';
 import { CLIP_LINES } from './clips.ts';
 import { BEAT2_LINES } from './beat2.ts';
@@ -16,10 +17,10 @@ export { CLASSIC_LINES } from './classic.ts';
 export type { DialogueLine, Speaker, VoiceLineId } from './types.ts';
 export { VOICE_LINE_ID_PATTERN } from './types.ts';
 
-/** Every line, in script order. */
+/** Every voiced line, in script order. The talkative Angel's remark lines (text only until audio exists) resolve through getLine() but are not listed here. */
 export const ALL_LINES: readonly DialogueLine[] = [...BEAT1_LINES, ...BEAT2_LINES, ...BEAT3_LINES, ...BEAT4_LINES, ...BEAT5_LINES, ...BEAT6_LINES, ...BEAT7_LINES, ...BEAT9_LINES, ...BEAT10_LINES, ...BEAT11_LINES, ...BEAT12_LINES, ...CLIP_LINES, ...PUZZLE_LINES, ...LOCKET_SCRIPT_LINES, ...LOCKET_PLACEHOLDER_LINES];
 
-const BY_ID = new Map<VoiceLineId, DialogueLine>(ALL_LINES.map((l) => [l.id, l]));
+const BY_ID = new Map<VoiceLineId, DialogueLine>([...ALL_LINES, ...ANGEL_REMARK_LINES].map((l) => [l.id, l]));
 
 export function getLine(id: VoiceLineId): DialogueLine | undefined {
   return BY_ID.get(id);

@@ -15,7 +15,7 @@ Engineering side of the Angel. Creative content: `angel-persona.md`, `side-quest
 
 1. **System**: role, output schema, hard rules.
 2. **Canon rules**: from `canon.md`, but with plot facts limited to the knowledge level.
-3. **Persona**: the text for the current morality band (`angel-persona.md`).
+3. **Persona**: the text for the current morality band (`angel-persona.md`). Directly after it, the optional **mood** paragraph (`mood: 'playful' | 'mischievous'` in the request, `MOOD` in `prompt.ts`, texts in `angel-character.md` section 5). The client sends the mood name only, picked by `angelMood(runSeed, simSeconds)`. Absent mood = no paragraph; an unknown value fails request validation.
 4. **Knowledge**: the facts for levels <= the current level.
 5. **State**: the snapshot JSON, the summary and recent turns.
 6. **Actions**: allowed action types, valid targets and short notes.

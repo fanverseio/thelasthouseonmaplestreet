@@ -3,6 +3,7 @@ import { CLUSTER_BUFFER_PX, CLUSTER_CSS_PX, createMotes, rgbCss, type Rgb } from
 import { useAngelAwake, useAngelRgb } from '../store/angel-colour.ts';
 import { useSettings } from '../store/index.ts';
 import type { SubtitleLine } from './subtitles.tsx';
+import { QuietIcon } from './quiet-icon.tsx';
 
 const SPRITE_PX = 64;
 
@@ -98,6 +99,7 @@ export function AngelPanel({ line }: { line: SubtitleLine | null }) {
   const awake = useAngelAwake();
   const rgb = useAngelRgb();
   const calm = useSettings((s) => s.reduceFlashing);
+  const quiet = useSettings((s) => s.quietAngel);
   const size = useSettings((s) => s.subtitleSize);
   const [shown, setShown] = useState<SubtitleLine | null>(line);
   useEffect(() => {
@@ -120,6 +122,14 @@ export function AngelPanel({ line }: { line: SubtitleLine | null }) {
         <div className="angel-line">{shown?.text ?? ''}</div>
       </div>
       <div className="angel-key-hint">T - Call the Angel</div>
+      <div className="angel-key-hint" data-testid="quiet-hint">
+        M - Quiet Angel
+        {quiet ? (
+          <span className="quiet-state" data-testid="quiet-badge" title="Quiet Angel is on" role="img" aria-label="Quiet Angel is on">
+            <QuietIcon quiet size={16} />
+          </span>
+        ) : null}
+      </div>
     </div>
   );
 }

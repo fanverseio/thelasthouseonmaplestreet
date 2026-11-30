@@ -40,6 +40,7 @@ describe('settings storage (Q23)', () => {
       showPosition: false,
       subtitleSize: 'large' as const,
       warningAcknowledged: true,
+      quietAngel: true,
     };
     expect(new SettingsStorage(backend).save(changed)).toBe(true);
     expect(new SettingsStorage(backend).load()).toEqual(changed);

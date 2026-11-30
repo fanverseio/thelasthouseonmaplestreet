@@ -37,6 +37,8 @@ export interface SettingsData {
   touchSensitivity: number;
   /** Set once mobile mode first ran and picked the Low preset, so a later choice of the player sticks. */
   mobileDefaultsApplied: boolean;
+  /** Quiet Angel: no unprompted remarks. T chat, story lines and cinematics are unaffected. */
+  quietAngel: boolean;
 }
 
 export const FOV_MIN = 70;
@@ -60,6 +62,7 @@ export function defaultSettings(): SettingsData {
     mobileMode: 'auto',
     touchSensitivity: 1,
     mobileDefaultsApplied: false,
+    quietAngel: false,
   };
 }
 

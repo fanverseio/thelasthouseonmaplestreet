@@ -80,7 +80,7 @@ It is Halloween night. Elena Hart's eight-year-old son Felix has vanished, and M
 | ---------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
 | Needs an AI key or login           | No                                             | Yes (your own key locally; two passphrases on the hosted demo)                 |
 | Story, sequences, puzzles, endings | Fully authored                                 | Identical                                                                      |
-| The Angel                          | Speaks authored lines when you open the locket | Free-text conversation with memory and a personality that follows your choices |
+| The Angel                          | Speaks authored lines when you open the locket, and makes a few short unprompted remarks (**M** silences them) | Free-text conversation with memory and a personality that follows your choices |
 | Extras                             | None                                           | Validated world actions, up to two optional side quests, rare "glitches"       |
 
 If AI fails mid-game (bad key, quota, network), the game falls back to Classic behaviour without losing progress.
@@ -212,6 +212,7 @@ The server tries tool calling first, then JSON mode (openai only), then plain JS
 | Shift             | Sprint                                                                 |
 | E                 | Interact (hold to skip a cinematic)                                    |
 | T                 | Open or close the Whispering Locket                                    |
+| M                 | Quiet Angel: cut the remark playing now, otherwise switch unprompted remarks off / on |
 | Left mouse button | Cast the selected spell (hold to charge Arcane Bolt or channel Purify) |
 | 1 / 2 / 3         | Arcane Bolt / Purify / Ward                                            |
 | Esc               | Pause or close an overlay                                              |
@@ -228,6 +229,7 @@ Supported: Chrome on Android phones and tablets, **landscape only**. The game sw
 | Right thumb (right side)  | Drag to look                                             |
 | **E**                     | Interact; hold to skip a cinematic                       |
 | **T**                     | The Whispering Locket                                    |
+| **Quiet Angel** (locket with a slash, above **Cast**) | Cut the remark playing now, otherwise switch unprompted remarks off / on |
 | **Run**                   | Sprint on / off                                          |
 | Spell icons               | Pick Arcane Bolt, Purify or Ward (once learned)          |
 | **Cast**                  | Tap to cast; hold to charge Arcane Bolt or channel Purify |

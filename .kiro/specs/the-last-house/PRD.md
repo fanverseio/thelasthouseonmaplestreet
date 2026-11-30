@@ -95,6 +95,7 @@ Timings are design targets. Progress always comes from interactions and objectiv
 | Shift     | Sprint (no stamina)                                               |
 | E         | Interact (hold E to skip a cinematic)                             |
 | T         | Open or close the locket (after the locket is found)              |
+| M         | Quiet Angel: cut the current unprompted remark, else toggle quiet mode |
 | LMB       | Cast selected spell; hold to charge Arcane Bolt or channel Purify |
 | 1 / 2 / 3 | Arcane Bolt / Purify / Ward                                       |
 | Esc       | Pause, or close an overlay                                        |
