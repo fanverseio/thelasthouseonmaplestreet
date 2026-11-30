@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFileSync(path.join(root, file), 'utf8');
 
 const SOURCE_DIRS = ['apps', 'packages', 'scripts', 'api', 'tools'];
-const SKIP = new Set(['node_modules', 'dist', 'coverage', 'public', 'e2e']);
+const SKIP = new Set(['node_modules', 'dist', 'coverage', 'public', 'e2e', 'pipeline']); // tools/pipeline: archived asset scripts, not run by the game
 const SOURCE_EXT = /\.(?:ts|tsx|mjs|js)$/;
 
 function* walk(dir) {
