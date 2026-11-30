@@ -95,7 +95,15 @@ export const isControlCue = (id: string): boolean => (CONTROL_CUE_IDS as readonl
 
 export const AUDIO_BASE_PATH = '/assets/audio';
 
+/** Background music (author 2026-11-30, ElevenLabs Music, generated in asset_creation/audio). Served from /assets/audio/mus. */
+export const MUSIC_EXPLORE_IDS = ['mus_explore_01', 'mus_explore_02', 'mus_explore_03'] as const;
+export const MUSIC_FIGHT_IDS = ['mus_fight_01', 'mus_fight_02'] as const;
+/** A low suspense drone bed under the walking music. */
+export const MUSIC_DRONE_ID = 'mus_drone_suspense';
+export const MUSIC_CUE_IDS: readonly string[] = [...MUSIC_EXPLORE_IDS, ...MUSIC_FIGHT_IDS, MUSIC_DRONE_ID];
+
 /** Where the file for a cue is served from. */
 export function cueUrl(id: string): string {
-  return `${AUDIO_BASE_PATH}/${id.startsWith('amb_') ? 'amb' : 'sfx'}/${id}.mp3`;
+  const folder = id.startsWith('amb_') ? 'amb' : id.startsWith('mus_') ? 'mus' : 'sfx';
+  return `${AUDIO_BASE_PATH}/${folder}/${id}.mp3`;
 }

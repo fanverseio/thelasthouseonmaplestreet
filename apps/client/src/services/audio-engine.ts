@@ -6,11 +6,11 @@
  *
  * Graph:  sfx ------------------------\
  *         voice ----------------------+--> master --> speakers
- *         music (reserved, silent) ---+
+ *         music layers --> musicIn --> music -/
  *         ambience layers --> ambienceDuck --> ambience --/
  *
  * Settings sliders drive the buses: master -> master, sfx -> sfx, ambience -> ambience, voice -> voice.
- * The music bus exists for later and is held at 0.
+ * Voice and sequence ducks lower ambienceIn and musicIn together, so speech always sits on top.
  */
 import { settingsStore } from '../store/index.ts';
 import { cueUrl } from './cue-ids.ts';
@@ -56,14 +56,13 @@ export interface VolumeSettings {
   voice: number;
 }
 
-/** Fixed mix trims per bus: the ambience sits under the effects and the voice. Music is reserved and silent. */
-export const BUS_TRIM: Readonly<Record<BusName, number>> = { master: 1, sfx: 1, ambience: 0.6, voice: 1, music: 0 };
+/** Fixed mix trims per bus: the ambience sits under the effects and the voice; music is a low background bed (author 2026-11-30). */
+export const BUS_TRIM: Readonly<Record<BusName, number>> = { master: 1, sfx: 1, ambience: 0.6, voice: 1, music: 0.3 };
 
 const clamp01 = (n: number): number => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
 
-/** Gain of one bus node: its slider (0..1, bad numbers are 0) times its trim. The music bus is always 0. */
+/** Gain of one bus node: its slider (0..1, bad numbers are 0) times its trim. */
 export function busLevel(bus: BusName, volume: VolumeSettings): number {
-  if (bus === 'music') return 0;
   return clamp01(volume[bus]) * BUS_TRIM[bus];
 }
 
@@ -95,6 +94,8 @@ export interface AudioBuses {
   ambienceIn: GainNode;
   ambience: GainNode;
   voice: GainNode;
+  /** Music layers connect here; like ambienceIn it is a duck stage, so voice lines sit over the music. */
+  musicIn: GainNode;
   music: GainNode;
 }
 
@@ -121,11 +122,12 @@ function ramp(param: AudioParam, value: number, ctx: BaseAudioContext, timeConst
 export function createMixer(ctx: AudioContext, source: VolumeSource): Mixer | null {
   try {
     const node = () => ctx.createGain();
-    const buses: AudioBuses = { master: node(), sfx: node(), ambienceIn: node(), ambience: node(), voice: node(), music: node() };
+    const buses: AudioBuses = { master: node(), sfx: node(), ambienceIn: node(), ambience: node(), voice: node(), musicIn: node(), music: node() };
     buses.master.connect(ctx.destination);
     buses.sfx.connect(buses.master);
     buses.voice.connect(buses.master);
     buses.music.connect(buses.master);
+    buses.musicIn.connect(buses.music);
     buses.ambienceIn.connect(buses.ambience);
     buses.ambience.connect(buses.master);
     const requests = new Map<string, number>();
@@ -143,7 +145,7 @@ export function createMixer(ctx: AudioContext, source: VolumeSource): Mixer | nu
     buses.sfx.gain.value = busLevel('sfx', v0);
     buses.ambience.gain.value = busLevel('ambience', v0);
     buses.voice.gain.value = busLevel('voice', v0);
-    buses.music.gain.value = 0;
+    buses.music.gain.value = busLevel('music', v0);
     const off = source.subscribe(apply);
     return {
       buses,
@@ -152,6 +154,7 @@ export function createMixer(ctx: AudioContext, source: VolumeSource): Mixer | nu
         else requests.set(who, level);
         const target = duckTarget(requests);
         ramp(buses.ambienceIn.gain, target, ctx, target < buses.ambienceIn.gain.value ? DUCK_ATTACK_TC : DUCK_RELEASE_TC);
+        ramp(buses.musicIn.gain, target, ctx, target < buses.musicIn.gain.value ? DUCK_ATTACK_TC : DUCK_RELEASE_TC);
       },
       apply,
       dispose: off,
@@ -312,6 +315,11 @@ export interface AudioEngine {
   currentAmbience(): string | null;
   /** Duck the ambience under `source` (null releases). */
   duck(source: string, level: number | null): void;
+  /**
+   * Start a loaded cue on the music bus (through the duck stage), fading in over `fadeInS`. Null when it is not
+   * loaded or there is no context. `onEnded` runs when a non-looping layer reaches its end.
+   */
+  playMusic(id: string, opts: { gain: number; loop: boolean; fadeInS: number; onEnded?: () => void }): PlayingCue | null;
 }
 
 export function createAudioEngine(deps: AudioEngineDeps = {}): AudioEngine {
@@ -392,6 +400,46 @@ export function createAudioEngine(deps: AudioEngineDeps = {}): AudioEngine {
         mixer()?.mixer.duck(source, level);
       } catch {
         // no context
+      }
+    },
+    playMusic(id, opts) {
+      try {
+        const buffer = cues.peek(id);
+        const m = mixer();
+        if (!buffer || !m) return null;
+        const ctx = m.ctx;
+        const layerGain = ctx.createGain();
+        layerGain.gain.value = 0;
+        layerGain.connect(m.mixer.buses.musicIn);
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.loop = opts.loop;
+        src.connect(layerGain);
+        let stopped = false;
+        src.onended = () => {
+          try {
+            layerGain.disconnect();
+          } catch {
+            // already disconnected
+          }
+          if (!stopped) opts.onEnded?.();
+        };
+        src.start();
+        layerGain.gain.setTargetAtTime(opts.gain, ctx.currentTime, Math.max(0.01, opts.fadeInS / 4));
+        return {
+          stop(fadeS = 0) {
+            stopped = true;
+            try {
+              layerGain.gain.cancelScheduledValues(ctx.currentTime);
+              layerGain.gain.setTargetAtTime(0, ctx.currentTime, Math.max(0.01, fadeS / 4));
+              src.stop(ctx.currentTime + Math.max(0.05, fadeS * 1.5));
+            } catch {
+              // already stopped
+            }
+          },
+        };
+      } catch {
+        return null;
       }
     },
   };

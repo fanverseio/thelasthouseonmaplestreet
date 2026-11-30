@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   AMBIENCE_FADE_S,
   BUS_NAMES,
+  BUS_TRIM,
   VOICE_DUCK_LEVEL,
   busLevel,
   createAudioEngine,
@@ -80,9 +81,10 @@ describe('bus volume maths', () => {
     expect(busLevel('ambience', vol())).toBeLessThan(1); // sits under the effects
   });
 
-  it('the music bus is reserved and always silent', () => {
-    expect(busLevel('music', vol({ music: 1 }))).toBe(0);
-    expect(mixGain('music', vol())).toBe(0);
+  it('the music bus is a low background bed that follows its slider', () => {
+    expect(busLevel('music', vol({ music: 1 }))).toBeCloseTo(BUS_TRIM.music);
+    expect(busLevel('music', vol({ music: 0 }))).toBe(0);
+    expect(mixGain('music', vol())).toBeLessThan(mixGain('voice', vol()) / 2);
   });
 
   it('the listener hears master times the bus', () => {
@@ -108,13 +110,13 @@ describe('mixer', () => {
     expect(b.master.gain.value).toBeCloseTo(0.8);
     expect(b.sfx.gain.value).toBeCloseTo(0.5);
     expect(b.voice.gain.value).toBeCloseTo(0.9);
-    expect(b.music.gain.value).toBe(0);
+    expect(b.music.gain.value).toBeCloseTo(BUS_TRIM.music);
     src.set(vol({ master: 0.2, sfx: 1, ambience: 0, voice: 0.1 }));
     expect(b.master.gain.value).toBeCloseTo(0.2);
     expect(b.sfx.gain.value).toBe(1);
     expect(b.ambience.gain.value).toBe(0);
     expect(b.voice.gain.value).toBeCloseTo(0.1);
-    expect(b.music.gain.value).toBe(0);
+    expect(b.music.gain.value).toBeCloseTo(BUS_TRIM.music);
   });
 
   it('routes every bus through master to the speakers', () => {
@@ -123,6 +125,7 @@ describe('mixer', () => {
     expect((b.master as unknown as { to: unknown }).to).toBe(raw.destination);
     for (const n of [b.sfx, b.voice, b.music, b.ambience]) expect((n as unknown as { to: unknown }).to).toBe(b.master);
     expect((b.ambienceIn as unknown as { to: unknown }).to).toBe(b.ambience);
+    expect((b.musicIn as unknown as { to: unknown }).to).toBe(b.music);
   });
 
   it('ducks the ambience and releases it', () => {
@@ -130,6 +133,7 @@ describe('mixer', () => {
     const mixer = createMixer(ctx, volumeSource(vol()).source)!;
     mixer.duck('voice', VOICE_DUCK_LEVEL);
     expect(mixer.buses.ambienceIn.gain.value).toBeCloseTo(VOICE_DUCK_LEVEL);
+    expect(mixer.buses.musicIn.gain.value).toBeCloseTo(VOICE_DUCK_LEVEL); // the Angel is heard over the music
     mixer.duck('sequence', 0.1);
     mixer.duck('voice', null);
     expect(mixer.buses.ambienceIn.gain.value).toBeCloseTo(0.1);

@@ -40,6 +40,7 @@ import { cuesForEnemyEvent, cuesForRitualEvent, cuesForSpellEvent, cueForAngelLi
 import { duckForEffect, sfx } from '../services/sfx.ts';
 import { duckAmbienceFor, startSoundDirector, type SoundDirector } from '../services/sound-director.ts';
 import { createVoicePlayer } from '../services/voice-player.ts';
+import { createMusicDirector, musicModeFor } from '../services/music-director.ts';
 import { probeClips } from '../services/clip-probe.ts';
 import { zoneAt } from '../game/world-runtime.ts';
 import { GATES } from '../content/world/gates.ts';
@@ -234,6 +235,27 @@ export function GameView() {
     };
   }, []);
   useEffect(() => enemies.on((e) => playAll(cuesForEnemyEvent(e))), [enemies, playAll]);
+  // Background music: suspense while walking, epic while a fight is on, silent for sequences and clips.
+  useEffect(() => {
+    const music = createMusicDirector();
+    const poll = () => {
+      const s = gameStore.getState();
+      music.update(
+        musicModeFor({
+          phase: s.game.phase,
+          sequence: runtime.sequences.policy.control !== 'full', // a cinematic or a camera-held moment
+          video: runtime.video !== null,
+          hostile: encounters.hostileActive(),
+        }),
+      );
+    };
+    poll();
+    const id = window.setInterval(poll, 250);
+    return () => {
+      window.clearInterval(id);
+      music.dispose();
+    };
+  }, [runtime, encounters]);
   useEffect(() => ritual.on((e) => playAll(cuesForRitualEvent(e))), [ritual, playAll]);
   useSyncExternalStore(runtime.subscribe, () => runtime.version);
   const speech = routeLine(runtime.subtitle); // Angel lines go to the Angel panel, everyone else to the subtitles

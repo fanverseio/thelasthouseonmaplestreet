@@ -91,7 +91,7 @@ The Angel's LLM can only _propose_ structured actions. The game engine checks ev
 
 ### Technology
 
-React, Vite, TypeScript, Three.js with React Three Fiber, Zustand, zod, Node.js, Vitest, Playwright. Hosted on Vercel (static client plus Vercel Functions) with Upstash Redis for AI quotas. LLM access through generic OpenAI-compatible and Anthropic-compatible adapters. Voice by ElevenLabs (pre-generated). Models made in Blender. Full list: [CREDITS.md](CREDITS.md).
+React, Vite, TypeScript, Three.js with React Three Fiber, Zustand, zod, Node.js, Vitest, Playwright. Hosted on Vercel (static client plus Vercel Functions) with Upstash Redis for AI quotas. LLM access through generic OpenAI-compatible and Anthropic-compatible adapters. Voice, sound and music by ElevenLabs (pre-generated). Models made in Blender. Full list: [CREDITS.md](CREDITS.md).
 
 ## Prerequisites
 
