@@ -71,6 +71,7 @@ export function PlayerRig({ input, runtime, onOpenLocket, onQuietPress, skipHold
       if (input.state.interactPressed) runtime.interact(pose());
       if (input.state.quietPressed) onQuietPress?.(); // M: Quiet Angel
       const opening = input.state.locketPressed && runtime.canOpenLocket();
+      input.consumeKeyEdges(); // handled: a frame with no fixed step must not fire them again
       if (opening) onOpenLocket(); // the phase changes now, so this frame runs no steps
       // Look deltas are applied by the first step of a frame only; edges clear after any step ran.
       let steps = 0;

@@ -39,6 +39,21 @@ describe('InputController', () => {
     expect(i.state.interactPressed).toBe(false);
   });
 
+  it('consumeKeyEdges clears the per-frame key edges so a frame with no fixed step cannot fire them twice', () => {
+    const i = new InputController();
+    for (const code of ['KeyE', 'KeyQ', 'KeyR', 'KeyT', 'KeyM', 'Digit2']) i.keyDown(code);
+    expect(i.state).toMatchObject({ interactPressed: true, locketPressed: true, quietPressed: true, spellPressed: 2 });
+    i.consumeKeyEdges();
+    expect(i.state).toMatchObject({
+      interactPressed: false,
+      cyclePressed: false,
+      faceFrontPressed: false,
+      locketPressed: false,
+      quietPressed: false,
+      spellPressed: null,
+    });
+  });
+
   it('distinguishes LMB tap from hold', () => {
     const i = new InputController();
     i.mouseDown(0);

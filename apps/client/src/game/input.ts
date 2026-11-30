@@ -178,6 +178,21 @@ export class InputController {
       : 0;
   }
 
+  /**
+   * Clear the key edges the view handles once per frame (E, Q, R, T, M, 1/2/3). Call right after handling
+   * them: a fast display can draw frames that run no fixed step, and `endFrame` only runs after a step, so
+   * without this one press would fire again on the next frame (one T press used to ask for three lines).
+   */
+  consumeKeyEdges(): void {
+    const s = this.state;
+    s.interactPressed = false;
+    s.cyclePressed = false;
+    s.faceFrontPressed = false;
+    s.locketPressed = false;
+    s.quietPressed = false;
+    s.spellPressed = null;
+  }
+
   /** Clear one-frame edges and accumulated look deltas. Call after the simulation consumed them. */
   endFrame(): void {
     const s = this.state;
