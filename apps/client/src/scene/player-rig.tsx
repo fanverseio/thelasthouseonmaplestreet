@@ -1,4 +1,4 @@
-﻿import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { PerspectiveCamera } from 'three';
 import { mobileVerticalFov } from '../game/mobile-mode.ts';
@@ -24,7 +24,7 @@ function startBody() {
   return createPlayerBody(at.x, at.z, at.yaw);
 }
 
-export function PlayerRig({ input, runtime, onOpenLocket, skipHold, spells, spellContext }: { input: InputController; runtime: WorldRuntime; onOpenLocket: () => void; skipHold?: SkipHold; spells?: SpellSystem; spellContext?: () => SpellContext }) {
+export function PlayerRig({ input, runtime, onOpenLocket, onQuietPress, skipHold, spells, spellContext }: { input: InputController; runtime: WorldRuntime; onOpenLocket: () => void; onQuietPress?: () => void; skipHold?: SkipHold; spells?: SpellSystem; spellContext?: () => SpellContext }) {
   // Start at the current checkpoint's spawn (New Game: the home start; dev shortcuts: later ones).
   const body = useRef(startBody());
   const stepper = useMemo(() => new FixedStepper(), []);
@@ -69,7 +69,9 @@ export function PlayerRig({ input, runtime, onOpenLocket, skipHold, spells, spel
       if (input.state.spellPressed) gameStore.getState().selectSpell(SPELL_FOR_KEY[input.state.spellPressed]);
       runtime.setHeld(input.state.interactDown); // hold-E interactions (the ritual anchors) read this
       if (input.state.interactPressed) runtime.interact(pose());
+      if (input.state.quietPressed) onQuietPress?.(); // M: Quiet Angel
       const opening = input.state.locketPressed && runtime.canOpenLocket();
+      input.consumeKeyEdges(); // handled: a frame with no fixed step must not fire them again
       if (opening) onOpenLocket(); // the phase changes now, so this frame runs no steps
       // Look deltas are applied by the first step of a frame only; edges clear after any step ran.
       let steps = 0;

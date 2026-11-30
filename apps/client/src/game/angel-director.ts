@@ -9,6 +9,7 @@ import {
   type AiStatus,
   type AngelChatRequest,
   type AngelChatResponse,
+  type AngelMoodName,
   type AngelWorldAction,
   type Credits,
   type ErrorCode,
@@ -56,6 +57,8 @@ export interface DirectorOptions {
   snapshot: () => AngelChatRequest['snapshot'];
   /** Next authored Classic locket line text, or null. */
   classicLine: () => string | null;
+  /** Current Angel mood (game/angel-mood.ts angelMood(runSeed, simSeconds)); sent as data, the server owns the prompt text. */
+  mood?: () => AngelMoodName;
   now?: () => number;
 }
 
@@ -135,6 +138,7 @@ export function createAngelDirector(options: DirectorOptions): AngelDirector {
       summary: buildSummary(s.progress.flags, angelActions),
       recent: s.angel.recent,
       actions: describeActions(ctx),
+      ...(options.mood ? { mood: options.mood() } : {}),
       ...(wasDegraded ? { systemNote: 'connection_restored' as const } : {}),
     };
     let result: ChatResult;

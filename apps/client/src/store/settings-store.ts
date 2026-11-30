@@ -37,14 +37,24 @@ export interface SettingsData {
   touchSensitivity: number;
   /** Set once mobile mode first ran and picked the Low preset, so a later choice of the player sticks. */
   mobileDefaultsApplied: boolean;
+  /** Quiet Angel: no unprompted remarks. T chat, story lines and cinematics are unaffected. */
+  quietAngel: boolean;
+  /**
+   * Set once the music slider took its 30% default (author 2026-11-30). Older settings files carry a music value
+   * from before music existed; the first load after this change resets it to the default once.
+   */
+  musicDefaultApplied: boolean;
 }
+
+/** The music slider starts at 30%; players can raise it. */
+export const MUSIC_DEFAULT = 0.3;
 
 export const FOV_MIN = 70;
 export const FOV_MAX = 100;
 
 export function defaultSettings(): SettingsData {
   return {
-    volume: { master: 0.8, music: 0.7, sfx: 0.8, ambience: 0.8, voice: 1 },
+    volume: { master: 0.8, music: MUSIC_DEFAULT, sfx: 0.8, ambience: 0.8, voice: 1 },
     mouseSensitivity: 1,
     invertY: false,
     fieldOfView: 80,
@@ -60,6 +70,8 @@ export function defaultSettings(): SettingsData {
     mobileMode: 'auto',
     touchSensitivity: 1,
     mobileDefaultsApplied: false,
+    quietAngel: false,
+    musicDefaultApplied: true,
   };
 }
 

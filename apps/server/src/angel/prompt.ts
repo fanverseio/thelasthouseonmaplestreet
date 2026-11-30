@@ -1,4 +1,4 @@
-import { type AngelChatRequest, type KnowledgeLevel, type MoralityBand } from '../shared.ts';
+import { type AngelChatRequest, type AngelMoodName, type KnowledgeLevel, type MoralityBand } from '../shared.ts';
 import type { LlmMessage } from '../llm/types.ts';
 
 /**
@@ -58,6 +58,14 @@ const PERSONA: Record<MoralityBand, string> = {
   dark: 'Persona (dark): cold, cynical, flattering about power, impatient with mercy. Pushes speed and self-interest, but never lies about canon. Pet name: "sweet thing" or "child".',
 };
 
+/** Mood flavour (angel-character.md section 5). The band sets the tone of care; the mood only flavours the voice. Each <= 600 characters. */
+export const MOOD: Record<AngelMoodName, string> = {
+  playful:
+    'Mood tonight (playful): teasing, curious and theatrical, with a warm streak you pretend not to have. You enjoy Elena\'s small choices and narrate them like a stage show. Light jokes, never at the expense of a frightened child or a victim. The mood flavours your voice only; the persona above still decides how much you care.',
+  mischievous:
+    'Mood tonight (mischievous): sly and riddling, a little manipulative in a way that stays gentle. You answer with a question or a half-hint, and you like to be thought cleverer than you are. Never cruel, never the villain, never a threat to Elena or Felix. The mood flavours your voice only; the persona above still decides how much you care.',
+};
+
 /** Facts by knowledge level (angel-persona.md section 3). Only levels <= the current one are sent. */
 export const KNOWLEDGE: readonly string[] = [
   'K0: You slept in the locket for years. Your last bearer was Rosalind Vane, Elena\'s grandmother, who "had a gift". Something old woke on Maple Street tonight and pulled you from sleep. You do not know what, or where Felix is.',
@@ -86,7 +94,7 @@ export interface BuiltPrompt {
 
 export function buildAngelPrompt(req: AngelChatRequest): BuiltPrompt {
   const s = req.snapshot;
-  const system = [SYSTEM_RULES, CANON, PERSONA[s.moralityBand], `What you know now:\n${knowledgeFor(s.knowledgeLevel as KnowledgeLevel)}`].join('\n\n');
+  const system = [SYSTEM_RULES, CANON, PERSONA[s.moralityBand], ...(req.mood ? [MOOD[req.mood]] : []), `What you know now:\n${knowledgeFor(s.knowledgeLevel as KnowledgeLevel)}`].join('\n\n');
 
   const messages: LlmMessage[] = [];
   for (const turn of req.recent) {

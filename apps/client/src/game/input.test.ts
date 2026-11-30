@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { InputController, stepPointerLock } from './input.ts';
+import { InputController, KEY_BINDINGS, stepPointerLock } from './input.ts';
 
 describe('InputController', () => {
   it('maps keys by code to axes and sprint', () => {
@@ -10,6 +10,17 @@ describe('InputController', () => {
     expect(i.state).toMatchObject({ moveZ: 1, moveX: 1, sprint: true });
     i.keyUp('KeyW');
     expect(i.state.moveZ).toBe(0);
+  });
+
+  it('M is the Quiet Angel key: a one-frame edge, bound to nothing else', () => {
+    expect(KEY_BINDINGS.quiet).toBe('KeyM');
+    expect(Object.values(KEY_BINDINGS).filter((c) => c === 'KeyM')).toHaveLength(1);
+    const i = new InputController();
+    i.keyDown('KeyM');
+    i.keyDown('KeyM', true);
+    expect(i.state.quietPressed).toBe(true);
+    i.endFrame();
+    expect(i.state.quietPressed).toBe(false);
   });
 
   it('opposite keys cancel', () => {
@@ -26,6 +37,21 @@ describe('InputController', () => {
     expect(i.state.interactPressed).toBe(true);
     i.endFrame();
     expect(i.state.interactPressed).toBe(false);
+  });
+
+  it('consumeKeyEdges clears the per-frame key edges so a frame with no fixed step cannot fire them twice', () => {
+    const i = new InputController();
+    for (const code of ['KeyE', 'KeyQ', 'KeyR', 'KeyT', 'KeyM', 'Digit2']) i.keyDown(code);
+    expect(i.state).toMatchObject({ interactPressed: true, locketPressed: true, quietPressed: true, spellPressed: 2 });
+    i.consumeKeyEdges();
+    expect(i.state).toMatchObject({
+      interactPressed: false,
+      cyclePressed: false,
+      faceFrontPressed: false,
+      locketPressed: false,
+      quietPressed: false,
+      spellPressed: null,
+    });
   });
 
   it('distinguishes LMB tap from hold', () => {

@@ -2,7 +2,7 @@ import { AngelChatResponseSchema, ApiErrorSchema, ConfigStatusResponseSchema } f
 import { describe, expect, it, vi } from 'vitest';
 import { decodeSession, encodeSession, matchAccount, loadAccounts, pairHashHex } from '../access/access.ts';
 import { canonViolation, capSpeech } from '../angel/canon-filter.ts';
-import { buildAngelPrompt, KNOWLEDGE } from '../angel/prompt.ts';
+import { buildAngelPrompt, KNOWLEDGE, MOOD } from '../angel/prompt.ts';
 import { admitChat, creditsFrom, loadLimits, recordSpend, SPEND_KEY } from '../limits/limits.ts';
 import { createMemoryStore, createUpstashStore, StoreError } from '../store/usage-store.ts';
 import { chatRequest, get, makeCtx, post, scriptedFetch } from '../test-fixtures.ts';
@@ -240,6 +240,18 @@ describe('prompt and canon filter', () => {
     expect(p.system).toContain(KNOWLEDGE[1]!);
     expect(p.system).not.toContain('first Living Key');
     expect(p.system).not.toContain('K2:');
+  });
+
+  it('adds the mood paragraph after the persona, only when a mood is sent', () => {
+    const none = buildAngelPrompt(chatRequest('hi'));
+    expect(none.system).not.toContain('Mood tonight');
+    for (const mood of ['playful', 'mischievous'] as const) {
+      const p = buildAngelPrompt({ ...chatRequest('hi'), mood });
+      expect(MOOD[mood].length).toBeLessThanOrEqual(600);
+      expect(p.system).toContain(MOOD[mood]);
+      expect(p.system.indexOf(MOOD[mood])).toBeGreaterThan(p.system.indexOf('Persona ('));
+      expect(p.system.indexOf(MOOD[mood])).toBeLessThan(p.system.indexOf('What you know now'));
+    }
   });
 
   it('flags canon breaks and lets canon phrasing through', () => {

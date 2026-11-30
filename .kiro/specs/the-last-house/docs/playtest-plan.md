@@ -1,4 +1,4 @@
-﻿# Playtest plan: The Last House on Maple Street (Classic mode, greybox)
+# Playtest plan: The Last House on Maple Street (Classic mode, greybox)
 
 Status: written 2026-11-07 for the author's single test session. Checked against the code on branch `feat/phase1-foundations`.
 
@@ -1817,3 +1817,29 @@ Author rule: in-game voice and subtitles never overlap a clip. Listen with sound
 | Step | Result | Note |
 |---|---|---|
 | 24.1-24.9 | | |
+
+## 25. Talkative Angel and the Quiet key (added 2026-11-30)
+
+The Angel now makes short unprompted remarks, in two moods (playful, mischievous; the mood flips every 3-5 minutes). The text is on screen; no audio yet, so each remark is subtitle-only in the Angel panel. Same in Classic and AI mode.
+
+Desktop:
+1. New Game, Classic. Play through the first beat and walk around. **Check**: now and then the Angel says one short line in its panel, never while Elena or someone else is speaking, never during a clip, and never during a fight. Play never pauses.
+2. Note the gap between two remarks. **Check**: about 75 s apart (60-90 s), and no more than 12 in a whole run.
+3. Stand still near the start for over a minute. **Check**: the Angel may comment on it once, not again until you move.
+4. **Check**: the HUD shows `T - Call the Angel` and `M - Quiet Angel` under the Angel panel.
+5. While a remark is on screen, press **M**. **Check**: the line and its voice stop at once; quiet mode did not change.
+6. Press **M** with no remark playing. **Check**: a small slashed locket appears next to the hint, and no more unprompted remarks come for several minutes. T still opens the locket and answers. Story lines and clips still play.
+7. Press **M** again. **Check**: the slashed locket goes; remarks resume.
+8. Open Settings (Esc, Settings). **Check**: "Quiet Angel" shows the same state as M; changing it there changes the HUD icon.
+9. Turn quiet on, reload the page, Continue. **Check**: quiet is still on (settings), and a remark you already heard is not repeated (the save keeps used remarks).
+10. Start a fight (a hound). **Check**: no remark during it. Win it. **Check**: a remark may come after, not during.
+11. AI mode: repeat steps 1, 5 and 6. **Check**: same behaviour, and the T chat text box still works.
+12. Is the rate right? Open question (author): too chatty, too quiet, or fine? Are the two moods easy to tell apart?
+
+Mobile (landscape):
+13. **Check**: a round locket button sits above **Cast**, beside T and Run, not overlapping any of them.
+14. Tap it while a remark shows. **Check**: the remark stops. Tap it with none playing. **Check**: the locket shows a slash and remarks stop. Tap again. **Check**: the slash goes.
+
+| Step | Result | Note |
+|---|---|---|
+| 25.1-25.14 | | |

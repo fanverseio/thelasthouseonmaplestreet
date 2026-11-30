@@ -64,6 +64,7 @@ The phases `paused`, `locket` and `overlay` halt the simulation (sim time stops)
 | `morality` | Value, clamping, bands, history |
 | `dialogue` | Authored line selection by beat, zone, band and hint level (Classic and fallback) |
 | `angel` | Director, memory, prompt snapshot, action dispatcher and validator, glitch scheduler, side quests |
+| `angel-remarks` | Remark director: authored unprompted Angel remarks in two moods (`angel-mood`). Runs in the Angel Director slot of the fixed step. Blocked in sequences, with a hostile active, while a voice line or subtitle plays, and in quiet mode; 75 s (+/- 15 s) global gap, 12 per run, `once` rows, priority, `minK`/`requires`. Used rows, lines and count are saved in the optional `remarks` field of the runtime state. Never writes a flag |
 | `save` | Serialise, migrate, load through a `SaveStorage` interface |
 | `world-effects` | Shared effect functions used by authored content and (through a restricted API) the Angel |
 

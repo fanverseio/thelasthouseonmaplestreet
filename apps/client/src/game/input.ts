@@ -18,6 +18,8 @@ export const KEY_BINDINGS = {
   cycleAction: 'KeyQ',
   faceFront: 'KeyR',
   locket: 'KeyT',
+  /** Quiet Angel: cut the remark playing now, otherwise toggle quiet mode. */
+  quiet: 'KeyM',
   spell1: 'Digit1',
   spell2: 'Digit2',
   spell3: 'Digit3',
@@ -41,6 +43,8 @@ export interface InputState {
   /** R: level the view and face the nearest compass direction. */
   faceFrontPressed: boolean;
   locketPressed: boolean;
+  /** M: Quiet Angel (cut the current remark, or toggle quiet mode). */
+  quietPressed: boolean;
   pausePressed: boolean;
   spellPressed: 1 | 2 | 3 | null;
   lmbTap: boolean;
@@ -64,6 +68,7 @@ export function createInputState(): InputState {
     cyclePressed: false,
     faceFrontPressed: false,
     locketPressed: false,
+    quietPressed: false,
     pausePressed: false,
     spellPressed: null,
     lmbTap: false,
@@ -96,6 +101,9 @@ export class InputController {
         break;
       case KEY_BINDINGS.locket:
         s.locketPressed = true;
+        break;
+      case KEY_BINDINGS.quiet:
+        s.quietPressed = true;
         break;
       case KEY_BINDINGS.pause:
         s.pausePressed = true;
@@ -170,6 +178,21 @@ export class InputController {
       : 0;
   }
 
+  /**
+   * Clear the key edges the view handles once per frame (E, Q, R, T, M, 1/2/3). Call right after handling
+   * them: a fast display can draw frames that run no fixed step, and `endFrame` only runs after a step, so
+   * without this one press would fire again on the next frame (one T press used to ask for three lines).
+   */
+  consumeKeyEdges(): void {
+    const s = this.state;
+    s.interactPressed = false;
+    s.cyclePressed = false;
+    s.faceFrontPressed = false;
+    s.locketPressed = false;
+    s.quietPressed = false;
+    s.spellPressed = null;
+  }
+
   /** Clear one-frame edges and accumulated look deltas. Call after the simulation consumed them. */
   endFrame(): void {
     const s = this.state;
@@ -179,6 +202,7 @@ export class InputController {
     s.cyclePressed = false;
     s.faceFrontPressed = false;
     s.locketPressed = false;
+    s.quietPressed = false;
     s.pausePressed = false;
     s.spellPressed = null;
     s.lmbTap = false;

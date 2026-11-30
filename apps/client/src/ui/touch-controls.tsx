@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { KEY_BINDINGS, type InputController } from '../game/input.ts';
 import { stickAxes, stickKnob, touchLookDelta } from '../game/mobile-mode.ts';
-import { settingsStore, useGame } from '../store/index.ts';
+import { settingsStore, useGame, useSettings } from '../store/index.ts';
 import { SPELL_LABELS } from './hud.tsx';
+import { QuietIcon } from './quiet-icon.tsx';
 
 /** Move stick radius in CSS px. */
 const STICK_RADIUS = 56;
@@ -27,6 +28,7 @@ export function TouchControls({ input, hidden, cinematic, onPause }: TouchContro
   const unlocked = useGame((s) => s.player.spellsUnlocked);
   const selected = useGame((s) => s.player.selectedSpell);
   const [sprint, setSprint] = useState(false);
+  const quiet = useSettings((s) => s.quietAngel);
   const [stick, setStick] = useState<{ ox: number; oy: number; kx: number; ky: number } | null>(null);
   const moveId = useRef<number | null>(null);
   const zoneAt = useRef({ x: 0, y: 0 });
@@ -193,6 +195,21 @@ export function TouchControls({ input, hidden, cinematic, onPause }: TouchContro
           Run
         </button>
         {key(KEY_BINDINGS.interact, 'E', 'touch-interact', 'touch-e')}
+        <button
+          type="button"
+          className={`touch-btn touch-quiet${quiet ? ' on' : ''}`}
+          data-testid="touch-quiet"
+          aria-label={quiet ? 'Quiet Angel: on' : 'Quiet Angel: off'}
+          aria-pressed={quiet}
+          onPointerDown={(e) => {
+            capture(e);
+            input.keyDown(KEY_BINDINGS.quiet);
+          }}
+          onPointerUp={() => input.keyUp(KEY_BINDINGS.quiet)}
+          onPointerCancel={() => input.keyUp(KEY_BINDINGS.quiet)}
+        >
+          <QuietIcon quiet={quiet} />
+        </button>
         {unlocked.length > 0 && (
           <button
             type="button"

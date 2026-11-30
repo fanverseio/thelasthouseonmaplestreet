@@ -31,6 +31,13 @@ describe('AngelChatRequestSchema', () => {
     expect(AngelChatRequestSchema.safeParse(request).success).toBe(true);
   });
 
+  it('accepts an optional mood and rejects unknown ones', () => {
+    const base = { playerText: 'hi', snapshot, summary: '', recent: [], actions: [] };
+    expect(AngelChatRequestSchema.safeParse({ ...base, mood: 'playful' }).success).toBe(true);
+    expect(AngelChatRequestSchema.safeParse({ ...base, mood: 'mischievous' }).success).toBe(true);
+    expect(AngelChatRequestSchema.safeParse({ ...base, mood: 'cruel' }).success).toBe(false);
+  });
+
   it('rejects empty and oversized player text', () => {
     const base = { snapshot, summary: '', recent: [], actions: [] };
     expect(AngelChatRequestSchema.safeParse({ ...base, playerText: '' }).success).toBe(false);

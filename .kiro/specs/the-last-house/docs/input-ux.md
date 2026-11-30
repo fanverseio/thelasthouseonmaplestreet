@@ -29,6 +29,16 @@
 - AI status is shown diegetically: a steady glow when ready, a dim flicker when degraded, cold and dark when unavailable.
 - Hosted, after `access_invalid` or `session_expired`: the next locket open shows the Classic line plus a small "Re-enter access code" field. Dismissing it keeps Classic behaviour.
 
+## 3.1 Quiet Angel (M)
+
+The Angel makes short unprompted remarks while Elena plays (`game/angel-remarks.ts`). They never pause the game and never play during cinematics or sequences, with a hostile active, or over another voice line or subtitle. In Classic and AI mode alike.
+
+- **Desktop**: M. If a remark is playing, M cuts it (voice and subtitle) and nothing else changes. Otherwise M switches quiet mode on or off. M is free in `KEY_BINDINGS` (`quiet: 'KeyM'`).
+- **Mobile**: a round locket button (same size as Run) above **Cast**, beside T and Run. A slash through the locket means quiet. Same rule as M.
+- **Settings**: a "Quiet Angel" switch.
+- **HUD**: next to the `T - Call the Angel` hint the Angel panel shows `M - Quiet Angel`, plus a small slashed locket while quiet mode is on.
+- Quiet mode stops unprompted remarks only. T still opens the locket; plot-carrying story lines, hints in sequences and cinematics are unaffected.
+- Stored in settings (`quietAngel` under `tlh.settings`), never in the save. Used remarks are saved with the run so Continue does not repeat them.
 ## 4. Puzzle overlays and the final choice
 
 - Number lock: mouse wheel or W/S changes a dial, A/D moves between dials, E tries the code, Esc closes.
@@ -68,7 +78,7 @@
 
 ## 8. Settings (stored separately from saves)
 
-Master, music, SFX, voice volumes; mouse sensitivity; invert Y; field of view (70-100, default 80); graphics preset (low, medium, high); reduce flashing; head bob on/off; subtitle size (normal, large). **Reset progress** (confirm) clears the save.
+Master, music, SFX, voice volumes; mouse sensitivity; invert Y; field of view (70-100, default 80); graphics preset (low, medium, high); reduce flashing; head bob on/off; subtitle size (normal, large); Quiet Angel (off by default). **Reset progress** (confirm) clears the save.
 
 ## 9. Audio autoplay
 

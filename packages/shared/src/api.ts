@@ -150,6 +150,10 @@ export const ActionDescriptorSchema = z.object({
 });
 export type ActionDescriptor = z.infer<typeof ActionDescriptorSchema>;
 
+/** The Angel's flavour, picked by the client (docs/angel-character.md). Data only: the server owns the prompt text. */
+export const AngelMoodSchema = z.enum(['playful', 'mischievous']);
+export type AngelMoodName = z.infer<typeof AngelMoodSchema>;
+
 export const AngelChatRequestSchema = z.object({
   playerText: z.string().min(1).max(300),
   snapshot: StateSnapshotSchema,
@@ -158,6 +162,7 @@ export const AngelChatRequestSchema = z.object({
   actions: z.array(ActionDescriptorSchema).max(6),
   glitch: z.enum(['malicious_suggestion', 'unexpected_help']).optional(),
   systemNote: z.literal('connection_restored').optional(),
+  mood: AngelMoodSchema.optional(),
 });
 export type AngelChatRequest = z.infer<typeof AngelChatRequestSchema>;
 

@@ -26,6 +26,15 @@ function rig() {
 }
 
 describe('voice player', () => {
+  it('reports busy while a line plays or waits, and idle after stop', () => {
+    const r = rig();
+    expect(r.v.busy).toBe(false);
+    r.v.speak({ lineId: 'a', text: '' });
+    expect(r.v.busy).toBe(true);
+    r.v.stop();
+    expect(r.v.busy).toBe(false);
+  });
+
   it('plays a spoken line by its id', () => {
     const r = rig();
     r.v.speak({ lineId: 'vo_elena_b1_01', text: 'Felix?' });

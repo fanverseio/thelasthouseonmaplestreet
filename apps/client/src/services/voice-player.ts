@@ -16,6 +16,8 @@ export interface VoicePlayer {
   /** Cut the line playing now (it fades out) and anything waiting, then play this one at once. */
   interrupt(line: { lineId: string; text: string }): void;
   stop(): void;
+  /** A line is playing, in its gap, or waiting. */
+  readonly busy: boolean;
 }
 
 export interface VoicePlayerDeps {
@@ -82,5 +84,8 @@ export function createVoicePlayer(deps: VoicePlayerDeps | ((id: string, text?: s
       next();
     },
     stop,
+    get busy() {
+      return current !== null || gap !== null || queue.length > 0;
+    },
   };
 }

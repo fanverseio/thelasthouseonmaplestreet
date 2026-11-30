@@ -326,7 +326,7 @@ Request:
 { playerText: string /* 1..300 */, snapshot: StateSnapshot, summary: string /* <=1500 */,
   recent: Array<{ role: 'player' | 'angel'; text: string }> /* <=10, each <=400 */,
   actions: ActionDescriptor[], glitch?: 'malicious_suggestion' | 'unexpected_help',
-  systemNote?: 'connection_restored' }
+  systemNote?: 'connection_restored', mood?: 'playful' | 'mischievous' /* optional; angel-character.md */ }
 ```
 
 200 response:
