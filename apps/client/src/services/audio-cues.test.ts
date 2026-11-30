@@ -15,6 +15,7 @@ import {
   cuesForPuzzleEvent,
   cuesForRitualEvent,
   cuesForSpellEvent,
+  endsPurifyLoop,
   initialFootsteps,
   stepFootsteps,
   surfaceForZone,
@@ -152,6 +153,16 @@ describe('event routing', () => {
     expect(cuesForNewFlags(['a'], ['a', 'unrelated'])).toEqual([]);
     expect(cuesForNewFlags(['fuse_placed', 'x'], ['fuse_placed'])).toEqual([]); // a reset
     expect(cuesForNewFlags([], ['fuse_placed', 'journal_1', 'lane_open'])).toEqual([]); // a load
+  });
+});
+
+describe('Purify channel hum', () => {
+  it('stops when the channel is cancelled or finishes on any target, a rune included', () => {
+    expect(endsPurifyLoop({ type: 'purify_cancelled', targetId: 'rune.grounds.r1', reason: 'released', refunded: 0 })).toBe(true);
+    const done: SpellEvent = { type: 'hit', targetId: 'rune.grounds.r1', targetKind: 'rune', spell: 'purify', charged: false, damage: 0, stunned: false, destroys: false } as SpellEvent;
+    expect(endsPurifyLoop(done)).toBe(true);
+    expect(endsPurifyLoop({ ...done, spell: 'arcane_bolt' } as SpellEvent)).toBe(false);
+    expect(endsPurifyLoop({ type: 'purify_started', targetId: 'rune.grounds.r1', cost: 0 })).toBe(false);
   });
 });
 

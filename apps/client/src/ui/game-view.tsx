@@ -36,7 +36,7 @@ import { ExteriorScene } from '../scene/exterior-scene.tsx';
 import { PlayerRig } from '../scene/player-rig.tsx';
 import { loadedLastHouse, loadSceneHook, preloadLastHouse } from '../services/scene-loader.ts';
 import { bindInput } from '../services/input-bindings.ts';
-import { cuesForEnemyEvent, cuesForRitualEvent, cuesForSpellEvent, cueForAngelLine } from '../services/audio-cues.ts';
+import { cuesForEnemyEvent, cuesForRitualEvent, cuesForSpellEvent, cueForAngelLine, endsPurifyLoop } from '../services/audio-cues.ts';
 import { duckForEffect, sfx } from '../services/sfx.ts';
 import { duckAmbienceFor, startSoundDirector, type SoundDirector } from '../services/sound-director.ts';
 import { createVoicePlayer } from '../services/voice-player.ts';
@@ -285,7 +285,7 @@ export function GameView() {
       } else if (e.type === 'purify_started') {
         stopPurify();
         purifyLoop = sfx.loop('sfx_spell_purify_loop');
-      } else if (e.type === 'purify_cancelled') stopPurify();
+      } else if (endsPurifyLoop(e)) stopPurify();
     });
     const offEnemies = enemies.on((e) => {
       if (e.type === 'resolved') stopPurify();

@@ -149,6 +149,14 @@ export const cueForEnemyEvent = (e: EnemyEvent): string | null => cuesForEnemyEv
 
 /* ---------------- Spells and the ritual ---------------- */
 
+/**
+ * The Purify channel hum stops when the channel ends: cancelled, or finished on any target (a rune, an anchor or
+ * an enemy). It used to stop only for cancels and resolved enemies, so a finished rune left it humming forever.
+ */
+export function endsPurifyLoop(e: SpellEvent): boolean {
+  return e.type === 'purify_cancelled' || (e.type === 'hit' && e.spell === 'purify');
+}
+
 export function cuesForSpellEvent(e: SpellEvent): CueRequest[] {
   switch (e.type) {
     case 'cast':
