@@ -181,3 +181,6 @@ Author rule, stricter. content/video/clip-lines.ts lists the lines each clip now
 
 ## 2026-11-29 | decision | Skippable cinematics do not count toward the 180 s forced-control cap
 Author keeps all 16 clips (about 264 s; one playthrough 239-255 s). Rule now: cinematics are skippable (hold E, flags still set) and excluded; only non-skippable forced control counts, still <= 180 s. forcedControlSeconds/worstCaseForcedSeconds in game/sequences.ts skip skippable sequences; clip-files.test.ts asserts <= 180. Specs updated (PRD, requirements, design, ARCHITECTURE, contracts, tasks, cinematic-controller, beat-sheet). Supersedes the open item in the 2026-11-28 18:45 entry.
+
+## 2026-11-30 15:15 | decision | Vercel production now tracks main
+Before this, Vercel production tracked `feat/phase1-foundations`, so every feature push went live. The author merged PR #3 (aab0e06) and set Branch Tracking to `main`. Work continues on the feature branch (preview builds only); the live site changes only through a merged PR to `main`. CI fix: lint and the README sync check skip `tools/pipeline`.
