@@ -39,14 +39,16 @@ Format and conventions as in `act1.md`. New voices: the Watcher (Mr. Corwin, 80s
 | `vo_angel_p3_h3`         | Angel    | "Look closely. The first two dials are glowing. Nineteen."                                                                                                                                        | H, P3 hint 3                    |
 | `vo_angel_p3_h4`         | Angel    | "Every dial is glowing now. Follow them in order."                                                                                                                          | H, P3 hint 4                    |
 
-## Beat 8. Sequence 5: Felix in the Mirror
+## Beat 8. Sequence 5: Felix in the Painting
+
+> Note (2026-11-30): the antique mirror was replaced by Rosalind's family painting (Rosalind, Elena and baby Felix). The delivery notes below say "painting". The spoken lines are already recorded and still use mirror words: `vo_elena_b8_01` ("reflection") and `vo_angel_p4_h2` ("glass"). They need a re-record if you want them changed.
 
 | ID                       | Speaker | Line                                                                                                     | Delivery / trigger            |
 | ------------------------ | ------- | -------------------------------------------------------------------------------------------------------- | ----------------------------- |
 | `vo_elena_b8_01`         | Elena   | "That's not right. My reflection's slow."                                                                | Cinematic start               |
-| `vo_felix_b8_01`         | Felix   | "Mom. Behind you. No, don't turn around. I'm only in here."                                               | Spirit, in the reflection     |
+| `vo_felix_b8_01`         | Felix   | "Mom. Behind you. No, don't turn around. I'm only in here."                                               | Spirit, in the painting       |
 | `vo_felix_b8_02`         | Felix   | "It's cracked. Great-grandma's lock. I made it crack. I didn't mean to, I was only playing with the light." | Ashamed                       |
-| `vo_felix_b8_03`         | Felix   | "It wants you too. It needs you too. Don't let it..."                                                    | The mirror cracks             |
+| `vo_felix_b8_03`         | Felix   | "It wants you too. It needs you too. Don't let it..."                                                    | The painting's frame cracks   |
 | `vo_elena_b8_02`         | Elena   | "Felix! ...Felix."                                                                                       |                               |
 | `vo_felix_p4_h1`         | Felix   | "Look where I was."                                                                                      | H, P4 hint 1, whisper         |
 | `vo_angel_p4_h2`         | Angel   | "The glass sees what you can't. Use it."                                                                 | H, P4 hint 2                  |
