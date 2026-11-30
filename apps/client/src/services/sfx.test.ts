@@ -129,6 +129,24 @@ describe('cue files and the synth fallback', () => {
     return { files, calls, finish: (b: AudioBuffer | null) => resolveLoad(b) };
   };
 
+  it('stopAll fades out every file cue still sounding and every loop (a cinematic starts)', () => {
+    const { ctx } = fakeContext();
+    const stopped: string[] = [];
+    const files = {
+      cues: { preload: () => Promise.resolve(), peek: () => ({ duration: 20 }) },
+      cueState: () => 'ready',
+      load: () => Promise.resolve({} as AudioBuffer),
+      playCue: (cue: string, o?: { loop?: boolean }) => ({ stop: () => stopped.push(o?.loop ? `${cue} (loop)` : cue) }),
+    } as unknown as NonNullable<Files>;
+    const sfx = createSfx({ getContext: () => ctx, getVolume: () => 0.5, now: () => 0, files });
+    sfx.play('sfx_seal_hum');
+    sfx.loop('sfx_spell_purify_loop');
+    sfx.stopAll();
+    expect(stopped.sort()).toEqual(['sfx_seal_hum', 'sfx_spell_purify_loop (loop)']);
+    sfx.stopAll(); // twice is harmless
+    expect(stopped).toHaveLength(2);
+  });
+
   it('plays the file, not the synth, when the file is loaded', () => {
     const { ctx, started } = fakeContext();
     const f = filesStub('ready');

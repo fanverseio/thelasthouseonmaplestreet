@@ -150,6 +150,11 @@ export interface Sfx {
   handleEffect(effect: SequenceEffect): void;
   /** Load every sfx file now (the game calls this once, on entering play). */
   preload(): void;
+  /**
+   * Fade out every file cue still sounding and every loop (spell hums, the seal, the smoke). Called when a
+   * cinematic starts, so no effect runs on under it (author rule 2026-11-30). Short synth blips are left alone.
+   */
+  stopAll(fadeS?: number): void;
 }
 
 function renderLayer(ctx: AudioContext, layer: CueLayer, gain: number, destination: AudioNode, delayS: number): void {
@@ -199,6 +204,22 @@ export function createSfx(deps: SfxDeps = {}): Sfx {
     });
   const now = deps.now ?? (() => (typeof performance === 'undefined' ? Date.now() : performance.now()) / 1000);
   const last = new Map<string, number>();
+  // File cues still sounding (pruned by their length) and live loops, so stopAll can silence them.
+  let sounding: { cue: PlayingCue; until: number }[] = [];
+  const loops = new Set<SfxLoop>();
+  const track = (cue: string, started: PlayingCue | null): PlayingCue | null => {
+    if (!started || !files) return started;
+    const t = now();
+    let len = 30;
+    try {
+      len = files.cues.peek(cue)?.duration ?? 30;
+    } catch {
+      // no buffer info: assume a long cue
+    }
+    sounding = sounding.filter((s) => s.until > t);
+    sounding.push({ cue: started, until: t + len + 0.5 });
+    return started;
+  };
 
   function synth(ctx: AudioContext, cue: string, options: SfxPlayOptions): boolean {
     const layers = CUE_TABLE[cue];
@@ -224,14 +245,14 @@ export function createSfx(deps: SfxDeps = {}): Sfx {
       if (hasFile) {
         const state = files.cueState(cue);
         if (state === 'ready') {
-          const started = files.playCue(cue, { ...(options.gain !== undefined && { gain: options.gain }), ...(options.rate !== undefined && { rate: options.rate }) });
+          const started = track(cue, files.playCue(cue, { ...(options.gain !== undefined && { gain: options.gain }), ...(options.rate !== undefined && { rate: options.rate }) }));
           if (started) return true;
         } else if (state !== 'missing') {
           // Not loaded yet: play it when it arrives, if that is soon enough; the synth stands in when there is no file.
           void files.load(cue).then((buffer) => {
             try {
               if (now() - t > LATE_CUE_MAX_AGE_S) return;
-              if (buffer && files.playCue(cue, { ...(options.gain !== undefined && { gain: options.gain }), ...(options.rate !== undefined && { rate: options.rate }) })) return;
+              if (buffer && track(cue, files.playCue(cue, { ...(options.gain !== undefined && { gain: options.gain }), ...(options.rate !== undefined && { rate: options.rate }) }))) return;
               if (!buffer && hasSynth) synth(ctx, cue, options);
             } catch {
               // never throws
@@ -266,13 +287,16 @@ export function createSfx(deps: SfxDeps = {}): Sfx {
         };
         if (files.cueState(cue) === 'ready') start();
         else void files.load(cue).then(start);
-        return {
+        const handle: SfxLoop = {
           stop() {
             stopped = true;
             playing?.stop(0.15);
             playing = null;
+            loops.delete(handle);
           },
         };
+        loops.add(handle);
+        return handle;
       } catch {
         return null;
       }
@@ -283,6 +307,17 @@ export function createSfx(deps: SfxDeps = {}): Sfx {
     },
     preload() {
       void files?.cues.preload(SFX_CUE_IDS);
+    },
+    stopAll(fadeS = 0.4) {
+      for (const l of [...loops]) l.stop();
+      for (const s of sounding) {
+        try {
+          s.cue.stop(fadeS);
+        } catch {
+          // already stopped
+        }
+      }
+      sounding = [];
     },
   };
 }

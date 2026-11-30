@@ -149,7 +149,10 @@ export function GameView() {
           remarkStep.current?.(dt, pose); // Angel Director slot: unprompted remarks (game/angel-remarks.ts)
         },
         loadScene: loadSceneHook,
-        onClipStart: () => voice.stop(), // a cinematic clip carries its own voice
+        onClipStart: () => {
+          voice.stop(); // a cinematic clip carries its own voice
+          sfx.stopAll(); // and its own sound: no spell hum, seal or smoke effect runs on under it (author rule)
+        },
         clipMissing: (clipId) => clipProbe.missing(clipId), // lines a clip carries play only without its file
         // Voice-over plays with every subtitle and locket line. A T press skips straight to its line.
         onLine: (line) => (locketSkip.current ? voice.interrupt(line) : voice.speak(line)),
