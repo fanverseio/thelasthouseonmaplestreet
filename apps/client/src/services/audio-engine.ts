@@ -56,8 +56,8 @@ export interface VolumeSettings {
   voice: number;
 }
 
-/** Fixed mix trims per bus: the ambience sits under the effects and the voice; music is a low background bed (author 2026-11-30). */
-export const BUS_TRIM: Readonly<Record<BusName, number>> = { master: 1, sfx: 1, ambience: 0.6, voice: 1, music: 0.3 };
+/** Fixed mix trims per bus: the ambience sits under the effects and the voice; music is a background bed (author 2026-11-30): its slider starts at 30% (MUSIC_DEFAULT), players can raise it. */
+export const BUS_TRIM: Readonly<Record<BusName, number>> = { master: 1, sfx: 1, ambience: 0.6, voice: 1, music: 0.7 };
 
 const clamp01 = (n: number): number => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
 

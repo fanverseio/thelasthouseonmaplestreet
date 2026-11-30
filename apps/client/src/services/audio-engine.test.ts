@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { defaultSettings } from '../store/settings-store.ts';
 import {
   AMBIENCE_FADE_S,
   BUS_NAMES,
@@ -81,10 +82,12 @@ describe('bus volume maths', () => {
     expect(busLevel('ambience', vol())).toBeLessThan(1); // sits under the effects
   });
 
-  it('the music bus is a low background bed that follows its slider', () => {
+  it('the music bus is a background bed that follows its slider; at its 30% default it sits under the voice', () => {
     expect(busLevel('music', vol({ music: 1 }))).toBeCloseTo(BUS_TRIM.music);
     expect(busLevel('music', vol({ music: 0 }))).toBe(0);
-    expect(mixGain('music', vol())).toBeLessThan(mixGain('voice', vol()) / 2);
+    const d = defaultSettings().volume;
+    expect(d.music).toBe(0.3);
+    expect(mixGain('music', d)).toBeLessThan(mixGain('voice', d) / 2);
   });
 
   it('the listener hears master times the bus', () => {

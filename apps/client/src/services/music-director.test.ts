@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { busLevel, BUS_TRIM } from './audio-engine.ts';
 import { cueUrl, MUSIC_CUE_IDS, MUSIC_DRONE_ID } from './cue-ids.ts';
 import { createMusicDirector, DRONE_GAIN, musicModeFor } from './music-director.ts';
+import { defaultSettings, MUSIC_DEFAULT } from '../store/settings-store.ts';
 
 const PUBLIC = fileURLToPath(new URL('../../public', import.meta.url));
 const base = { phase: 'playing', sequence: false, video: false, hostile: false };
@@ -33,9 +34,10 @@ describe('music files and mix', () => {
       expect(existsSync(`${PUBLIC}${cueUrl(id)}`), id).toBe(true);
     }
   });
-  it('the music bus is low: under the ambience and well under the voice', () => {
-    const v = { master: 1, music: 1, sfx: 1, ambience: 1, voice: 1 };
-    expect(busLevel('music', v)).toBe(BUS_TRIM.music);
+  it('at the default settings (music slider 30%) the music sits under the ambience and well under the voice', () => {
+    const v = defaultSettings().volume;
+    expect(v.music).toBe(MUSIC_DEFAULT);
+    expect(busLevel('music', v)).toBeCloseTo(MUSIC_DEFAULT * BUS_TRIM.music);
     expect(busLevel('music', v)).toBeLessThan(busLevel('ambience', v));
     expect(busLevel('music', v)).toBeLessThan(busLevel('voice', v) / 2);
   });

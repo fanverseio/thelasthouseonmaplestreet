@@ -193,3 +193,6 @@ Engine side of the plan. `game/angel-mood.ts` (seeded 3-5 min mood stretches) an
 
 ## 2026-11-30 17:30 | decision | Background music and a drone are in
 Author reversed "no music": ElevenLabs Music made 3 walking tracks (`mus_explore_01..03`, 120 s, D minor) and 2 fight tracks (`mus_fight_01..02`, 90 s), plus a 30 s drone (`mus_drone_suspense`), about 8,550 credits in total. They live in `apps/client/public/assets/audio/mus/`. `services/music-director.ts` plays explore (with the drone) or fight (while a hostile encounter is on) and goes silent for cinematics and camera-held moments. The music bus trim is 0.3 and ducks with the ambience under every voice line. The author replaced `mus_explore_03` once because its strings were too loud. Generator: `asset_creation/audio/gen-music.mjs` (copy in `tools/pipeline/scripts/`).
+
+## 2026-11-30 18:10 | decision | Music slider starts at 30%
+Author: background music defaults to 30% and players can raise it. `MUSIC_DEFAULT = 0.3` in settings-store and `BUS_TRIM.music = 0.7`, so the default sounds as it did in the first preview (about 0.21) and 100% is louder. Older settings files (music 0.7 saved before music existed) are reset to 30% once (`musicDefaultApplied`).

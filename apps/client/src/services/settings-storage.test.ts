@@ -65,6 +65,14 @@ describe('settings storage (Q23)', () => {
     expect(s).not.toHaveProperty('extra');
   });
 
+  it('resets a music value saved before music existed to the 30% default once, then keeps the player choice', () => {
+    const old = parseSettings(JSON.stringify({ ...defaultSettings(), musicDefaultApplied: undefined, volume: { ...defaultSettings().volume, music: 0.7 } }));
+    expect(old.volume.music).toBe(0.3);
+    expect(old.musicDefaultApplied).toBe(true);
+    const raised = parseSettings(JSON.stringify({ ...old, volume: { ...old.volume, music: 0.9 } }));
+    expect(raised.volume.music).toBe(0.9);
+  });
+
   it('survives a backend that throws', () => {
     const bad: KeyValueBackend = {
       getItem: () => {
