@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "cine_01_01_shot_01",
+    "cinematic": 1,
+    "cinematic_name": "cin_angel_intro",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_01_01",
+    "title": "Elena and the closed locket (0-4 s)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": ""
+      },
+      {
+        "path": "img/Whispering Locket Prop Sheet.png",
+        "note": ""
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Image 1: Elena, use her exact face, hair and outfit. Image 2: the locket, use its exact design. 16:9 cinematic still, Unreal Engine 5 real-time render, stylized realism. Medium close-up of Elena, a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, standing in a dim American house hallway at night beside an open drawer in a hall table. She holds the small antique oval silver locket from Image 2, closed, in both hands and looks down at it. Warm orange lamp light from the left, cool blue moonlight from a small window behind her, volumetric haze, shallow depth of field, muted teal and amber grade. No text, no logo.",
+    "seed": 1101,
+    "status": "test_done_v1"
+  },
+  {
+    "id": "cine_01_01_shot_03",
+    "cinematic": 1,
+    "cinematic_name": "cin_angel_intro",
+    "scene": 1,
+    "shot": 3,
+    "order": 1.5,
+    "source_part": null,
+    "title": "Elena's POV: the closed locket in her hands (added)",
+    "refs": [
+      {
+        "path": "img/Whispering Locket Prop Sheet.png",
+        "note": "locket design"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "sleeve colour and wedding ring only"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Image 1: the locket, use its exact design. Image 2: only the dark navy knit cardigan sleeves and the thin gold wedding ring. 16:9 cinematic still, Unreal Engine 5 real-time render, stylized realism. First-person point of view: Elena looks down at her own two hands in dark navy blue knit cardigan sleeves, a thin gold wedding ring, holding the small antique oval silver locket from Image 1, closed, resting in her open palms with her thumb near the clasp. Below the hands, the edge of a wooden hall table and an open drawer, a dim American hallway at night softly out of focus beyond. Warm orange lamp light from the left, cool blue moonlight from a window, volumetric haze, shallow depth of field, muted teal and amber grade. No face, no glow from the locket, no text, no logo.",
+    "seed": 1150,
+    "status": "planned"
+  },
+  {
+    "id": "cine_01_01_shot_02",
+    "cinematic": 1,
+    "cinematic_name": "cin_angel_intro",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_01_02",
+    "title": "the locket opens, the Angel rises (4-8 s)",
+    "refs": [
+      {
+        "path": "img/Whispering Locket Prop Sheet.png",
+        "note": ""
+      },
+      {
+        "path": "img/The Angel_ Spirit Locket Design Sheet.png",
+        "note": ""
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Image 1: the locket, use its exact design. Image 2: style of the Angel's light, but do not show any lights yet. 16:9 cinematic still, Unreal Engine 5 real-time render. Extreme close-up insert shot of two hands in dark navy blue knit cardigan sleeves, a thin gold wedding ring, cupping the small antique oval silver locket from Image 1, closed, filigree lit by warm lamp light, dark hallway background softly out of focus, cool blue moonlight rim. Shallow depth of field, muted teal and amber grade. No face, no text, no logo.",
+    "seed": 1102,
+    "status": "planned"
+  },
+  {
+    "id": "cine_01_01_shot_04",
+    "cinematic": 1,
+    "cinematic_name": "cin_angel_intro",
+    "scene": 1,
+    "shot": 4,
+    "order": 2.5,
+    "source_part": null,
+    "title": "The Angel speaking: close-up of the lights in mid-air (added)",
+    "refs": [
+      {
+        "path": "img/The Angel_ Spirit Locket Design Sheet.png",
+        "note": "the Angel light style"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Image 1: the Angel's light, use its style, colours and glow. 16:9 cinematic still, Unreal Engine 5 real-time render, stylized realism. Close-up of the Angel, a loose cluster of about twelve small floating lights hanging in mid-air, pale violet and silver around one soft bright core, with faint light trails, gentle bloom and tiny drifting sparks. The lights have no body, no face, no wings and no human shape. Behind them a dim American hallway at night, far out of focus, warm orange lamp glow on the left and cool blue moonlight from a window on the right, volumetric haze, very shallow depth of field, muted teal and amber grade. No person, no hands, no locket, no text, no logo.",
+    "seed": 1250,
+    "status": "planned"
+  },
+  {
+    "id": "cine_01_02_shot_01",
+    "cinematic": 1,
+    "cinematic_name": "cin_angel_intro",
+    "scene": 2,
+    "shot": 1,
+    "order": 3,
+    "source_part": "cine_01_03",
+    "title": "the memory of Rosalind (8-13 s)",
+    "refs": [
+      {
+        "path": "img/Rosalind Vane Character Concept Board.png",
+        "note": ""
+      },
+      {
+        "path": "img/Whispering Locket Prop Sheet.png",
+        "note": ""
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Image 1 and Image 2: Rosalind Vane, use her exact face, braid and clothes. Image 3: the locket. 16:9 cinematic still, sepia old-film look with soft grain and vignette. A candle-lit stone room long ago. Rosalind, a tall straight-backed woman with a long silver braid and sharp kind grey eyes, in a deep plum wool dress with a high collar and a dark green knitted shawl, kneels on a stone floor beside a large carved circular seal. A leather journal lies closed beside her and she holds the silver locket from Image 3 against her chest. Warm candlelight, deep shadows. No text, no logo.",
+    "seed": 1103,
+    "status": "planned"
+  },
+  {
+    "id": "cine_01_03_shot_01",
+    "cinematic": 1,
+    "cinematic_name": "cin_angel_intro",
+    "scene": 3,
+    "shot": 1,
+    "order": 4,
+    "source_part": "cine_01_04",
+    "title": "Elena looks up (13-16 s)",
+    "refs": [
+      {
+        "path": "img/The Angel_ Spirit Locket Design Sheet.png",
+        "note": ""
+      }
+    ],
+    "depends_on": [
+      {
+        "part": "cine_01_01",
+        "note": "the frame you made for cine_01_01"
+      }
+    ],
+    "prompt": "Image 1: keep everything exactly the same: the woman, her face, hair, dark navy cardigan, the hallway and the lighting. Image 2: style of the lights. Change only this: the locket in her hands is now open, and a calm halo of about ten small floating violet and silver lights hovers just above it, softly lighting her face from below. She is looking up at the lights, startled. 16:9 cinematic still. No text, no logo.",
+    "seed": 1104,
+    "status": "planned"
+  },
+  {
+    "id": "cine_02_01_shot_01",
+    "cinematic": 2,
+    "cinematic_name": "cin_home_door_felix",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_02_01",
+    "title": "Elena opens the door (0:00-0:03)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Over the shoulder of Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) seen from behind inside a dim hallway at night, her hand on the handle of a closed wooden front door, fog light leaking under the door, warm orange lamp from the side, cool moonlight. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1201,
+    "status": "planned"
+  },
+  {
+    "id": "cine_02_01_shot_02",
+    "cinematic": 2,
+    "cinematic_name": "cin_home_door_felix",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_02_02",
+    "title": "Felix in the fog (0:03-0:07)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Over the shoulder of Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) standing in an open front doorway, looking down a foggy garden path. At the end of the path stands Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume with the hood pushed back, safety pins, striped pyjama trousers and sneakers, softly translucent with a cool blue-white glow, calm and sad, never scary), facing away. Jack-o'-lantern light on the porch, cool moonlight, thick fog. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1202,
+    "status": "planned"
+  },
+  {
+    "id": "cine_03_01_shot_01",
+    "cinematic": 3,
+    "cinematic_name": "seq2_felix_streetlight",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_03_01",
+    "title": "The empty street (0:00-0:05)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Wide shot of an empty suburban street intersection at night in thick low fog, dark houses with distant jack-o'-lanterns on porches, one old cast-iron streetlight with a weak flickering bulb, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) seen from behind running toward the light. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1301,
+    "status": "planned"
+  },
+  {
+    "id": "cine_03_01_shot_02",
+    "cinematic": 3,
+    "cinematic_name": "seq2_felix_streetlight",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_03_02",
+    "title": "Felix beneath the light (0:05-0:12)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Medium two-shot under an old streetlight in thick fog. Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume with the hood pushed back, safety pins, striped pyjama trousers and sneakers, softly translucent with a cool blue-white glow, calm and sad, never scary), feet not quite touching the ground, stands in the pale light. Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) stands a few steps away facing him, arms half raised. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1302,
+    "status": "planned"
+  },
+  {
+    "id": "cine_03_01_shot_03",
+    "cinematic": 3,
+    "cinematic_name": "seq2_felix_streetlight",
+    "scene": 1,
+    "shot": 3,
+    "order": 3,
+    "source_part": "cine_03_03",
+    "title": "Felix points the way (0:12-0:23)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Medium two-shot under an old streetlight in thick fog, Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume with the hood pushed back, safety pins, striped pyjama trousers and sneakers, softly translucent with a cool blue-white glow, calm and sad, never scary) lifting one small hand to point down the street toward a darkened house, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) stopped with her arms lowered, watching him. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1303,
+    "status": "planned"
+  },
+  {
+    "id": "cine_03_01_shot_04",
+    "cinematic": 3,
+    "cinematic_name": "seq2_felix_streetlight",
+    "scene": 1,
+    "shot": 4,
+    "order": 4,
+    "source_part": "cine_03_04",
+    "title": "The bulb bursts, the magic wakes (0:23-0:29)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Close-up on Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) looking down at her own open hands, soft pale-gold light glowing from her palms and the veins of her wrists and lighting her astonished face from below, an old streetlight that has just gone dark behind her, thick fog. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1304,
+    "status": "planned"
+  },
+  {
+    "id": "cine_04_01_shot_01",
+    "cinematic": 4,
+    "cinematic_name": "cin_briggs_purified",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_04_01",
+    "title": "The smoke lifts (0:00-0:04)",
+    "refs": [
+      {
+        "path": "img/Mr Briggs_ Haunted Creature Turnaround.png",
+        "note": "Mr. Briggs, corrupted"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Mr. Briggs corrupted by smoke (a man in his late 60s in a brown cable-knit cardigan with leather elbow patches, elongated arms and legs, pale grey skin, eyes of swirling black smoke, recognisably human and pitiable) kneeling on the dead-leaf lawn of a suburban front garden at night, wisps of black smoke leaking from his cuffs and collar, pale-gold magic light falling on him from the right edge of the frame, medium shot, cool blue moonlight and fog. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1401,
+    "status": "planned"
+  },
+  {
+    "id": "cine_04_01_shot_02",
+    "cinematic": 4,
+    "cinematic_name": "cin_briggs_purified",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_04_02",
+    "title": "Harold again (0:04-0:11)",
+    "refs": [
+      {
+        "path": "i2i/output/tpose_briggs.png",
+        "note": "Mr Briggs as a normal man, use his face and clothes only and do not copy the T-pose"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Close-up of Mr. Briggs (a soft broad man in his late 60s with thinning grey hair and grey stubble, in a brown cable-knit cardigan with leather elbow patches and a checked flannel shirt, reading glasses on a cord, fully human) sitting dazed on the front step of his porch, his face kind, tired and confused, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) kneeling beside him with a hand on his shoulder, the last pale-gold glow fading from her fingers, warm porch light against cool blue shadows. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1402,
+    "status": "planned"
+  },
+  {
+    "id": "cine_05_01_shot_01",
+    "cinematic": 5,
+    "cinematic_name": "cin_briggs_destroyed",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_05_01",
+    "title": "Into smoke (0:00-0:03)",
+    "refs": [
+      {
+        "path": "img/Mr Briggs_ Haunted Creature Turnaround.png",
+        "note": "Mr. Briggs, corrupted"
+      },
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Mr. Briggs corrupted by smoke (a man in his late 60s in a brown cable-knit cardigan with leather elbow patches, elongated arms and legs, pale grey skin, eyes of swirling black smoke, recognisably human and pitiable) standing stunned and still on a dark suburban lawn at night, black smoke around his collar and cuffs, a woman's hand glowing pale gold in the foreground, cool blue moonlight and fog. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1501,
+    "status": "planned"
+  },
+  {
+    "id": "cine_05_01_shot_02",
+    "cinematic": 5,
+    "cinematic_name": "cin_briggs_destroyed",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_05_02",
+    "title": "What is left (0:03-0:07)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Low angle on a dark foggy lawn at night with fallen leaves, an empty brown cable-knit cardigan with leather elbow patches lying crumpled on the grass, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) standing over it, a faint pale-gold glow on her hand. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1502,
+    "status": "planned"
+  },
+  {
+    "id": "cine_06_01_shot_01",
+    "cinematic": 6,
+    "cinematic_name": "cin_gartner_confession",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_06_01",
+    "title": "Flashback: down the back lane (0:00-0:11)",
+    "refs": [
+      {
+        "path": "img/Gartner_ The Courageous Cardboard Knight.png",
+        "note": "Gartner identity (skin tone!"
+      },
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Flashback look, slightly desaturated with a soft vignette. A narrow foggy back lane behind old suburban houses at night, wooden fences and nettles, Gartner (a 9-year-old mixed-race boy with warm light-brown skin and short curly dark hair, in an oversized faded red hoodie, cargo shorts and muddy sneakers, a homemade cardboard sword wrapped in silver tape, a walkie-talkie in his pocket) and Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume, striped pyjama trousers and sneakers, solid, warm and real, not translucent, unharmed) walking side by side away from the camera, Felix carrying a small lantern, a tall dark old house at the far end of the lane. Small warm lantern glow. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1601,
+    "status": "planned"
+  },
+  {
+    "id": "cine_06_01_shot_02",
+    "cinematic": 6,
+    "cinematic_name": "cin_gartner_confession",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_06_02",
+    "title": "Flashback: the door shuts (0:11-0:21)",
+    "refs": [
+      {
+        "path": "img/Gartner_ The Courageous Cardboard Knight.png",
+        "note": "Gartner identity (skin tone!"
+      },
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Flashback look, slightly desaturated. The tall dark open front door of an old Gothic house at night in fog, faint light inside, Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume, striped pyjama trousers and sneakers, solid, warm and real, not translucent, unharmed) stepping toward the doorway with a lantern, Gartner (a 9-year-old mixed-race boy with warm light-brown skin and short curly dark hair, in an oversized faded red hoodie, cargo shorts and muddy sneakers, a homemade cardboard sword wrapped in silver tape, a walkie-talkie in his pocket) watching from the path. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1602,
+    "status": "planned"
+  },
+  {
+    "id": "cine_06_02_shot_01",
+    "cinematic": 6,
+    "cinematic_name": "cin_gartner_confession",
+    "scene": 2,
+    "shot": 1,
+    "order": 3,
+    "source_part": "cine_06_03",
+    "title": "Gartner now (0:21-0:24)",
+    "refs": [
+      {
+        "path": "img/Gartner_ The Courageous Cardboard Knight.png",
+        "note": "Gartner identity (skin tone!"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Full color, present day. Close-up of Gartner (a 9-year-old mixed-race boy with warm light-brown skin and short curly dark hair, in an oversized faded red hoodie, cargo shorts and muddy sneakers, a homemade cardboard sword wrapped in silver tape, a walkie-talkie in his pocket) with red puffy eyes from crying, the hood half up, holding a walkie-talkie to his chest, inside a cramped wooden garden shed lit by one weak hanging bulb, garden tools and cobwebs behind him, cool moonlight through the open door. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1603,
+    "status": "planned"
+  },
+  {
+    "id": "cine_07_01_shot_01",
+    "cinematic": 7,
+    "cinematic_name": "cin_watcher_appear",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_07_01",
+    "title": "The porch light (0:00-0:04)",
+    "refs": [
+      {
+        "path": "img/Mr. Corwin Character Concept Board.png",
+        "note": "Mr. Corwin, the Watcher"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. A neglected front yard of a tall narrow Victorian house with peeling paint, a porch with a rocking chair, a pale yellow porch bulb just switched on, Mr. Corwin (a very tall thin man in his 80s with a gaunt face and long white hair combed back, in a long dark charcoal wool overcoat buttoned to the neck, heavy brass binoculars on a leather strap) seen from behind standing perfectly still on the foggy lawn facing the house, a thin curl of black smoke around his shoes, dead leaves. Static wide shot. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1701,
+    "status": "planned"
+  },
+  {
+    "id": "cine_07_01_shot_02",
+    "cinematic": 7,
+    "cinematic_name": "cin_watcher_appear",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_07_02",
+    "title": "He turns (0:04-0:10)",
+    "refs": [
+      {
+        "path": "img/Mr. Corwin Character Concept Board.png",
+        "note": "Mr. Corwin, the Watcher"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Slow push-in on Mr. Corwin (a very tall thin man in his 80s with a gaunt face and long white hair combed back, in a long dark charcoal wool overcoat buttoned to the neck, heavy brass binoculars on a leather strap) standing on a foggy lawn, a pale yellow porch light behind him, faint black smoke curling at his feet, eerie and frail. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1702,
+    "status": "planned"
+  },
+  {
+    "id": "cine_08_01_shot_01",
+    "cinematic": 8,
+    "cinematic_name": "cin_watcher_purified",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_08_01",
+    "title": "Freed (0:00-0:03)",
+    "refs": [
+      {
+        "path": "img/Mr. Corwin Character Concept Board.png",
+        "note": "Mr. Corwin, the Watcher"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Mr. Corwin (a very tall thin man in his 80s with a gaunt face and long white hair combed back, in a long dark charcoal wool overcoat buttoned to the neck, heavy brass binoculars on a leather strap) kneeling on a dark foggy lawn at night, wisps of black smoke rising from his shoulders, pale-gold magic light falling on him from the left, brass binoculars hanging on his chest, medium shot. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1801,
+    "status": "planned"
+  },
+  {
+    "id": "cine_08_01_shot_02",
+    "cinematic": 8,
+    "cinematic_name": "cin_watcher_purified",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_08_02",
+    "title": "The key (0:03-0:11)",
+    "refs": [
+      {
+        "path": "img/Mr. Corwin Character Concept Board.png",
+        "note": "Mr. Corwin, the Watcher"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Mr. Corwin (a very tall thin man in his 80s with a gaunt face and long white hair combed back, in a long dark charcoal wool overcoat buttoned to the neck, heavy brass binoculars on a leather strap) kneeling on a foggy lawn, freed and exhausted, looking up with gratitude at Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) standing in front of him, a small old brass key glinting in the grass beside his knee, warm pale-gold light on their faces. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1802,
+    "status": "planned"
+  },
+  {
+    "id": "cine_09_01_shot_01",
+    "cinematic": 9,
+    "cinematic_name": "cin_watcher_destroyed",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_09_01",
+    "title": "Into smoke (0:00-0:03)",
+    "refs": [
+      {
+        "path": "img/Mr. Corwin Character Concept Board.png",
+        "note": "Mr. Corwin, the Watcher"
+      },
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Mr. Corwin (a very tall thin man in his 80s with a gaunt face and long white hair combed back, in a long dark charcoal wool overcoat buttoned to the neck, heavy brass binoculars on a leather strap) standing stunned and still on a dark foggy lawn at night, black smoke around his shoes, a woman's hand glowing pale gold entering the frame from the right. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1901,
+    "status": "planned"
+  },
+  {
+    "id": "cine_09_01_shot_02",
+    "cinematic": 9,
+    "cinematic_name": "cin_watcher_destroyed",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_09_02",
+    "title": "What is left (0:03-0:06)",
+    "refs": [
+      {
+        "path": "img/Mr. Corwin Character Concept Board.png",
+        "note": "Mr. Corwin, the Watcher"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Low angle on a dark foggy lawn at night with dead leaves, an empty long dark charcoal wool overcoat folded on the grass with heavy brass binoculars on a leather strap and a small old brass key resting on top, a woman's long shadow beginning to fall across it. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 1902,
+    "status": "planned"
+  },
+  {
+    "id": "cine_10_01_shot_01",
+    "cinematic": 10,
+    "cinematic_name": "seq5_felix_mirror",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_10_01",
+    "title": "Elena walks up to the painting (0:00-0:06)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/Rosalind Vane Character Concept Board.png",
+        "note": "Rosalind Vane"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Wide shot from the doorway of a dim old stone outbuilding at night, covered furniture, faint carved runes on the walls, cold blue moonlight through a high window with dust floating in it. On the far wall hangs the large ornate gilded painting from the reference image. Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) seen from behind in the foreground, small in the frame. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2001,
+    "status": "planned"
+  },
+  {
+    "id": "cine_10_01_shot_02",
+    "cinematic": 10,
+    "cinematic_name": "seq5_felix_mirror",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_10_02",
+    "title": "Felix steps out beside the frame (0:06-0:12)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Medium shot over the shoulder of Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) facing the large gilded oil painting of a woman with a silver braid holding a baby. Beside the frame, from the shadow, steps Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume with the hood pushed back, safety pins, striped pyjama trousers and sneakers, softly translucent with a cool blue-white glow, calm and sad, never scary), looking up at her worried and ashamed. Cold blue moonlight, dust in the air. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2002,
+    "status": "planned"
+  },
+  {
+    "id": "cine_10_01_shot_03",
+    "cinematic": 10,
+    "cinematic_name": "seq5_felix_mirror",
+    "scene": 1,
+    "shot": 3,
+    "order": 3,
+    "source_part": "cine_10_03",
+    "title": "Felix explains (0:12-0:22)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Medium two-shot in a dim old stone outbuilding, Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume with the hood pushed back, safety pins, striped pyjama trousers and sneakers, softly translucent with a cool blue-white glow, calm and sad, never scary) standing beside a large gilded oil painting looking up at Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) who kneels toward him, cold blue moonlight, dust in the air. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2003,
+    "status": "planned"
+  },
+  {
+    "id": "cine_10_01_shot_04",
+    "cinematic": 10,
+    "cinematic_name": "seq5_felix_mirror",
+    "scene": 1,
+    "shot": 4,
+    "order": 4,
+    "source_part": "cine_10_04",
+    "title": "The painting cracks, Felix fades (0:22-0:29)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Close on the large ornate gilded oil painting of a woman with a long silver braid holding a baby, a hairline crack of cold white light across the canvas, a small translucent blue-white boy figure beside it, a woman's hand in a dark navy knit cardigan sleeve reaching toward it. Cold blue moonlight. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2004,
+    "status": "planned"
+  },
+  {
+    "id": "cine_11_01_shot_01",
+    "cinematic": 11,
+    "cinematic_name": "cin_last_house_enter",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_11_01",
+    "title": "The door (0:00-0:03)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. From behind, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) stands on the decayed porch of a large abandoned Gothic house at night, dead leaves at her feet, the tall old wooden front door slightly ajar with warm gold light spilling through the crack across the porch boards. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2101,
+    "status": "planned"
+  },
+  {
+    "id": "cine_11_01_shot_02",
+    "cinematic": 11,
+    "cinematic_name": "cin_last_house_enter",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_11_02",
+    "title": "The hall (0:03-0:10)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/Rosalind Vane Character Concept Board.png",
+        "note": "Rosalind Vane"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. A grand dusty entrance hall of a house abandoned for many years: sweeping dark wooden staircase, furniture under white dust sheets, cobwebs, old family portraits on the walls including a stern tall woman with a long silver braid in a plum dress, shafts of gold light with floating dust. Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) stepping inside, looking up. No ghosts, no lights. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2102,
+    "status": "planned"
+  },
+  {
+    "id": "cine_12_01_shot_01",
+    "cinematic": 12,
+    "cinematic_name": "cin_ritual_enter",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_12_01",
+    "title": "The stair (0:00-0:03)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Low wide shot of an old cellar door open onto a long narrow stone stair going down into darkness, cold violet light pulsing from below, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) seen from behind at the top step. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2201,
+    "status": "planned"
+  },
+  {
+    "id": "cine_12_01_shot_02",
+    "cinematic": 12,
+    "cinematic_name": "cin_ritual_enter",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_12_02",
+    "title": "The chamber (0:03-0:06)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Wide low angle on a circular stone ritual chamber: a great carved seal in the floor with faint runes glowing violet, three arched stone doorways around the walls, thin swirling black smoke curling above the seal, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) small on the last step of the stair. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2202,
+    "status": "planned"
+  },
+  {
+    "id": "cine_13_01_shot_01",
+    "cinematic": 13,
+    "cinematic_name": "seq6_two_keys",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_13_01",
+    "title": "The runes ignite (0:00-0:08)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Wide shot of a circular stone cellar chamber, a great carved seal in the floor with dark runes just beginning to glow cold violet in the cracks, three arched doorways, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) standing at the edge of the light, frightened but holding her ground. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2301,
+    "status": "planned"
+  },
+  {
+    "id": "cine_13_01_shot_02",
+    "cinematic": 13,
+    "cinematic_name": "seq6_two_keys",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_13_02",
+    "title": "The smoke rises from the seal (0:08-0:17)",
+    "refs": [
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Wide shot of a circular stone chamber with glowing violet runes in the floor, thick swirling black smoke with ember sparks rising from the carved seal in the center, completely shapeless and faceless, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) standing at the edge of the light. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2302,
+    "status": "planned"
+  },
+  {
+    "id": "cine_13_01_shot_03",
+    "cinematic": 13,
+    "cinematic_name": "seq6_two_keys",
+    "scene": 1,
+    "shot": 3,
+    "order": 3,
+    "source_part": "cine_13_03",
+    "title": "Felix asleep in the light (0:17-0:28)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Inside a column of soft pale-gold light rising from a carved stone seal, Felix (an 8-year-old boy with messy light brown hair in a half-finished bedsheet ghost costume and striped pyjama trousers, floating asleep, eyes closed, peaceful and unharmed), surrounded by gentle light. Black smoke swirls slowly around the outside of the light but never touches him. Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) in the foreground, in profile, stepping forward with one hand reaching out. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2303,
+    "status": "planned"
+  },
+  {
+    "id": "cine_13_01_shot_04",
+    "cinematic": 13,
+    "cinematic_name": "seq6_two_keys",
+    "scene": 1,
+    "shot": 4,
+    "order": 4,
+    "source_part": "cine_13_04",
+    "title": "The smoke gathers (0:28-0:32)",
+    "refs": [
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Low wide angle in a circular stone chamber, thick black smoke gathered into a towering dark mass above the glowing carved seal, leaning down over Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) and the small sleeping boy in pale-gold light, violet runes flaring. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2304,
+    "status": "planned"
+  },
+  {
+    "id": "cine_14_01_shot_01",
+    "cinematic": 14,
+    "cinematic_name": "cin_felix_anchor",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_14_01",
+    "title": "The first anchor (0:00-0:04)",
+    "refs": [
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Inside a dark arched stone alcove, a tall carved anchor stone covered in runes beginning to glow warm gold, black smoke curling around its base, cold blue shadows. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2401,
+    "status": "planned"
+  },
+  {
+    "id": "cine_14_01_shot_02",
+    "cinematic": 14,
+    "cinematic_name": "cin_felix_anchor",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_14_02",
+    "title": "Felix beside the seal (0:04-0:11)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Circular stone chamber, warm gold light against cold blue shadows. Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume with the hood pushed back, safety pins, striped pyjama trousers and sneakers, softly translucent with a cool blue-white glow, calm and sad, never scary), brighter and calmer than before and smiling with tired hope, stands beside a large carved seal in the floor, Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) kneeling in front of him. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2402,
+    "status": "planned"
+  },
+  {
+    "id": "cine_14_01_shot_03",
+    "cinematic": 14,
+    "cinematic_name": "cin_felix_anchor",
+    "scene": 1,
+    "shot": 3,
+    "order": 3,
+    "source_part": "cine_14_03",
+    "title": "Keep going (0:11-0:15)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Medium close-up of Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume with the hood pushed back, safety pins, striped pyjama trousers and sneakers, softly translucent with a cool blue-white glow, calm and sad, never scary) grinning in a stone chamber, one small thumb raised, warm gold light against cold blue shadows. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2403,
+    "status": "planned"
+  },
+  {
+    "id": "cine_15_01_shot_01",
+    "cinematic": 15,
+    "cinematic_name": "cin_ending_keeper",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_15_01",
+    "title": "The transfer (0:00-0:07)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. A circular stone chamber, warm gold light rising against cold violet shadows. Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) kneels with both hands flat on a large glowing carved seal in the floor, gold light in the veins of her hands. Above the seal, Felix (an 8-year-old boy with messy light brown hair in a half-finished bedsheet ghost costume and striped pyjama trousers, floating asleep, eyes closed, peaceful and unharmed) in a column of soft light. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2501,
+    "status": "planned"
+  },
+  {
+    "id": "cine_15_01_shot_02",
+    "cinematic": 15,
+    "cinematic_name": "cin_ending_keeper",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_15_02",
+    "title": "He wakes (0:07-0:15)",
+    "refs": [
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Circular stone chamber, calm warm gold light. Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume, striped pyjama trousers and sneakers, solid, warm and real, not translucent, unharmed) resting sleepily in the arms of Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain), her eyes wet, a faint gold glow lingering in her hands. Medium close-up. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2502,
+    "status": "planned"
+  },
+  {
+    "id": "cine_15_02_shot_01",
+    "cinematic": 15,
+    "cinematic_name": "cin_ending_keeper",
+    "scene": 2,
+    "shot": 1,
+    "order": 3,
+    "source_part": "cine_15_03",
+    "title": "Out of the house at dawn (0:15-0:23)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/The Angel_ Spirit Locket Design Sheet.png",
+        "note": "the Angel (lights only"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, warm sunrise color grade, bittersweet and hopeful, atmosphere and unease, no gore. Early dawn on a quiet American suburban street, pale orange and pink sunrise sky, thin low mist, old jack-o'-lanterns burnt out on porches. The tall wooden front door of a large old Gothic house stands slightly open. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2503,
+    "status": "planned"
+  },
+  {
+    "id": "cine_16_01_shot_01",
+    "cinematic": 16,
+    "cinematic_name": "cin_ending_broken",
+    "scene": 1,
+    "shot": 1,
+    "order": 1,
+    "source_part": "cine_16_01",
+    "title": "The seal breaks (0:00-0:10)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. A circular stone chamber, cold desaturated colors with violet and white flashes. Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) with both hands raised and glowing white-gold above a cracked, glowing carved seal in the floor, black smoke beginning to seep from the cracks. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2601,
+    "status": "planned"
+  },
+  {
+    "id": "cine_16_01_shot_02",
+    "cinematic": 16,
+    "cinematic_name": "cin_ending_broken",
+    "scene": 1,
+    "shot": 2,
+    "order": 2,
+    "source_part": "cine_16_02",
+    "title": "Run (0:10-0:17)",
+    "refs": [
+      {
+        "path": "img/Elena Hart_ Cinematic Character Study.png",
+        "note": "Elena identity and outfit"
+      },
+      {
+        "path": "img/Felix Hart_ Ethereal Ghost Boy Character Sheet.png",
+        "note": "Felix identity and costume"
+      },
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. Night on Maple Street, an empty suburban road with old streetlights, cold desaturated blue colors. Elena (a woman in her mid 30s with shoulder-length dark brown hair loosely tied back, tired warm brown eyes and light freckles, in an oversized dark navy blue knit cardigan over a dark green henley, dark blue jeans and worn white trainers, a small silver locket on a fine chain) and Felix (an 8-year-old boy with messy light brown hair and a gentle face, in a half-finished homemade bedsheet ghost costume, striped pyjama trousers and sneakers, solid, warm and real, not translucent, unharmed) running hand in hand toward the camera down the middle of the road, a dark wall of black smoke far behind them. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2602,
+    "status": "planned"
+  },
+  {
+    "id": "cine_16_02_shot_01",
+    "cinematic": 16,
+    "cinematic_name": "cin_ending_broken",
+    "scene": 2,
+    "shot": 1,
+    "order": 3,
+    "source_part": "cine_16_03",
+    "title": "Beyond Maple Street (0:17-0:22)",
+    "refs": [
+      {
+        "path": "img/The Evil Beneath_ Smoke Entity Reference Board.png",
+        "note": "the smoke (faceless"
+      }
+    ],
+    "depends_on": [],
+    "prompt": "Unreal Engine 5 real-time cinematic still, stylized realism, Lumen global illumination, volumetric fog, soft shadows, filmic tonemapping, subtle film grain, shallow depth of field, anamorphic 16:9 framing, muted teal and amber color grade, atmosphere and unease, no gore. High wide night view over a foggy suburban neighborhood, a mass of black smoke spreading over the rooftops, streetlights going dark below, the lights of a distant town on the horizon. Single still frame, 16:9, 1280x720, no text.",
+    "seed": 2603,
+    "status": "planned"
+  }
+]

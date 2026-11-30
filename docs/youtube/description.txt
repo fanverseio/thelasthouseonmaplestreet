@@ -1,0 +1,29 @@
+The Last House on Maple Street is a first-person horror game that runs in your browser. Halloween night. Elena Hart's son Felix is gone, the street is empty, and the only thing that answers her is her grandmother's locket.
+
+Kiroween 2026 entry. Category: Costume Contest.
+
+PLAY IT
+Game (desktop Chrome recommended): https://thelasthouseonmaplestreet.vercel.app
+Source code (MIT license): https://github.com/fanverseio/thelasthouseonmaplestreet
+
+WHAT YOU SEE IN THIS VIDEO
+- Classic Story Mode: a fully authored story, no AI, no login.
+- AI-Enhanced Mode: you type to the Angel in the locket. It remembers the conversation and can propose small changes to the world. The game checks every proposal before anything happens, and the Angel can never break the story or block the good ending.
+- 16 video cinematics, full voice acting, six puzzles, three spells and exactly two endings.
+- If the AI fails, the game falls back to Classic lines mid-game with no lost progress.
+
+HOW IT WAS BUILT WITH KIRO
+- Spec-driven: PRD, architecture, requirements and tasks in the .kiro/specs folder.
+- Steering files for product rules, tech rules and story canon.
+- Agent hooks for a canon check and a TypeScript check.
+- Kiro Crew for background work and long-running tasks.
+- Headless tests play the story to both endings from every checkpoint.
+Stack: React, Three.js, TypeScript, Vercel Functions, Upstash Redis.
+
+NOTES
+- Works in desktop Chrome, Edge and Firefox with WebGL 2. Chrome on Android works in landscape. Safari is not tested.
+- AI mode on the hosted demo needs an access code. It is given to the judges in the Devpost form. Classic Mode needs nothing.
+- Cinematics, voices, sound effects and 3D characters are AI-generated. Full list: CREDITS.md in the repo.
+- Contains horror themes and a child in danger. No gore.
+
+#KiroweenHackathon26 #Kiro #IndieGame #HorrorGame #WebGame

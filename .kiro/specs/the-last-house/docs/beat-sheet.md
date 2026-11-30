@@ -116,10 +116,10 @@ Authoritative for triggers, flags, unlocks and per-beat policies. Entity IDs: `l
 - **Opens**: `door.grounds.outbuilding`. **CP**: `cp_outbuilding`.
 - **Policy**: lane: locket allowed, angelActions allowed. Grounds during the encounter: locket combat-blocked, angelActions blocked. control full.
 
-## Beat 8. Sequence 5: Felix in the Mirror (2 min)
+## Beat 8. Sequence 5: Felix in the Painting (2 min)
 
 - **Trigger**: interact `clue.grounds.painting` (Rosalind's family painting, which replaced the antique mirror by author decision 2026-11-21). Pre `padlock_open`.
-- **Cinematic** `seq5_felix_mirror` (20-30 s, control locked): Elena's reflection lags; Felix appears behind her reflection only; he warns that the seal is cracked, that it is great-grandma's, and that it wants her too; whispers rise; the mirror cracks. (To be rewritten for the painting when the clip is made; the id stays.)
+- **Cinematic** `seq5_felix_mirror` (20-30 s, control locked): Elena looks at the family painting of Rosalind, Elena and baby Felix; Felix appears in the painting; he warns that the seal is cracked, that it is great-grandma's, and that it wants her too; whispers rise; the painting's frame cracks. (The sequence and clip id `seq5_felix_mirror` keep their old name. The recorded lines still use mirror words; see the note in `script/act2-3.md`.)
 - **Then**: runes puzzle `puzzle.grounds.runes`. Three runes `rune.grounds.r1`..`r3` are hidden paint on the walls. A Purify cast near one wakes it; finishing the channel (or E on a woken rune) purifies it -> `runes_done`. Locks turn across the grounds.
 - **Sets**: `seq5_done`, `runes_done`. **Opens**: `door.grounds.last_house_front`.
 - **Puzzle**: hidden runes (`puzzles.md` P4).
