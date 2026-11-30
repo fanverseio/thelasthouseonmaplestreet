@@ -12,6 +12,7 @@ export default defineConfig(
       'playwright-report/**',
       'test-results/**',
       '.kiro/**',
+      'tools/pipeline/**',
       'assets/**',
       'apps/client/public/**',
     ],
