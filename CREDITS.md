@@ -51,6 +51,8 @@ All from [Poly Haven](https://polyhaven.com), licensed CC0 1.0. Downloaded at 1k
 | MiniMax H3 through LibTV and RunningHub | Video generation for cinematics |
 | [Kiro](https://kiro.dev) and other AI coding agents | Specs, steering and much of the code were written with AI assistance |
 
+The prompts, scripts and ComfyUI workflows used for the cinematics are in `tools/pipeline/` (reference only; the game does not use them). Models, reference images and accounts are not included.
+
 Exact library versions are pinned in `package.json` and `package-lock.json`. Each library keeps its own licence.
 
 ## Licence notes still open

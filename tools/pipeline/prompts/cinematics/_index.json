@@ -1,0 +1,114 @@
+[
+ {
+  "file": "cine_01_cin_angel_intro.md",
+  "id": "cin_angel_intro",
+  "parts": 3,
+  "total": 22,
+  "pri": "P1"
+ },
+ {
+  "file": "cine_02_cin_home_door_felix.md",
+  "id": "cin_home_door_felix",
+  "parts": 2,
+  "total": 7,
+  "pri": "P1"
+ },
+ {
+  "file": "cine_03_seq2_felix_streetlight.md",
+  "id": "seq2_felix_streetlight",
+  "parts": 4,
+  "total": 29,
+  "pri": "P1"
+ },
+ {
+  "file": "cine_04_cin_briggs_purified.md",
+  "id": "cin_briggs_purified",
+  "parts": 2,
+  "total": 11,
+  "pri": "P1"
+ },
+ {
+  "file": "cine_05_cin_briggs_destroyed.md",
+  "id": "cin_briggs_destroyed",
+  "parts": 2,
+  "total": 7,
+  "pri": "P1"
+ },
+ {
+  "file": "cine_06_cin_gartner_confession.md",
+  "id": "cin_gartner_confession",
+  "parts": 3,
+  "total": 24,
+  "pri": "P1"
+ },
+ {
+  "file": "cine_07_cin_watcher_appear.md",
+  "id": "cin_watcher_appear",
+  "parts": 2,
+  "total": 10,
+  "pri": "P2"
+ },
+ {
+  "file": "cine_08_cin_watcher_purified.md",
+  "id": "cin_watcher_purified",
+  "parts": 2,
+  "total": 11,
+  "pri": "P2"
+ },
+ {
+  "file": "cine_09_cin_watcher_destroyed.md",
+  "id": "cin_watcher_destroyed",
+  "parts": 2,
+  "total": 6,
+  "pri": "P2"
+ },
+ {
+  "file": "cine_10_seq5_felix_mirror.md",
+  "id": "seq5_felix_mirror",
+  "parts": 4,
+  "total": 29,
+  "pri": "P2"
+ },
+ {
+  "file": "cine_11_cin_last_house_enter.md",
+  "id": "cin_last_house_enter",
+  "parts": 2,
+  "total": 10,
+  "pri": "P2"
+ },
+ {
+  "file": "cine_12_cin_ritual_enter.md",
+  "id": "cin_ritual_enter",
+  "parts": 2,
+  "total": 6,
+  "pri": "P3, cut first"
+ },
+ {
+  "file": "cine_13_seq6_two_keys.md",
+  "id": "seq6_two_keys",
+  "parts": 4,
+  "total": 32,
+  "pri": "P3"
+ },
+ {
+  "file": "cine_14_cin_felix_anchor.md",
+  "id": "cin_felix_anchor",
+  "parts": 3,
+  "total": 15,
+  "pri": "P3"
+ },
+ {
+  "file": "cine_15_cin_ending_keeper.md",
+  "id": "cin_ending_keeper",
+  "parts": 3,
+  "total": 23,
+  "pri": "P3"
+ },
+ {
+  "file": "cine_16_cin_ending_broken.md",
+  "id": "cin_ending_broken",
+  "parts": 3,
+  "total": 22,
+  "pri": "P3"
+ }
+]
