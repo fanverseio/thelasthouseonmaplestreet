@@ -4,10 +4,13 @@ import { sfx } from './services/sfx.ts';
 import { useGame, gameStore, settingsStore } from './store/index.ts';
 import { BootCheck } from './ui/boot-check.tsx';
 import { GameView } from './ui/game-view.tsx';
+import { LandingBackdrop, useLandingIntro } from './ui/landing-backdrop.tsx';
 import { CreditsScreen, MainMenu, NewGameScreen, SettingsScreen, WarningScreen, type MenuView } from './ui/screens.tsx';
 import { useMobile, useMobileSetup, usePortrait } from './ui/use-mobile.ts';
 
 const IN_GAME = new Set(['playing', 'paused', 'locket', 'overlay', 'sequence']);
+/** Phases that show the landing video behind the screen. */
+const LANDING_PHASES = new Set(['warning', 'menu', 'credits']);
 
 /** Routes by game phase: boot -> warning -> menu -> game. `?bootcheck` shows the developer check page. */
 export function App() {
@@ -18,6 +21,7 @@ export function App() {
   const mobile = useMobile();
   const portrait = usePortrait();
   useMobileSetup(mobile);
+  const introDone = useLandingIntro(LANDING_PHASES.has(phase));
 
   // A soft click for every button press (menus, settings, the pause screen).
   useEffect(() => {
@@ -39,9 +43,11 @@ export function App() {
   }, [phase]);
 
   if (developerPage) return <BootCheck />;
+  const onLanding = LANDING_PHASES.has(phase);
   return (
     <>
-      {route()}
+      {onLanding && <LandingBackdrop />}
+      {onLanding ? introDone && <div className="landing-screens">{route()}</div> : route()}
       {mobile && portrait && (
         <div className="rotate-overlay" role="alert" data-testid="rotate-overlay">
           <p>Rotate your phone</p>
